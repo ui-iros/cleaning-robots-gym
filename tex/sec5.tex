@@ -1,0 +1,10 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper formulates robot vacuum cleaning as a locked-action MDP and evaluates Deep RL methods on the larger \texttt{VacuumCleaner-v2} environment. The lock variables let the model represent multi-step cleaning actions while preserving the Markov property. This matters because the agent must know not only where it is and how dirty the house is, but also whether it is still committed to an unfinished cleaning action.
+
+The Deep RL results show a clear trade-off. DQN gives the best mean reward across three seeds, but it is also the slowest method. TRPO is almost as strong in reward, more stable across seeds, and much faster in the current implementation. REINFORCE, with or without a baseline, is less reliable on this environment because the long horizon and large penalties create high-variance learning signals.
+
+The main limitation is scale of evaluation. Three seeds are enough to reveal broad differences, but a stronger claim would require more seeds and a wider hyperparameter sweep. The observation vector is also hand-designed; future work could test grid-structured encoders, recurrent policies, or hierarchical policies that treat long cleaning actions as temporally extended options. Another useful extension would be to tune the reward more systematically so that cleaning quality, battery safety, and time efficiency are balanced against real deployment priorities.
+
+Overall, the results support using the reduced MDP as a validation tool and the full locked-action MDP as the main Deep RL benchmark. In the present implementation, TRPO offers the best practical balance, while DQN remains the strongest option when final reward is prioritized over runtime.

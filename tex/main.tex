@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage[preprint,nonatbib]{project1}
+\usepackage{authblk}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\providecommand{\currenttime}{00:00:00}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{Deep Reinforcement Learning for a Locked-Action Robot Vacuum MDP}
+
+\author[1]{Simforianus Jonathan Flonas Harefa}
+\author[2]{Farrel Athalla Muljawan}
+\author[3]{Calvin Joy Tarigan}
+
+\affil[1]{2306217430}
+\affil[2]{2306223925}
+\affil[3]{2306244974}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper studies a robot vacuum cleaner as a sequential decision-making problem with stochastic motion, evolving dirt, limited battery capacity, and multi-step cleaning actions. The main model is an original locked-action Markov Decision Process (MDP), where the state includes the robot position, dock and obstacle layout, battery level, dirt map, current cleaning lock, and remaining lock duration. This formulation keeps multi-step cleaning Markovian without reducing the problem to a Semi-MDP. We implement the model as Gym environments and focus the main experiments on Deep Reinforcement Learning (Deep RL) for the larger \texttt{VacuumCleaner-v2} benchmark. DQN, REINFORCE with and without a value baseline, and TRPO are evaluated across three random seeds. DQN obtains the best mean test reward at \(-558.18\), while TRPO is close in reward at \(-565.54\), has the lowest cross-seed standard deviation at \(2.71\), and is much faster in the current implementation. These results suggest that neural methods are appropriate for the larger MDP, with TRPO offering the strongest practical balance between reward, stability, and runtime.
+\end{abstract}
+
+\input{sec1}
+\input{sec2}
+\input{sec3}
+\input{sec4}
+\input{sec5}
+\appendix
+\input{secA}
+
+\bibliography{main}
+\bibliographystyle{unsrt}
+\end{document}
+  
