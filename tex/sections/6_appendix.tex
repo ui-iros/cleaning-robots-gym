@@ -1,7 +1,7 @@
 \section{Reduced MDP and Tabular Experiments}
 \label{sec:appendix}
 
-This appendix records the reduced models and dynamic-programming experiments used during development. These results are not the main focus of the paper, but they are useful sanity checks for the transition and reward design.
+This appendix records the reduced models and dynamic-programming experiments that we used during development. These results are not the main focus of the report, but they help check whether the transition and reward design behave as intended.
 
 \subsection{Reduced MDP Formulation}
 
@@ -20,7 +20,7 @@ The reduced action set is
 \]
 \(\text{CleanShort}\) is a quick action for moderate dirt, while \(\text{CleanLong}\) can remove heavier dirt at higher cost. A failure state \(s_{\text{fail}}\) represents complete battery depletion away from the dock.
 
-The transition model keeps the same main ideas as the original MDP: movement can slip, dirt can appear, charging works only at the dock, and cleaning affects the robot's current tile. The reduced reward is
+The transition model keeps the same main ideas as the original MDP: movement can slip, dirt can appear, charging works only at the dock, and cleaning affects the robot's current tile. The reward in the reduced model is
 \[
 \mathcal{R}(s,a,s')
 =
@@ -29,11 +29,11 @@ The transition model keeps the same main ideas as the original MDP: movement can
 +r_{\text{case}}(s,a,s')
 -C_{\text{fail}}\mathbb{I}[s'=s_{\text{fail}}],
 \]
-where \(D(\mathbf{d})\) is the weighted dirt level. The constants are simplified so that the state space remains small enough for exact policy evaluation and dynamic programming.
+where \(D(\mathbf{d})\) is the weighted dirt level. The constants are simplified so that the state space stays small enough for exact policy evaluation and dynamic programming.
 
 \subsection{Dynamic Programming and Tabular RL}
 
-The compact Gym benchmark, \texttt{VacuumCleaner-v1}, is used for tabular Q-learning, Value Iteration, and Policy Iteration. The logged configuration uses a \(2\times2\) grid, discount factor \(\gamma=0.95\), movement success probability \(p_{\mathrm{move}}=0.9\), spontaneous dirt probability \(\epsilon=0.20\), \(500\) Q-learning episodes, at most \(100\) planning iterations, and \(50\) stochastic evaluation episodes.
+The compact Gym environment, \texttt{VacuumCleaner-v1}, is used for tabular Q-learning, Value Iteration, and Policy Iteration. The logged configuration uses a \(2\times2\) grid, discount factor \(\gamma=0.95\), movement success probability \(p_{\mathrm{move}}=0.9\), spontaneous dirt probability \(\epsilon=0.20\), \(500\) Q-learning episodes, at most \(100\) planning iterations, and \(50\) stochastic evaluation episodes.
 
 \begin{table}[H]
 \centering
@@ -53,8 +53,8 @@ Policy Iteration & -236.28 & 26.55 & -44.972 & 339.09 & 100 iterations \\
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.78\textwidth]{figs/v1_learning_curves.png}
-\caption{Learning and convergence curves for the compact \texttt{VacuumCleaner-v1} benchmark.}
+\caption{Learning and convergence curves for the compact \texttt{VacuumCleaner-v1} environment.}
 \label{fig:gym_learning_curves}
 \end{figure}
 
-The compact benchmark behaves as expected. Exact planning beats sampled tabular Q-learning because it has direct access to the transition model and can enumerate the small state space. Policy Iteration gives the best exact return, but it is much slower than Value Iteration. These results support using exact methods for reduced-model validation, while the larger environment in the main paper is better handled by Deep RL.
+The compact environment behaves as expected. Exact planning beats sampled tabular Q-learning because it has direct access to the transition model and can enumerate the small state space. Policy Iteration gives the best exact return, but it is much slower than Value Iteration. These results support using exact methods for reduced-model validation, while the larger environment in the main report is better handled by Deep RL.

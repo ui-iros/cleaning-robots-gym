@@ -1,0 +1,7 @@
+\section{Introduction}
+
+Robot vacuum cleaners are examples of autonomous systems that have to make sequential decisions in a changing environment. The robot does not only decide where to move, but also when to clean an area, when to recharge its battery, and how long it should stay in one location.
+
+This problem fits the Reinforcement Learning (RL) framework, where an agent interacts with an environment and tries to maximize the cumulative reward from its actions \cite{Sutton2018}. In RL, sequential decision-making problems are often modeled using Markov Decision Processes (MDPs), which describe the states, actions, transitions, and rewards mathematically \cite{Puterman1994}.
+
+This modeling choice follows common AI and robotics approaches for decision-making under uncertainty \cite{Russell2010}. To make policy analysis and exhaustive search possible, we also use a reduced state space. This kind of simplification is commonly used in RL modeling when the full problem is too large to solve exactly \cite{Kaelbling1996}.

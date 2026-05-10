@@ -1,0 +1,1146 @@
+\section{MDP Modelling}
+\label{sec:mdp}
+
+\subsection{Proposed Method: Robot Vacuum as a Locked-Action MDP}
+
+We model the vacuum-cleaning robot as a Markov Decision Process (MDP) because
+the robot has to repeatedly decide where to move, when to charge, and how to
+clean the environment under uncertainty. The uncertainty comes from several
+parts of the problem, such as imperfect navigation, stochastic dirt
+accumulation, and different initial household layouts.
+
+In this project, we use a discrete-time MDP in which each transition corresponds to
+one elementary time step. Multi-step cleaning actions are modeled using explicit
+locked-action state variables. With these variables, the model remains an MDP
+rather than a Semi-MDP, because all information required to determine future
+transitions is contained in the current state.
+
+In this report, the term \textit{locked-action MDP} refers to a standard
+discrete-time MDP augmented with lock variables \((\ell,m)\). When a
+multi-step cleaning action is started, the agent is temporarily \textit{locked}
+so that subsequent elementary transitions must continue the same action until
+completion. In other words, the agent can freely choose an action only when
+\((\ell,m)=(\varnothing,0)\), while for \(m>0\) the effective action is
+forced to \(\ell\).
+
+We later implement this model in two scaled versions. The first one is a
+smaller version for exhaustive policy search, while the second one is a
+medium-sized version for Policy Iteration, Value Iteration, Q-Learning, and
+deep reinforcement learning methods.
+
+\subsubsection{State Space \texorpdfstring{$\mathcal{S}$}{S}}
+
+Let the environment be a \(W\times H\) grid
+\[
+\mathcal{G}=\{1,\dots,W\}\times\{1,\dots,H\}.
+\]
+
+The dock location is denoted by
+\[
+g_D\in\mathcal{G}.
+\]
+
+The household contains exactly \(n\) obstacle cells
+\[
+O\subset\mathcal{G}\setminus\{g_D\},
+\qquad |O|=n.
+\]
+
+Obstacle cells represent furniture, walls, or other areas that
+the robot cannot traverse. The robot's position is
+\[
+g\in\mathcal{G}\setminus O.
+\]
+
+\paragraph{Battery Level}
+
+The battery level is discretized into percentage units:
+\[
+b\in\{0,1,\dots,100\}.
+\]
+A value of \(b=0\) represents a fully depleted battery.
+
+\paragraph{Dirt Level}
+
+Each non-obstacle cell \(x\in\mathcal{G}\setminus O\) has a dirt level
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+
+    % d_0 : clean surface
+    \draw[thick, fill=white] (0,0) rectangle (1,1);
+    \node at (0.5,0.5) {$d_0$};
+
+    % d_1 : brown striped
+    \draw[thick, pattern=north east lines, pattern color=brown] (2,0) rectangle (3,1);
+    \node at (2.5,0.5) {$d_1$};
+
+    % d_2 : blue striped
+    \draw[thick, pattern=north west lines, pattern color=blue] (4,0) rectangle (5,1);
+    \node at (4.5,0.5) {$d_2$};
+
+    % d_3 : red striped
+    \draw[thick, pattern=horizontal lines, pattern color=red] (6,0) rectangle (7,1);
+    \node at (6.5,0.5) {$d_3$};
+
+\end{tikzpicture}
+\caption{Illustration of dirt levels}
+\label{fig:dirt_level_legend}
+\end{figure}
+\[
+d_x\in\{0,1,2,3\}.
+\]
+
+The dirt levels represent different cleaning conditions:
+\begin{itemize}
+    \item \(d_x=0\): clean surface.
+    \item \(d_x=1\): dry dust or light debris.
+    \item \(d_x=2\): wet or liquid dirt.
+    \item \(d_x=3\): sticky dirt.
+\end{itemize}
+
+The dirt level represents both how difficult the tile is to clean and how much
+it may disturb household activity.
+
+The docking station is always clean:
+\[
+d_{g_D}=0.
+\]
+
+For obstacle cells, dirt is irrelevant and therefore defined as
+\[
+d_x=0 \qquad \forall x\in O.
+\]
+
+Let
+\[
+\mathbf{d}=(d_x)_{x\in\mathcal{G}}
+\]
+denote the full dirt map.
+
+\paragraph{Locked-Action Variables}
+
+To model multi-step cleaning actions while preserving the Markov property, we
+introduce two additional state variables:
+\[
+\ell\in\{\varnothing,\text{Wipe},\text{Mop},\text{DeepClean}\},
+\]
+and
+\[
+m\in\mathbb{N}_0.
+\]
+
+Here, \(\ell\) denotes the cleaning action currently being executed, while
+\(m\) denotes the number of remaining elementary time steps before the cleaning
+action is completed.
+
+If the robot is free to choose a new action, then
+\[
+\ell=\varnothing,
+\qquad
+m=0.
+\]
+
+If the robot is locked into an ongoing cleaning action, then
+\[
+\ell\in\{\text{Wipe},\text{Mop},\text{DeepClean}\},
+\qquad
+m>0.
+\]
+
+The lock variables satisfy the consistency constraint
+\[
+m=0 \iff \ell=\varnothing.
+\]
+
+If \(\ell\neq\varnothing\), then
+\[
+m\in\{1,\dots,\tau(\ell)-1\}.
+\]
+
+These variables are necessary because two states with the same remaining
+duration may still have different future transitions depending on whether the
+ongoing action is Wipe, Mop, or DeepClean.
+
+\paragraph{Normal States}
+
+A normal state is defined as
+\[
+s=(g,b,g_D,O,\mathbf{d},\ell,m).
+\]
+
+\paragraph{Failure State}
+
+In addition to normal states, we introduce a special failure state denoted by
+\[
+s_{\mathrm{fail}}.
+\]
+
+This state represents complete battery depletion away from the docking station.
+Once the process enters this state, the episode terminates and the state is
+absorbing.
+
+\paragraph{State Space Definition}
+
+The overall state space is defined as
+\[
+\mathcal{S}
+=
+\Bigl\{
+(g,b,g_D,O,\mathbf{d},\ell,m)
+\;\Big|\;
+g_D\in\mathcal{G},
+\;
+O\subset\mathcal{G}\setminus\{g_D\},
+\;
+|O|=n,
+\;
+g\in\mathcal{G}\setminus O,
+\]
+\[
+b\in\{0,\dots,100\},
+\;
+d_x\in\{0,1,2,3\},
+\;
+d_x=0\ \forall x\in O,
+\;
+d_{g_D}=0,
+\]
+\[
+\ell\in\{\varnothing,\text{Wipe},\text{Mop},\text{DeepClean}\},
+\;
+m\in\mathbb{N}_0,
+\;
+m=0\iff \ell=\varnothing
+\Bigr\}
+\cup
+\{s_{\mathrm{fail}}\}.
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+
+    % Grid size example: 5 x 5
+    \def\W{5}
+    \def\H{5}
+
+    % Draw outer grid
+    \draw[step=1cm, gray!70, thick] (0,0) grid (\W,\H);
+
+     % Title labels for dimension
+    \draw[<->, thick] (0,-0.6) -- (5,-0.6);
+    \node[below] at (2.5,-0.6) {\small width $W$};
+
+    \draw[<->, thick] (-0.6,0) -- (-0.6,5);
+    \node[rotate=90, left] at (-1,3) {\small height $H$};
+    
+    % Dock tile g_D
+    \fill[white!20] (0,4) rectangle (1,5);
+    \node at (0.5,4.5) {$g_D$};
+
+    % One tile with filled circle and d in the middle
+    \fill[white!10] (2,4) rectangle (3,5);
+    \draw[black, dashed, thick, fill=white] (2.5,4.5) circle (0.4);
+    \node[text=black] at (2.5,4.5) {$g$};
+
+    % Two brown striped tiles
+    \fill[pattern=north east lines, pattern color=brown] (4,4) rectangle (5,5);
+    \fill[pattern=north east lines, pattern color=brown] (1,3) rectangle (2,4);
+
+    % Two blue striped tiles
+    \fill[pattern=north west lines, pattern color=blue] (3,3) rectangle (4,4);
+    \fill[pattern=north west lines, pattern color=blue] (0,2) rectangle (1,3);
+
+    % Two red striped tiles
+    \fill[pattern=horizontal lines, pattern color=red] (4,2) rectangle (5,3);
+    \fill[pattern=horizontal lines, pattern color=red] (2,1) rectangle (3,2);
+
+    % Three black obstacle tiles with white labels O_1, O_2, O_3
+    \fill[black] (1,1) rectangle (2,2);
+    \node[text=white] at (1.5,1.5) {$O_1$};
+
+    \fill[black] (3,1) rectangle (4,2);
+    \node[text=white] at (3.5,1.5) {$O_2$};
+
+    \fill[black] (4,0) rectangle (5,1);
+    \node[text=white] at (4.5,0.5) {$O_3$};
+
+\end{tikzpicture}
+\caption{Illustrative example of a household grid environment of size \(W \times H\) (shown here as a \(5 \times 5\) grid ) includes the dock location \(g_D\), a dirt-marked tile, several colored patterned tiles representing different dirt categories, and three obstacle cells ( \(O_1, O_2, O_3\) ).}
+\label{fig:grid_state_space_example}
+\end{figure}
+
+In the scaled implementation, the original free-state space contains \(14{,}080\)
+normal states and one failure state. After introducing locked-cleaning states,
+each free state can also appear with one of the following locked statuses:
+\[
+(\text{Wipe},1),
+\qquad
+(\text{Mop},1),
+\qquad
+(\text{DeepClean},2),
+\qquad
+(\text{DeepClean},1).
+\]
+
+Therefore, the total number of states becomes
+\[
+14{,}080 + 4\cdot 14{,}080 + 1 = 70{,}401.
+\]
+
+\subsubsection{Action Space \texorpdfstring{$\mathcal{A}$}{A}}
+
+The fixed input action set is
+\[
+\mathcal{A}
+=
+\{
+\text{N},
+\text{S},
+\text{E},
+\text{W},
+\text{Stay},
+\text{Wipe},
+\text{Mop},
+\text{DeepClean},
+\text{Charge}
+\}.
+\]
+
+The movement actions \(\{\text{N},\text{S},\text{E},\text{W}\}\) correspond to
+the robot navigating one grid cell in the respective direction. The action
+\(\text{Stay}\) represents the robot remaining in its current position without
+performing any cleaning activity.
+
+The cleaning actions are:
+\begin{itemize}
+    \item \textbf{Wipe}: a light cleaning action intended to remove dry dust or
+    small debris.
+    \item \textbf{Mop}: a medium-intensity cleaning action designed to handle wet
+    or liquid dirt.
+    \item \textbf{DeepClean}: an intensive cleaning action intended for sticky or
+    difficult dirt.
+\end{itemize}
+
+The \(\text{Charge}\) action allows the robot to recharge its battery when
+located at the docking station.
+
+Although the input action set is fixed, the agent is only free to select a new
+action when \(m=0\). If \(m>0\), the robot is locked into an ongoing cleaning
+action, so the action input from the agent is ignored and the environment forces
+the robot to continue the locked action.
+
+We define the effective action as
+\[
+a_{\mathrm{eff}}(s,a)=
+\begin{cases}
+a, & m=0,\\
+\ell, & m>0.
+\end{cases}
+\]
+
+Actions that are not physically feasible in a given state, such as charging away
+from the dock, cleaning at the dock, or moving into an obstacle or outside the
+grid, are modeled as no-op transitions with an additional penalty.
+
+\subsubsection{Time Set \texorpdfstring{$\mathcal{T}$}{T} and Action Duration}
+
+The time set is
+\[
+\mathcal{T}=\{0,1,2,\dots\}.
+\]
+
+Each transition corresponds to one elementary time step. The robot is free to
+select a new action only when it is not locked into an ongoing cleaning action,
+that is, when \(m=0\). When \(m>0\), the system advances by one elementary time
+step while continuing the locked cleaning action \(\ell\).
+
+We define an action duration function
+\[
+\tau:\mathcal{A}\rightarrow\mathbb{N},
+\]
+where
+\[
+\tau(a)=
+\begin{cases}
+1, & a\in\{\text{N},\text{S},\text{E},\text{W}\},\\
+1, & a=\text{Stay},\\
+2, & a=\text{Wipe},\\
+2, & a=\text{Mop},\\
+3, & a=\text{DeepClean},\\
+1, & a=\text{Charge}.
+\end{cases}
+\]
+
+Movement, Stay, and Charge actions require one elementary time step. Cleaning
+actions require multiple elementary time steps. If the agent starts a cleaning
+action \(a\) with \(\tau(a)>1\), the cleaning effect is not applied immediately.
+Instead, the environment enters a locked-cleaning state with
+\[
+\ell'=a,
+\qquad
+m'=\tau(a)-1.
+\]
+
+At each subsequent elementary time step, \(m\) decreases by one. The cleaning
+effect is applied only when the remaining time reaches the final step.
+
+\subsubsection{Transition Distribution \texorpdfstring{$p$}{p}}
+
+We define \(p(s'\mid s,a)\) for
+\[
+s=(g,b,g_D,O,\mathbf{d},\ell,m)
+\]
+and
+\[
+s'=(g',b',g_D',O',\mathbf{d}',\ell',m').
+\]
+
+The dock location and obstacle configuration are sampled at the beginning of an
+episode and remain fixed throughout the episode:
+\[
+p(g_D'=g_D\mid s,a)=1,
+\qquad
+p(O'=O\mid s,a)=1.
+\]
+
+Navigation uncertainty is modeled using a slip probability
+\(p_{\mathrm{move}}\in(0,1)\), while spontaneous dirt appearance and worsening
+are modeled using dirt dynamics parameters.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1]
+
+    % -------- Pair 1: Robot and Human --------
+    \draw[thick] (0,0) rectangle (1,1);
+    \draw[black, dashed, thick, fill=white] (0.5,0.5) circle (0.28);
+    \node at (0.5,0.5) {$g$};
+
+    \draw[thick] (1,0) rectangle (2,1);
+    % stickman
+    \draw[thick] (1.5,0.72) circle (0.10);        % head
+    \draw[thick] (1.5,0.62) -- (1.5,0.35);        % body
+    \draw[thick] (1.5,0.55) -- (1.35,0.45);       % left arm
+    \draw[thick] (1.5,0.55) -- (1.65,0.45);       % right arm
+    \draw[thick] (1.5,0.35) -- (1.38,0.18);       % left leg
+    \draw[thick] (1.5,0.35) -- (1.62,0.18);       % right leg
+
+     % -------- Pair 2: Robot and Animal --------
+    \draw[thick] (3,0) rectangle (4,1);
+    \draw[black, dashed, thick, fill=white] (3.5,0.5) circle (0.28);
+    \node at (3.5,0.5) {$g$};
+
+    \draw[thick] (4,0) rectangle (5,1);
+    
+    % simple animal (cat-like)
+    \draw[thick] (4.35,0.35) rectangle (4.75,0.60);   % body
+    \draw[thick] (4.83,0.48) circle (0.10);           % head (raised)
+    
+    % ears (raised slightly)
+    \draw[thick] (4.78,0.56) -- (4.76,0.70);          % left ear
+    \draw[thick] (4.88,0.56) -- (4.86,0.70);          % right ear
+    
+    % legs
+    \draw[thick] (4.38,0.35) -- (4.38,0.18);
+    \draw[thick] (4.50,0.35) -- (4.50,0.18);
+    \draw[thick] (4.62,0.35) -- (4.62,0.18);
+    \draw[thick] (4.72,0.35) -- (4.72,0.18);
+    
+    % tail
+    \draw[thick] (4.35,0.55) .. controls (4.15,0.72) and (4.10,0.50) .. (4.22,0.42);
+
+    % -------- Pair 3: Robot and Object (Book) --------
+    \draw[thick] (6,0) rectangle (7,1);
+    \draw[black, dashed, thick, fill=white] (6.5,0.5) circle (0.28);
+    \node at (6.5,0.5) {$g$};
+
+    \draw[thick] (7,0) rectangle (8,1);
+    % book
+    \draw[thick, fill=gray!15] (7.25,0.25) rectangle (7.75,0.72);
+    \draw[thick] (7.50,0.25) -- (7.50,0.72);          % center fold
+    \draw[thick] (7.32,0.62) -- (7.43,0.62);          % left page line
+    \draw[thick] (7.57,0.62) -- (7.68,0.62);          % right page line
+    \draw[thick] (7.32,0.50) -- (7.43,0.50);
+    \draw[thick] (7.57,0.50) -- (7.68,0.50);
+
+    
+    \draw[->, thick] (0.78,0.5) -- (1.22,0.5);
+    \draw[->, thick] (3.78,0.5) -- (4.1,0.5);
+    \draw[->, thick] (6.78,0.5) -- (7.18,0.5);
+
+\end{tikzpicture}
+\caption{Illustration of possible dynamic disturbances that may cause a slip event.}
+\label{fig:dynamic_slip_examples}
+\end{figure}
+
+\paragraph{Position Transition}
+
+Let \(u(a)\) denote the displacement vector of a movement action, and define the
+intended next position
+\[
+\tilde g(a)=g+u(a).
+\]
+
+For movement actions
+\[
+a_{\mathrm{eff}}\in\{\text{N},\text{S},\text{E},\text{W}\},
+\]
+the position transition is
+\[
+p(g'\mid s,a)=
+\begin{cases}
+p_{\mathrm{move}},
+& \tilde g(a_{\mathrm{eff}})\in\mathcal{G}\setminus O
+\text{ and } g'=\tilde g(a_{\mathrm{eff}}),\\
+1-p_{\mathrm{move}},
+& \tilde g(a_{\mathrm{eff}})\in\mathcal{G}\setminus O
+\text{ and } g'=g,\\
+1,
+& \tilde g(a_{\mathrm{eff}})\notin\mathcal{G}\setminus O
+\text{ and } g'=g,\\
+0,
+& \text{otherwise}.
+\end{cases}
+\]
+
+For non-movement effective actions
+\[
+a_{\mathrm{eff}}\in
+\{
+\text{Stay},
+\text{Wipe},
+\text{Mop},
+\text{DeepClean},
+\text{Charge}
+\},
+\]
+the robot remains in the same position:
+\[
+p(g'\mid s,a)=\mathbb{I}[g'=g].
+\]
+
+\paragraph{Lock Transition}
+
+The lock variables determine whether the robot is free to choose a new action or
+must continue an ongoing cleaning action.
+
+If \(m=0\) and the selected action is not a valid multi-step cleaning action,
+then the next state remains unlocked:
+\[
+\ell'=\varnothing,
+\qquad
+m'=0.
+\]
+
+If \(m=0\), \(g\neq g_D\), and the selected action is a cleaning action with
+\(\tau(a)>1\), then the robot starts a locked-cleaning process:
+\[
+\ell'=a,
+\qquad
+m'=\tau(a)-1.
+\]
+
+If \(m>1\), the robot continues the locked-cleaning action and the remaining
+duration decreases by one:
+\[
+\ell'=\ell,
+\qquad
+m'=m-1.
+\]
+
+If \(m=1\), the current elementary step completes the locked-cleaning action.
+After the cleaning effect is applied, the robot becomes free again:
+\[
+\ell'=\varnothing,
+\qquad
+m'=0.
+\]
+
+Cleaning at the dock is treated as an invalid cleaning attempt, so it
+does not start a locked-cleaning process.
+
+\paragraph{Battery Transition}
+
+Battery changes are applied per elementary time step.
+
+For all effective actions except charging, the battery decreases by one unit:
+\[
+b'=\max(b-1,0),
+\]
+for
+\[
+a_{\mathrm{eff}}
+\in
+\{
+\text{N},
+\text{S},
+\text{E},
+\text{W},
+\text{Stay},
+\text{Wipe},
+\text{Mop},
+\text{DeepClean}
+\}.
+\]
+
+A multi-step cleaning action therefore consumes battery gradually. For example, if
+\(\tau(\text{DeepClean})=3\), then DeepClean consumes one battery unit at each
+of its three elementary time steps.
+
+Charging behaves differently:
+\[
+b'=
+\begin{cases}
+\min(b+5,100),
+& a_{\mathrm{eff}}=\text{Charge}\land g=g_D,\\
+b,
+& a_{\mathrm{eff}}=\text{Charge}\land g\neq g_D.
+\end{cases}
+\]
+
+\paragraph{Failure Transition}
+
+Failure is checked after each elementary transition. If the battery becomes
+depleted while the robot is away from the dock, the process transitions to the
+failure state:
+\[
+b'=0 \land g'\neq g_D
+\Rightarrow
+s'=s_{\mathrm{fail}}.
+\]
+
+The failure state is absorbing:
+\[
+p(s_{\mathrm{fail}}\mid s_{\mathrm{fail}},a)=1
+\qquad
+\forall a\in\mathcal{A}.
+\]
+
+\paragraph{Cleaning Effect}
+
+Let \(\mathbf{d}^*\) denote the intermediate dirt map after applying the cleaning
+effect, if the current elementary time step completes a cleaning action.
+
+Define the cleaning-completion indicator
+\[
+\chi_{\mathrm{clean}}(s,a)
+=
+\mathbb{I}
+\left[
+a_{\mathrm{eff}}\in\{\text{Wipe},\text{Mop},\text{DeepClean}\}
+\land
+m=1
+\right].
+\]
+
+If \(\chi_{\mathrm{clean}}(s,a)=1\), then the dirt level at the robot's current
+cell is updated according to
+\[
+d_g^*=
+\begin{cases}
+0, & d_g=1 \land a_{\mathrm{eff}}\in\{\text{Wipe},\text{DeepClean}\},\\
+0, & d_g=2 \land a_{\mathrm{eff}}\in\{\text{Mop},\text{DeepClean}\},\\
+2, & d_g=3 \land a_{\mathrm{eff}}=\text{Wipe},\\
+1, & d_g=3 \land a_{\mathrm{eff}}=\text{Mop},\\
+0, & d_g=3 \land a_{\mathrm{eff}}=\text{DeepClean},\\
+d_g, & \text{otherwise}.
+\end{cases}
+\]
+
+For all other cells,
+\[
+d_x^*=d_x
+\qquad
+\forall x\neq g.
+\]
+
+If \(\chi_{\mathrm{clean}}(s,a)=0\), then no cleaning effect is applied yet:
+\[
+\mathbf{d}^*=\mathbf{d}.
+\]
+
+This means that when a multi-step cleaning action starts, the dirt level does
+not immediately change. The cleaning effect is applied only on the final
+elementary step of the locked action.
+
+\paragraph{Exogenous Dirt Dynamics}
+
+After the elementary action is applied, dirt may spontaneously appear or worsen
+in each non-dock, non-obstacle tile, except for the tile currently being cleaned
+during a locked-cleaning process.
+
+For each
+\[
+x\in\mathcal{G}\setminus(\{g_D\}\cup O),
+\]
+the next dirt level \(d_x'\) is sampled from the exogenous dirt dynamics, unless
+\(x=g\) and the robot is currently executing a cleaning action.
+
+If the robot is currently executing a cleaning action at tile \(g\), then that
+tile is excluded from exogenous dirt dynamics during the current elementary
+transition. This prevents the tile being cleaned from becoming dirty or worse
+while the cleaning process is ongoing.
+
+For other eligible tiles, the dirt dynamics are defined as follows.
+
+If the tile is clean:
+\[
+p(d_x'\mid d_x^*=0)=
+\begin{cases}
+\epsilon_1, & d_x'=1,\\
+\epsilon_2, & d_x'=2,\\
+\epsilon_3, & d_x'=3,\\
+1-(\epsilon_1+\epsilon_2+\epsilon_3), & d_x'=0,
+\end{cases}
+\]
+where
+\[
+\epsilon_1\ge \epsilon_2\ge \epsilon_3\ge 0.
+\]
+
+If the tile contains dry dust:
+\[
+p(d_x'\mid d_x^*=1)=
+\begin{cases}
+\eta_{13}, & d_x'=3,\\
+1-\eta_{13}, & d_x'=1.
+\end{cases}
+\]
+
+If the tile contains wet dirt:
+\[
+p(d_x'\mid d_x^*=2)=
+\begin{cases}
+\eta_{23}, & d_x'=3,\\
+1-\eta_{23}, & d_x'=2.
+\end{cases}
+\]
+
+Sticky dirt remains sticky until cleaned:
+\[
+p(d_x'\mid d_x^*=3)=
+\begin{cases}
+1, & d_x'=3,\\
+0, & \text{otherwise}.
+\end{cases}
+\]
+
+The dock and obstacle cells are always enforced to remain clean:
+\[
+d'_{g_D}=0,
+\qquad
+d'_x=0
+\quad
+\forall x\in O.
+\]
+
+\paragraph{Full Transition}
+
+Combining all components, the transition distribution is
+\[
+p(s'\mid s,a)
+=
+\mathbb{I}[g_D'=g_D]
+\cdot
+\mathbb{I}[O'=O]
+\cdot
+p(g'\mid s,a_{\mathrm{eff}})
+\cdot
+p(b'\mid s,a_{\mathrm{eff}},g')
+\cdot
+p(\ell',m'\mid s,a)
+\cdot
+p(\mathbf{d}'\mid s,a_{\mathrm{eff}},g',b',\ell,m).
+\]
+
+The dock location and obstacle configuration remain fixed, while the robot
+position, battery level, lock variables, and dirt configuration evolve according
+to their respective elementary-time-step transition rules.
+
+\subsubsection{Reward Function \texorpdfstring{$\mathcal{R}$}{R}}
+
+Define the total dirt level in the environment as
+\[
+D(\mathbf{d})=\sum_{x\in\mathcal{G}} d_x.
+\]
+
+The total dirt level represents the overall cleanliness of the environment.
+Even when the robot is executing a multi-step cleaning action, time still
+progresses and dirt may evolve in other locations. Therefore, the dirt penalty
+remains active at every elementary time step.
+
+We use the shaped reward
+\[
+\mathcal{R}(s,a,s')
+=
+-c_{\mathrm{step}}
+-\lambda D(\mathbf{d}')
++
+r_{\mathrm{case}}(s,a_{\mathrm{eff}},s')
+-
+C_{\mathrm{fail}}\cdot\mathbb{I}[s'=s_{\mathrm{fail}}],
+\]
+where \(c_{\mathrm{step}}>0\), \(\lambda>0\), and
+\(C_{\mathrm{fail}}>0\). In the scaled implementation, the failure penalty is
+set to
+\[
+C_{\mathrm{fail}}=500.
+\]
+
+The reward is computed at every elementary time step. During a multi-step
+cleaning action, the step cost and dirt penalty are incurred at every step,
+while the main cleaning reward or cleaning penalty is applied only when the
+cleaning action is completed.
+
+\paragraph{Movement}
+
+Let \(\tilde g(a_{\mathrm{eff}})=g+u(a_{\mathrm{eff}})\). For movement actions,
+\[
+r_{\mathrm{case}}(s,a_{\mathrm{eff}},s')
+=
+\begin{cases}
+-c_{\mathrm{move}},
+& a_{\mathrm{eff}}\in\{\text{N},\text{S},\text{E},\text{W}\},
+\ \tilde g(a_{\mathrm{eff}})\in\mathcal{G}\setminus O,
+\ g'\neq g,\\
+-c_{\mathrm{move}}-c_{\mathrm{slip}},
+& a_{\mathrm{eff}}\in\{\text{N},\text{S},\text{E},\text{W}\},
+\ \tilde g(a_{\mathrm{eff}})\in\mathcal{G}\setminus O,
+\ g'=g,\\
+-c_{\mathrm{move}}-c_{\mathrm{bump}},
+& a_{\mathrm{eff}}\in\{\text{N},\text{S},\text{E},\text{W}\},
+\ \tilde g(a_{\mathrm{eff}})\notin\mathcal{G}\setminus O,
+\ g'=g.
+\end{cases}
+\]
+
+\paragraph{Stay}
+
+\[
+r_{\mathrm{case}}(s,\text{Stay},s')
+=
+-c_{\mathrm{idle}}.
+\]
+
+\paragraph{Cleaning}
+
+Cleaning rewards are applied only when the cleaning action is completed.
+
+If the robot attempts to clean at the dock, the action is invalid and receives
+an immediate penalty:
+\[
+r_{\mathrm{case}}(s,a_{\mathrm{eff}},s')
+=
+-c_{\mathrm{clean}}-c_{\mathrm{dock}},
+\]
+for
+\[
+a_{\mathrm{eff}}\in\{\text{Wipe},\text{Mop},\text{DeepClean}\},
+\qquad
+g=g_D.
+\]
+
+If the robot is executing a valid cleaning action but the cleaning process is
+not yet complete, then
+\[
+r_{\mathrm{case}}(s,a_{\mathrm{eff}},s')=0,
+\]
+for
+\[
+a_{\mathrm{eff}}\in\{\text{Wipe},\text{Mop},\text{DeepClean}\},
+\qquad
+g\neq g_D,
+\qquad
+\chi_{\mathrm{clean}}(s,a)=0.
+\]
+
+If the current elementary step completes the cleaning action, the cleaning reward
+is
+\[
+r_{\mathrm{case}}(s,a_{\mathrm{eff}},s')
+=
+\alpha\cdot
+\mathbb{I}\!\left[D(\mathbf{d}^*)<D(\mathbf{d})\right]
+-
+c_{\mathrm{clean}}
+-
+c_{\mathrm{waste}}\cdot
+\mathbb{I}\!\left[D(\mathbf{d}^*)=D(\mathbf{d})\right],
+\]
+for
+\[
+a_{\mathrm{eff}}\in\{\text{Wipe},\text{Mop},\text{DeepClean}\},
+\qquad
+g\neq g_D,
+\qquad
+\chi_{\mathrm{clean}}(s,a)=1.
+\]
+
+Here, \(\alpha>0\) is the reward for successfully improving cleanliness,
+\(c_{\mathrm{clean}}>0\) is the operational cost of completing a cleaning action,
+and \(c_{\mathrm{waste}}>0\) penalizes cleaning actions that do not improve the
+dirt map.
+
+\paragraph{Charging}
+
+Charging succeeds only at the dock:
+\[
+r_{\mathrm{case}}(s,\text{Charge},s')
+=
+\begin{cases}
+-c_{\mathrm{charge}}, & g=g_D,\ b<100,\\
+-c_{\mathrm{charge}}-c_{\mathrm{full}}, & g=g_D,\ b=100,\\
+-c_{\mathrm{charge}}-c_{\mathrm{away}}, & g\neq g_D.
+\end{cases}
+\]
+
+\paragraph{Depletion}
+
+The failure penalty is applied only once, at the moment the process transitions
+into the failure state:
+\[
+-C_{\mathrm{fail}}\cdot\mathbb{I}[s'=s_{\mathrm{fail}}].
+\]
+
+After entering \(s_{\mathrm{fail}}\), the episode terminates.
+
+\subsubsection{Initial State Distribution \texorpdfstring{$\mathring{p}$}{p0}}
+
+The initial state distribution models the possible initial conditions of the
+environment and the robot.
+
+The docking station is sampled randomly:
+\[
+g_D\sim P_D,
+\qquad
+P_D(g)=\frac{1}{|\mathcal{G}|},
+\quad
+g\in\mathcal{G}.
+\]
+
+The robot always starts from the dock:
+\[
+g_0=g_D.
+\]
+
+The obstacle configuration is sampled as
+\[
+O_0\sim P_O(\cdot\mid g_D),
+\]
+where
+\[
+P_O(O\mid g_D)=
+\frac{1}{\binom{|\mathcal{G}|-1}{n}},
+\qquad
+O\subset\mathcal{G}\setminus\{g_D\},
+\quad
+|O|=n.
+\]
+
+The initial battery level is sampled from
+\[
+b_0\sim P_B,
+\]
+where
+\[
+P_B(b)=\frac{1}{101},
+\qquad
+b\in\{0,1,\dots,100\}.
+\]
+
+The initial dirt map is sampled independently for each non-dock, non-obstacle
+cell:
+\[
+p(d_{0,x}=j\mid O_0,g_D)=q_j,
+\qquad
+j\in\{0,1,2,3\},
+\]
+for
+\[
+x\in\mathcal{G}\setminus(\{g_D\}\cup O_0).
+\]
+
+The dock and obstacle cells are initialized as clean:
+\[
+d_{0,g_D}=0,
+\qquad
+d_{0,x}=0
+\quad
+\forall x\in O_0.
+\]
+
+At the beginning of the episode, the robot is not locked into any cleaning
+action:
+\[
+\ell_0=\varnothing,
+\qquad
+m_0=0.
+\]
+
+The full initial state distribution is
+\[
+\Phi_{\mathrm{geom}}
+=
+P_D(g_D)\,P_O(O\mid g_D)\,\mathbb{I}[g=g_D],
+\]
+\[
+\Phi_{\mathrm{dirt}}
+=
+\prod_{x\in\mathcal{G}\setminus(\{g_D\}\cup O)} q_{d_x}
+\,\mathbb{I}[d_{g_D}=0]
+\,\prod_{x\in O}\mathbb{I}[d_x=0],
+\]
+\[
+\Phi_{\mathrm{lock}}
+=
+\mathbb{I}[\ell=\varnothing]\,\mathbb{I}[m=0].
+\]
+Therefore,
+\[
+\mathring{p}(g,b,g_D,O,\mathbf{d},\ell,m)
+=
+\Phi_{\mathrm{geom}}\,P_B(b)\,\Phi_{\mathrm{dirt}}\,\Phi_{\mathrm{lock}}.
+\]
+
+\subsubsection{Policy under Locked Actions}
+
+The agent's policy is only freely applied in states where \(m=0\). For free
+states, the policy selects an action:
+\[
+\pi(a\mid s),
+\qquad
+m=0.
+\]
+
+For locked states, the effective policy is forced to continue the ongoing
+cleaning action:
+\[
+\pi_{\mathrm{eff}}(a\mid s)=
+\begin{cases}
+\pi(a\mid s), & m=0,\\
+\mathbb{I}[a=\ell], & m>0.
+\end{cases}
+\]
+
+For deterministic policies, this can be written as
+\[
+\pi_{\mathrm{eff}}(s)=
+\begin{cases}
+\pi(s), & m=0,\\
+\ell, & m>0.
+\end{cases}
+\]
+
+Thus, the agent does not make a new free decision while
+\[
+m>0.
+\]
+
+\subsubsection{Bellman Equation under Locked Actions}
+
+For value-based methods, the Bellman optimality equation must account for forced
+continuation in locked states:
+\[
+V^*(s)=
+\begin{cases}
+\displaystyle
+\max_{a\in\mathcal{A}}
+\sum_{s'}p(s'\mid s,a)
+\left[
+\mathcal{R}(s,a,s')+\gamma V^*(s')
+\right],
+& m=0,\\[3ex]
+\displaystyle
+\sum_{s'}p(s'\mid s,\ell)
+\left[
+\mathcal{R}(s,\ell,s')+\gamma V^*(s')
+\right],
+& m>0.
+\end{cases}
+\]
+
+For policy evaluation,
+\[
+V^\pi(s)=
+\sum_{s'}p(s'\mid s,\pi_{\mathrm{eff}}(s))
+\left[
+\mathcal{R}(s,\pi_{\mathrm{eff}}(s),s')+\gamma V^\pi(s')
+\right].
+\]
+
+This ensures that algorithms such as Policy Iteration, Value Iteration, and
+Q-Learning do not incorrectly assume that the agent can freely choose new actions
+during locked-cleaning states.
+
+\subsubsection{Observation for Learning Agents}
+
+For learning-based agents, the observation must include the locked-action status.
+The observation vector is
+\[
+o=
+[x,y,b,d_1,\dots,d_k,\ell_{\mathrm{code}},m],
+\]
+where \(k\) is the number of traversable dirt-tracked cells in the scaled
+environment.
+
+The lock-action code is defined as
+\[
+\ell_{\mathrm{code}}=
+\begin{cases}
+0, & \ell=\varnothing,\\
+1, & \ell=\text{Wipe},\\
+2, & \ell=\text{Mop},\\
+3, & \ell=\text{DeepClean}.
+\end{cases}
+\]
+
+This allows the agent to distinguish between free states and locked-cleaning
+states.
+
+\subsubsection{DQN Adjustment under Locked Actions}
+
+For DQN, action selection must also respect locked states. If the current state
+is free, the action may be selected using epsilon-greedy exploration or the
+network argmax. If the current state is locked, the executed action is
+forced to be
+\[
+a=\ell.
+\]
+
+The replay buffer stores transitions of the form
+\[
+(s,a,r,s',\text{done},a_{\mathrm{forced}}'),
+\]
+where \(a_{\mathrm{forced}}'\) is the forced action in the next state if
+\(s'\) is locked.
+
+The DQN target is
+\[
+y=
+\begin{cases}
+r+\gamma\max_{a'}Q_{\mathrm{target}}(s',a'), & s' \text{ is free},\\
+r+\gamma Q_{\mathrm{target}}(s',\ell'), & s' \text{ is locked}.
+\end{cases}
+\]
+
+This prevents the DQN from learning artificial action choices in states where
+the robot is actually forced to continue an ongoing cleaning action.
+
+\subsubsection{Conclusion on the MDP Status of the Model}
+
+The formulation remains a valid MDP because every transition advances
+the system by exactly one elementary time step:
+\[
+t\rightarrow t+1.
+\]
+
+Multi-step cleaning actions are handled by augmenting the state with
+\(\ell\) and \(m\). Since the current state contains the robot position, battery
+level, dock location, obstacle layout, dirt map, current locked action, and
+remaining locked duration, all information needed to determine the distribution
+of future states is available in the present state.
+
+Therefore, the Markov property is preserved.
+
