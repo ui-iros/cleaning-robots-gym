@@ -1,0 +1,146 @@
+{
+  "DQN": {
+    "num_seeds": 3,
+    "seeds": [
+      12345,
+      12346,
+      12347
+    ],
+    "test_mean_across_seeds": -558.1766666666667,
+    "test_std_across_seeds": 4.472093717960576,
+    "within_run_test_std_mean": 41.42899846419696,
+    "runtime_total_mean_seconds": 340.87158510000637,
+    "runtime_total_std_seconds": 6.1135013689177296,
+    "runs": [
+      {
+        "seed": 12345,
+        "output_dir": "D:\\Program Files\\Materi Kuliah\\mrl26\\project\\p2gym\\submission\\p2gym-2306217430\\code\\logs\\multiseed_v2\\dqn\\seed_12345",
+        "test_mean": -552.26,
+        "test_std": 35.53564970561253,
+        "runtime_total_seconds": 339.6346662000142
+      },
+      {
+        "seed": 12346,
+        "output_dir": "D:\\Program Files\\Materi Kuliah\\mrl26\\project\\p2gym\\submission\\p2gym-2306217430\\code\\logs\\multiseed_v2\\dqn\\seed_12346",
+        "test_mean": -559.2,
+        "test_std": 41.88173826383046,
+        "runtime_total_seconds": 334.07958760000474
+      },
+      {
+        "seed": 12347,
+        "output_dir": "D:\\Program Files\\Materi Kuliah\\mrl26\\project\\p2gym\\submission\\p2gym-2306217430\\code\\logs\\multiseed_v2\\dqn\\seed_12347",
+        "test_mean": -563.07,
+        "test_std": 46.86960742314789,
+        "runtime_total_seconds": 348.90050150000025
+      }
+    ]
+  },
+  "REINFORCE with baseline": {
+    "num_seeds": 3,
+    "seeds": [
+      12345,
+      12346,
+      12347
+    ],
+    "test_mean_across_seeds": -810.5666666666666,
+    "test_std_across_seeds": 161.99157886205757,
+    "within_run_test_std_mean": 925.343752824106,
+    "runtime_total_mean_seconds": 141.6469296666619,
+    "runtime_total_std_seconds": 5.517943303643344,
+    "runs": [
+      {
+        "seed": 12345,
+        "output_dir": "D:\\Program Files\\Materi Kuliah\\mrl26\\project\\p2gym\\submission\\p2gym-2306217430\\code\\logs\\multiseed_v2\\deep_pg_baseline\\seed_12345",
+        "test_mean": -922.91,
+        "test_std": 1363.6324603425953,
+        "runtime_total_seconds": 134.76874699999462
+      },
+      {
+        "seed": 12346,
+        "output_dir": "D:\\Program Files\\Materi Kuliah\\mrl26\\project\\p2gym\\submission\\p2gym-2306217430\\code\\logs\\multiseed_v2\\deep_pg_baseline\\seed_12346",
+        "test_mean": -581.49,
+        "test_std": 51.82648840120272,
+        "runtime_total_seconds": 141.89392139999836
+      },
+      {
+        "seed": 12347,
+        "output_dir": "D:\\Program Files\\Materi Kuliah\\mrl26\\project\\p2gym\\submission\\p2gym-2306217430\\code\\logs\\multiseed_v2\\deep_pg_baseline\\seed_12347",
+        "test_mean": -927.3,
+        "test_std": 1360.57230972852,
+        "runtime_total_seconds": 148.2781205999927
+      }
+    ]
+  },
+  "REINFORCE without baseline": {
+    "num_seeds": 3,
+    "seeds": [
+      12345,
+      12346,
+      12347
+    ],
+    "test_mean_across_seeds": -705.9833333333332,
+    "test_std_across_seeds": 85.49963365743481,
+    "within_run_test_std_mean": 128.61996591024197,
+    "runtime_total_mean_seconds": 135.51774139999665,
+    "runtime_total_std_seconds": 5.553417870687605,
+    "runs": [
+      {
+        "seed": 12345,
+        "output_dir": "D:\\Program Files\\Materi Kuliah\\mrl26\\project\\p2gym\\submission\\p2gym-2306217430\\code\\logs\\multiseed_v2\\deep_pg_no_baseline\\seed_12345",
+        "test_mean": -787.96,
+        "test_std": 154.61561499408782,
+        "runtime_total_seconds": 141.77571879999596
+      },
+      {
+        "seed": 12346,
+        "output_dir": "D:\\Program Files\\Materi Kuliah\\mrl26\\project\\p2gym\\submission\\p2gym-2306217430\\code\\logs\\multiseed_v2\\deep_pg_no_baseline\\seed_12346",
+        "test_mean": -588.02,
+        "test_std": 55.80519330671653,
+        "runtime_total_seconds": 128.27913419999823
+      },
+      {
+        "seed": 12347,
+        "output_dir": "D:\\Program Files\\Materi Kuliah\\mrl26\\project\\p2gym\\submission\\p2gym-2306217430\\code\\logs\\multiseed_v2\\deep_pg_no_baseline\\seed_12347",
+        "test_mean": -741.97,
+        "test_std": 175.43908942992152,
+        "runtime_total_seconds": 136.49837119999574
+      }
+    ]
+  },
+  "TRPO": {
+    "num_seeds": 3,
+    "seeds": [
+      12345,
+      12346,
+      12347
+    ],
+    "test_mean_across_seeds": -565.54,
+    "test_std_across_seeds": 2.708849694365984,
+    "within_run_test_std_mean": 45.48029527370329,
+    "runtime_total_mean_seconds": 91.85657036665846,
+    "runtime_total_std_seconds": 4.201868533975767,
+    "runs": [
+      {
+        "seed": 12345,
+        "output_dir": "D:\\Program Files\\Materi Kuliah\\mrl26\\project\\p2gym\\submission\\p2gym-2306217430\\code\\logs\\multiseed_v2\\trpo\\seed_12345",
+        "test_mean": -562.36,
+        "test_std": 43.23205292372778,
+        "runtime_total_seconds": 86.07611299998825
+      },
+      {
+        "seed": 12346,
+        "output_dir": "D:\\Program Files\\Materi Kuliah\\mrl26\\project\\p2gym\\submission\\p2gym-2306217430\\code\\logs\\multiseed_v2\\trpo\\seed_12346",
+        "test_mean": -565.28,
+        "test_std": 47.7765800366665,
+        "runtime_total_seconds": 95.939813399993
+      },
+      {
+        "seed": 12347,
+        "output_dir": "D:\\Program Files\\Materi Kuliah\\mrl26\\project\\p2gym\\submission\\p2gym-2306217430\\code\\logs\\multiseed_v2\\trpo\\seed_12347",
+        "test_mean": -568.98,
+        "test_std": 45.432252860715586,
+        "runtime_total_seconds": 93.55378469999414
+      }
+    ]
+  }
+}
