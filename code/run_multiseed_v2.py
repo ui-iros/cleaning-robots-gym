@@ -15,6 +15,7 @@ from deep_policy_gradient import (
     DeepPolicyGradientConfig,
     run_deep_policy_gradient_experiment,
 )
+from a2c import A2CConfig, run_a2c_experiment
 from dqn import DQNConfig, run_dqn_experiment
 from ppo import PPOConfig, run_ppo_experiment
 from trpo import TRPOConfig, run_trpo_experiment
@@ -201,6 +202,29 @@ def run_multiseed_experiment(
             }
         )
     summary["PPO"] = _aggregate_run_summaries(ppo_runs)
+
+    a2c_runs: List[Dict] = []
+    for seed in seeds:
+        run_output_dir = _seed_dir(output_dir, "a2c", seed)
+        results = run_a2c_experiment(
+            num_episodes=num_episodes,
+            steps_per_episode=steps_per_episode,
+            eval_episodes=eval_episodes,
+            output_dir=run_output_dir,
+            show_plot=False,
+            config=A2CConfig(seed=seed),
+        )
+        a2c_data = results["A2C"]
+        a2c_runs.append(
+            {
+                "seed": seed,
+                "output_dir": str(run_output_dir),
+                "test_mean": float(a2c_data["test_mean"]),
+                "test_std": float(a2c_data["test_std"]),
+                "runtime_total_seconds": float(a2c_data["runtime_seconds"]["total"]),
+            }
+        )
+    summary["A2C"] = _aggregate_run_summaries(a2c_runs)
 
     summary_file = output_dir / "multiseed_summary.json"
     with open(summary_file, "w", encoding="utf-8") as file:

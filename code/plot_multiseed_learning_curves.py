@@ -52,6 +52,13 @@ ALGORITHMS: Dict[str, Dict[str, str]] = {
         "label": "PPO",
         "color": "#9467bd",
     },
+    "A2C": {
+        "subdir": "a2c",
+        "filename": "a2c_v2_results.json",
+        "key": "A2C",
+        "label": "A2C",
+        "color": "#8c564b",
+    },
 }
 
 

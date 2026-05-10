@@ -48,6 +48,11 @@ def build_deep_rl_comparison_figure() -> Path:
             LOGS_DIR / "ppo_v2" / "ppo_v2_results.json",
             "#9467bd",
         ),
+        (
+            "A2C",
+            LOGS_DIR / "a2c_v2" / "a2c_v2_results.json",
+            "#8c564b",
+        ),
     ]
 
     labels = []

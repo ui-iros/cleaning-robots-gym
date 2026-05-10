@@ -1,11 +1,12 @@
 """
-Run a saved policy and export episode trajectories for DQN, Deep Policy Gradient, TRPO, or PPO.
+Run a saved policy and export episode trajectories for DQN, Deep Policy Gradient, TRPO, PPO, or A2C.
 
 Usage:
     python simulate.py --algorithm dqn --num_episodes 10
     python simulate.py --algorithm deep_pg --num_episodes 5
     python simulate.py --algorithm trpo --num_episodes 3
     python simulate.py --algorithm ppo --num_episodes 3
+    python simulate.py --algorithm a2c --num_episodes 3
 """
 
 import argparse
@@ -19,6 +20,7 @@ import torch
 
 from dqn import DQNAgent, DQNConfig
 from deep_policy_gradient import DeepPolicyGradientAgent, DeepPolicyGradientConfig
+from a2c import A2CAgent, A2CConfig
 from ppo import PPOAgent, PPOConfig
 from trpo import TRPOAgent, TRPOConfig
 
@@ -52,9 +54,9 @@ def simulate_trained_policy(
     
     algorithm = algorithm.lower().strip()
     
-    if algorithm not in ['dqn', 'deep_pg', 'deep_policy_gradient', 'trpo', 'ppo']:
+    if algorithm not in ['dqn', 'deep_pg', 'deep_policy_gradient', 'trpo', 'ppo', 'a2c']:
         raise ValueError(
-            f"Unknown algorithm: {algorithm}. Must be 'dqn', 'deep_pg', 'trpo', or 'ppo'"
+            f"Unknown algorithm: {algorithm}. Must be 'dqn', 'deep_pg', 'trpo', 'ppo', or 'a2c'"
         )
     
     # Normalize algorithm name
@@ -88,6 +90,12 @@ def simulate_trained_policy(
         agent.policy_net.eval()
         agent.value_net.eval()
         algo_name = "PPO"
+    elif algorithm == 'a2c':
+        agent = A2CAgent(env, A2CConfig())
+        agent.load(model_path)
+        agent.policy_net.eval()
+        agent.value_net.eval()
+        algo_name = "A2C"
     
     print("=" * 60)
     print(f"Simulating {algo_name} Policy")
@@ -119,6 +127,8 @@ def simulate_trained_policy(
                 elif algorithm == 'trpo':
                     action, _, _, _, _ = agent.sample_action(obs, training=False)
                 elif algorithm == 'ppo':
+                    action, _, _, _ = agent.sample_action(obs, training=False)
+                elif algorithm == 'a2c':
                     action, _, _, _ = agent.sample_action(obs, training=False)
                 
                 # Execute action
@@ -211,6 +221,7 @@ def simulate_all_algorithms(
         ('deep_pg', 'logs/deep_pg_v2/deep_pg_v2_policy.pt'),
         ('trpo', 'logs/trpo_v2/trpo_v2_policy.pt'),
         ('ppo', 'logs/ppo_v2/ppo_v2_policy.pt'),
+        ('a2c', 'logs/a2c_v2/a2c_v2_policy.pt'),
     ]
     
     for algo_name, model_path in algorithms:
