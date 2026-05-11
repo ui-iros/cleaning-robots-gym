@@ -1,0 +1,23 @@
+grid_rows: 2
+grid_cols: 2
+battery_capacity: 10
+charge_amount: 3
+max_steps: 200
+dock_position: [1, 1]
+obstacle:
+  mode: sampled
+  include_in_observation: true
+p_move: 0.9
+epsilon: 0.2
+eta_13: 0.25
+eta_23: 0.5
+random_seed: 12345
+initial_dirt_probs:
+  q0: 0.4
+  q1: 0.3
+  q2: 0.2
+  q3: 0.1
+rewards:
+  step_cost: 1.0
+  dirt_penalty_scale: 0.5
+  depletion_penalty: 500.0
