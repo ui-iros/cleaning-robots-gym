@@ -55,14 +55,4 @@ deviation across seeds, and mean total runtime. The same multi-seed setup is
 used for DQN, REINFORCE with baseline, REINFORCE without baseline, and TRPO,
 and the results are discussed in Section~4.
 
-The main output files used in this project are:
-\begin{itemize}
-\item \url{code/logs/v1_experiment_results.json} for the classic \texttt{v1} benchmark,
-\item \url{code/logs/dqn_v2/dqn_v2_results.json} for DQN on \texttt{v2},
-\item \url{code/logs/deep_pg_v2/deep_pg_v2_results.json} for Deep Policy Gradient on \texttt{v2},
-\item \url{code/logs/trpo_v2/trpo_v2_results.json} for TRPO on \texttt{v2},
-\item \url{code/logs/multiseed_v2/multiseed_summary.json} for the aggregated three-seed \texttt{v2} benchmark, and
-\item \url{code/logs/multiseed_v2/multiseed_summary.png} for the corresponding multi-seed visual summary.
-\end{itemize}
-
 With this structure, \texttt{v1} is used for exact tabular planning and compact classic RL experiments, while \texttt{v2} is used to test the deep reinforcement learning methods on a larger and more difficult robot-vacuum environment.
