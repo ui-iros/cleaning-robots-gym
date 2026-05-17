@@ -17,12 +17,13 @@ from typing import Dict, List, Optional, Tuple
 import gymnasium as gym
 import numpy as np
 import torch
+from sb3_contrib import TRPO as SB3TRPO
+from stable_baselines3 import A2C as SB3A2C
+from stable_baselines3 import DQN as SB3DQN
+from stable_baselines3 import PPO as SB3PPO
 
-from dqn import DQNAgent, DQNConfig
 from deep_policy_gradient import DeepPolicyGradientAgent, DeepPolicyGradientConfig
-from a2c import A2CAgent, A2CConfig
-from ppo import PPOAgent, PPOConfig
-from trpo import TRPOAgent, TRPOConfig
+from sb3_experiments import make_v2_env
 
 
 def simulate_trained_policy(
@@ -63,15 +64,19 @@ def simulate_trained_policy(
     if algorithm == 'deep_policy_gradient':
         algorithm = 'deep_pg'
     
-    # Create environment
-    env = gym.make("VacuumCleaner-v2")
-    
-    # Initialize agent and load model
+    sb3_models = {
+        "dqn": ("DQN", SB3DQN),
+        "trpo": ("TRPO", SB3TRPO),
+        "ppo": ("PPO", SB3PPO),
+        "a2c": ("A2C", SB3A2C),
+    }
+
+    env = make_v2_env(seed=12345, reward_clip=None) if algorithm in sb3_models else gym.make("VacuumCleaner-v2")
+    model = None
+
     if algorithm == 'dqn':
-        agent = DQNAgent(env, DQNConfig())
-        agent.load(model_path)
-        agent.policy_net.eval()
-        algo_name = "DQN"
+        algo_name, model_class = sb3_models[algorithm]
+        model = model_class.load(model_path, env=env)
     elif algorithm == 'deep_pg':
         agent = DeepPolicyGradientAgent(env, DeepPolicyGradientConfig())
         agent.load(model_path)
@@ -79,23 +84,14 @@ def simulate_trained_policy(
         agent.value_net.eval()
         algo_name = "Deep Policy Gradient"
     elif algorithm == 'trpo':
-        agent = TRPOAgent(env, TRPOConfig())
-        agent.load(model_path)
-        agent.policy_net.eval()
-        agent.value_net.eval()
-        algo_name = "TRPO"
+        algo_name, model_class = sb3_models[algorithm]
+        model = model_class.load(model_path, env=env)
     elif algorithm == 'ppo':
-        agent = PPOAgent(env, PPOConfig())
-        agent.load(model_path)
-        agent.policy_net.eval()
-        agent.value_net.eval()
-        algo_name = "PPO"
+        algo_name, model_class = sb3_models[algorithm]
+        model = model_class.load(model_path, env=env)
     elif algorithm == 'a2c':
-        agent = A2CAgent(env, A2CConfig())
-        agent.load(model_path)
-        agent.policy_net.eval()
-        agent.value_net.eval()
-        algo_name = "A2C"
+        algo_name, model_class = sb3_models[algorithm]
+        model = model_class.load(model_path, env=env)
     
     print("=" * 60)
     print(f"Simulating {algo_name} Policy")
@@ -120,16 +116,11 @@ def simulate_trained_policy(
             
             for step in range(steps_per_episode):
                 # Get action from policy
-                if algorithm == 'dqn':
-                    action = agent.get_effective_action(obs, training=False)
+                if model is not None:
+                    action, _ = model.predict(obs, deterministic=True)
+                    action = int(action)
                 elif algorithm == 'deep_pg':
                     action, _, _ = agent.sample_action(obs, training=False)
-                elif algorithm == 'trpo':
-                    action, _, _, _, _ = agent.sample_action(obs, training=False)
-                elif algorithm == 'ppo':
-                    action, _, _, _ = agent.sample_action(obs, training=False)
-                elif algorithm == 'a2c':
-                    action, _, _, _ = agent.sample_action(obs, training=False)
                 
                 # Execute action
                 next_obs, reward, terminated, truncated, info = env.step(action)
@@ -217,11 +208,11 @@ def simulate_all_algorithms(
     all_results = {}
     
     algorithms = [
-        ('dqn', 'logs/dqn_v2/dqn_v2_policy.pt'),
+        ('dqn', 'logs/dqn_v2/dqn_v2_policy.zip'),
         ('deep_pg', 'logs/deep_pg_v2/deep_pg_v2_policy.pt'),
-        ('trpo', 'logs/trpo_v2/trpo_v2_policy.pt'),
-        ('ppo', 'logs/ppo_v2/ppo_v2_policy.pt'),
-        ('a2c', 'logs/a2c_v2/a2c_v2_policy.pt'),
+        ('trpo', 'logs/trpo_v2/trpo_v2_policy.zip'),
+        ('ppo', 'logs/ppo_v2/ppo_v2_policy.zip'),
+        ('a2c', 'logs/a2c_v2/a2c_v2_policy.zip'),
     ]
     
     for algo_name, model_path in algorithms:
@@ -268,7 +259,7 @@ if __name__ == "__main__":
         "--algorithm",
         type=str,
         default="all",
-        choices=["dqn", "deep_pg", "trpo", "all"],
+        choices=["dqn", "deep_pg", "trpo", "ppo", "a2c", "all"],
         help="Algorithm to simulate (default: all)",
     )
     parser.add_argument(
@@ -308,9 +299,11 @@ if __name__ == "__main__":
         if args.model_path is None:
             # Use default paths
             default_paths = {
-                "dqn": "logs/dqn_v2/dqn_v2_policy.pt",
+                "dqn": "logs/dqn_v2/dqn_v2_policy.zip",
                 "deep_pg": "logs/deep_pg_v2/deep_pg_v2_policy.pt",
-                "trpo": "logs/trpo_v2/trpo_v2_policy.pt",
+                "trpo": "logs/trpo_v2/trpo_v2_policy.zip",
+                "ppo": "logs/ppo_v2/ppo_v2_policy.zip",
+                "a2c": "logs/a2c_v2/a2c_v2_policy.zip",
             }
             args.model_path = default_paths.get(args.algorithm)
             if args.model_path is None:
