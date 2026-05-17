@@ -11,10 +11,6 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from deep_policy_gradient import (
-    DeepPolicyGradientConfig,
-    run_deep_policy_gradient_experiment,
-)
 from a2c import A2CConfig, run_a2c_experiment
 from dqn import DQNConfig, run_dqn_experiment
 from ppo import PPOConfig, run_ppo_experiment
@@ -110,52 +106,6 @@ def run_multiseed_experiment(
             }
         )
     summary["DQN"] = _aggregate_run_summaries(dqn_runs)
-
-    deep_pg_runs: List[Dict] = []
-    for seed in seeds:
-        run_output_dir = _seed_dir(output_dir, "deep_pg_baseline", seed)
-        results = run_deep_policy_gradient_experiment(
-            num_episodes=num_episodes,
-            steps_per_episode=steps_per_episode,
-            eval_episodes=eval_episodes,
-            output_dir=run_output_dir,
-            show_plot=False,
-            config=DeepPolicyGradientConfig(seed=seed, use_baseline=True),
-        )
-        pg_data = results["Deep Policy Gradient"]
-        deep_pg_runs.append(
-            {
-                "seed": seed,
-                "output_dir": str(run_output_dir),
-                "test_mean": float(pg_data["test_mean"]),
-                "test_std": float(pg_data["test_std"]),
-                "runtime_total_seconds": float(pg_data["runtime_seconds"]["total"]),
-            }
-        )
-    summary["REINFORCE with baseline"] = _aggregate_run_summaries(deep_pg_runs)
-
-    deep_pg_no_baseline_runs: List[Dict] = []
-    for seed in seeds:
-        run_output_dir = _seed_dir(output_dir, "deep_pg_no_baseline", seed)
-        results = run_deep_policy_gradient_experiment(
-            num_episodes=num_episodes,
-            steps_per_episode=steps_per_episode,
-            eval_episodes=eval_episodes,
-            output_dir=run_output_dir,
-            show_plot=False,
-            config=DeepPolicyGradientConfig(seed=seed, use_baseline=False),
-        )
-        pg_data = results["Deep Policy Gradient"]
-        deep_pg_no_baseline_runs.append(
-            {
-                "seed": seed,
-                "output_dir": str(run_output_dir),
-                "test_mean": float(pg_data["test_mean"]),
-                "test_std": float(pg_data["test_std"]),
-                "runtime_total_seconds": float(pg_data["runtime_seconds"]["total"]),
-            }
-        )
-    summary["REINFORCE without baseline"] = _aggregate_run_summaries(deep_pg_no_baseline_runs)
 
     trpo_runs: List[Dict] = []
     for seed in seeds:

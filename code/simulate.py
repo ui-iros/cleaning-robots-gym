@@ -1,9 +1,8 @@
 """
-Run a saved policy and export episode trajectories for DQN, Deep Policy Gradient, TRPO, PPO, or A2C.
+Run a saved policy and export episode trajectories for DQN, TRPO, PPO, or A2C.
 
 Usage:
     python simulate.py --algorithm dqn --num_episodes 10
-    python simulate.py --algorithm deep_pg --num_episodes 5
     python simulate.py --algorithm trpo --num_episodes 3
     python simulate.py --algorithm ppo --num_episodes 3
     python simulate.py --algorithm a2c --num_episodes 3
@@ -16,13 +15,11 @@ from typing import Dict, List, Optional, Tuple
 
 import gymnasium as gym
 import numpy as np
-import torch
 from sb3_contrib import TRPO as SB3TRPO
 from stable_baselines3 import A2C as SB3A2C
 from stable_baselines3 import DQN as SB3DQN
 from stable_baselines3 import PPO as SB3PPO
 
-from deep_policy_gradient import DeepPolicyGradientAgent, DeepPolicyGradientConfig
 from sb3_experiments import make_v2_env
 
 
@@ -37,7 +34,7 @@ def simulate_trained_policy(
     Run a trained policy and export episode trajectories.
     
     Args:
-        algorithm: One of 'dqn', 'deep_pg', or 'trpo'
+        algorithm: One of 'dqn', 'trpo', 'ppo', or 'a2c'
         model_path: Path to the trained model checkpoint
         num_episodes: Number of episodes to simulate
         steps_per_episode: Max steps per episode
@@ -55,14 +52,10 @@ def simulate_trained_policy(
     
     algorithm = algorithm.lower().strip()
     
-    if algorithm not in ['dqn', 'deep_pg', 'deep_policy_gradient', 'trpo', 'ppo', 'a2c']:
+    if algorithm not in ['dqn', 'trpo', 'ppo', 'a2c']:
         raise ValueError(
-            f"Unknown algorithm: {algorithm}. Must be 'dqn', 'deep_pg', 'trpo', 'ppo', or 'a2c'"
+            f"Unknown algorithm: {algorithm}. Must be 'dqn', 'trpo', 'ppo', or 'a2c'"
         )
-    
-    # Normalize algorithm name
-    if algorithm == 'deep_policy_gradient':
-        algorithm = 'deep_pg'
     
     sb3_models = {
         "dqn": ("DQN", SB3DQN),
@@ -71,18 +64,11 @@ def simulate_trained_policy(
         "a2c": ("A2C", SB3A2C),
     }
 
-    env = make_v2_env(seed=12345, reward_clip=None) if algorithm in sb3_models else gym.make("VacuumCleaner-v2")
-    model = None
+    env = make_v2_env(seed=12345, reward_clip=None)
 
     if algorithm == 'dqn':
         algo_name, model_class = sb3_models[algorithm]
         model = model_class.load(model_path, env=env)
-    elif algorithm == 'deep_pg':
-        agent = DeepPolicyGradientAgent(env, DeepPolicyGradientConfig())
-        agent.load(model_path)
-        agent.policy_net.eval()
-        agent.value_net.eval()
-        algo_name = "Deep Policy Gradient"
     elif algorithm == 'trpo':
         algo_name, model_class = sb3_models[algorithm]
         model = model_class.load(model_path, env=env)
@@ -101,58 +87,49 @@ def simulate_trained_policy(
     episode_rewards: List[float] = []
     episode_lengths: List[int] = []
     
-    with torch.no_grad():
-        for episode_num in range(num_episodes):
-            obs, info = env.reset()
-            episode_reward = 0.0
-            episode_length = 0
-            
-            trajectory: Dict = {
-                "episode": episode_num,
-                "steps": [],
-                "total_reward": 0.0,
-                "final_length": 0,
+    for episode_num in range(num_episodes):
+        obs, info = env.reset()
+        episode_reward = 0.0
+        episode_length = 0
+
+        trajectory: Dict = {
+            "episode": episode_num,
+            "steps": [],
+            "total_reward": 0.0,
+            "final_length": 0,
+        }
+
+        for step in range(steps_per_episode):
+            action, _ = model.predict(obs, deterministic=True)
+            action = int(action)
+            next_obs, reward, terminated, truncated, info = env.step(action)
+            done = terminated or truncated
+
+            step_data = {
+                "step": step,
+                "observation": obs.tolist() if isinstance(obs, np.ndarray) else list(obs),
+                "action": int(action),
+                "reward": float(reward),
+                "next_observation": next_obs.tolist() if isinstance(next_obs, np.ndarray) else list(next_obs),
+                "done": bool(done),
             }
-            
-            for step in range(steps_per_episode):
-                # Get action from policy
-                if model is not None:
-                    action, _ = model.predict(obs, deterministic=True)
-                    action = int(action)
-                elif algorithm == 'deep_pg':
-                    action, _, _ = agent.sample_action(obs, training=False)
-                
-                # Execute action
-                next_obs, reward, terminated, truncated, info = env.step(action)
-                done = terminated or truncated
-                
-                # Record step
-                step_data = {
-                    "step": step,
-                    "observation": obs.tolist() if isinstance(obs, np.ndarray) else list(obs),
-                    "action": int(action),
-                    "reward": float(reward),
-                    "next_observation": next_obs.tolist() if isinstance(next_obs, np.ndarray) else list(next_obs),
-                    "done": bool(done),
-                }
-                
-                trajectory["steps"].append(step_data)
-                
-                episode_reward += float(reward)
-                episode_length += 1
-                obs = next_obs
-                
-                if done:
-                    break
-            
-            trajectory["total_reward"] = episode_reward
-            trajectory["final_length"] = episode_length
-            trajectories.append(trajectory)
-            episode_rewards.append(episode_reward)
-            episode_lengths.append(episode_length)
-            
-            print(f"Episode {episode_num + 1}/{num_episodes}: "
-                  f"Reward={episode_reward:.2f}, Length={episode_length}")
+
+            trajectory["steps"].append(step_data)
+            episode_reward += float(reward)
+            episode_length += 1
+            obs = next_obs
+
+            if done:
+                break
+
+        trajectory["total_reward"] = episode_reward
+        trajectory["final_length"] = episode_length
+        trajectories.append(trajectory)
+        episode_rewards.append(episode_reward)
+        episode_lengths.append(episode_length)
+
+        print(f"Episode {episode_num + 1}/{num_episodes}: "
+              f"Reward={episode_reward:.2f}, Length={episode_length}")
     
     env.close()
     
@@ -209,7 +186,6 @@ def simulate_all_algorithms(
     
     algorithms = [
         ('dqn', 'logs/dqn_v2/dqn_v2_policy.zip'),
-        ('deep_pg', 'logs/deep_pg_v2/deep_pg_v2_policy.pt'),
         ('trpo', 'logs/trpo_v2/trpo_v2_policy.zip'),
         ('ppo', 'logs/ppo_v2/ppo_v2_policy.zip'),
         ('a2c', 'logs/a2c_v2/a2c_v2_policy.zip'),
@@ -259,7 +235,7 @@ if __name__ == "__main__":
         "--algorithm",
         type=str,
         default="all",
-        choices=["dqn", "deep_pg", "trpo", "ppo", "a2c", "all"],
+        choices=["dqn", "trpo", "ppo", "a2c", "all"],
         help="Algorithm to simulate (default: all)",
     )
     parser.add_argument(
@@ -300,7 +276,6 @@ if __name__ == "__main__":
             # Use default paths
             default_paths = {
                 "dqn": "logs/dqn_v2/dqn_v2_policy.zip",
-                "deep_pg": "logs/deep_pg_v2/deep_pg_v2_policy.pt",
                 "trpo": "logs/trpo_v2/trpo_v2_policy.zip",
                 "ppo": "logs/ppo_v2/ppo_v2_policy.zip",
                 "a2c": "logs/a2c_v2/a2c_v2_policy.zip",

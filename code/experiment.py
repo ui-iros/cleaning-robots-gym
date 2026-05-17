@@ -72,21 +72,27 @@ def _solve_average_policy_value(
 
 def _initial_state_distribution(env: VacuumCleaningEnv, states: List, state_index: Dict) -> np.ndarray:
     distribution = np.zeros(len(states), dtype=np.float64)
-    battery_prob = 1.0 / 11.0
+    battery_prob = 1.0 / float(env.battery_capacity + 1)
+    obstacle_prob = 1.0 / float(len(env.possible_obstacle_sets))
     dirt_level_probs = np.asarray(env.initial_dirt_probs, dtype=np.float64)
-    variable_cell_indices = [env.cell_to_idx[cell] for cell in env.variable_cells]
 
-    for battery in range(11):
-        for dirt_levels in np.ndindex(*(4 for _ in env.variable_cells)):
-            dirt = [0] * len(env.cells)
-            probability = battery_prob
+    for obstacles in env.possible_obstacle_sets:
+        obstacle_set = set(obstacles)
+        variable_cells = [
+            cell for cell in env.cells if cell != env.dock_pos and cell not in obstacle_set
+        ]
+        variable_cell_indices = [env.cell_to_idx[cell] for cell in variable_cells]
+        for battery in range(env.battery_capacity + 1):
+            for dirt_levels in np.ndindex(*(4 for _ in variable_cells)):
+                dirt = [0] * len(env.cells)
+                probability = battery_prob * obstacle_prob
 
-            for idx, level in zip(variable_cell_indices, dirt_levels):
-                dirt[idx] = int(level)
-                probability *= dirt_level_probs[level]
+                for idx, level in zip(variable_cell_indices, dirt_levels):
+                    dirt[idx] = int(level)
+                    probability *= dirt_level_probs[level]
 
-            state = env._make_state(env.dock_pos, battery, tuple(dirt))
-            distribution[state_index[state]] += probability
+                state = env._make_state(env.dock_pos, battery, tuple(dirt), obstacles)
+                distribution[state_index[state]] += probability
 
     return distribution
 

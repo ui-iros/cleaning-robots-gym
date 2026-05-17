@@ -1,7 +1,7 @@
 \section{MDP Modelling}
 \label{sec:mdp}
 
-\subsection{Proposed Method: Robot Vacuum as a Locked-Action MDP}
+\subsection{Proposed Method: Robot Vacuum as a Local-Observation MDP}
 
 We model the vacuum-cleaning robot as a Markov Decision Process (MDP) because
 the robot has to repeatedly decide where to move, when to charge, and how to
@@ -209,7 +209,7 @@ The overall state space is defined as
 \mathcal{S}
 =
 \Bigl\{
-(g,b,\mathbf{z},\mathbf{d})
+(g,b,\mathbf{z},\mathbf{rd})
 \;\Big|\;
 g\in\mathcal{G}\setminus O,
 \;
@@ -285,8 +285,8 @@ s_t=(g_t,b_t,\mathbf{z}_t,\mathbf{rd}_t).
 \]
 
 Here, \(g_t\) is the robot's current position, \(b_t\) is the battery level,
-\(\mathbf{z}_t\) is the adjacent cell observation vector, \(\mathbf{d}_t\) is the
-scaled relative dock distance,
+\(\mathbf{z}_t\) is the adjacent cell observation vector, and \(\mathbf{rd}_t\)
+is the scaled relative dock distance.
 
 \subsubsection{Action Set \texorpdfstring{$\mathcal{A}$}{A}}
 
@@ -313,7 +313,7 @@ performing any cleaning activity.
 The action \(\text{Clean}\) represents a general cleaning operation performed on
 the robot's current cell. This single cleaning action is used for all dirt
 levels defined in the state representation. The specific effect of
-\(\text{Clean}\), including the resulting dirt reduction, duration, and cost, is
+\(\text{Clean}\), including the resulting dirt reduction and cost, is
 determined by the current cell status and is defined later in the transition
 function and reward function.
 
@@ -343,11 +343,11 @@ time unit.
 
 We define the transition distribution \(p(s'\mid s,a)\) for a normal state
 \[
-s=(g,b,\mathbf{z},\mathbf{d})
+s=(g,b,\mathbf{z},\mathbf{rd})
 \]
 and a next normal state
 \[
-s'=(g',b',\mathbf{z}',\mathbf{d}').
+s'=(g',b',\mathbf{z}',\mathbf{rd}').
 \]
 
 Navigation uncertainty is modeled using a movement success probability

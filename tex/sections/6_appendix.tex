@@ -35,7 +35,7 @@ where \(D(\mathbf{d})\) is the weighted dirt level. The constants are simplified
 
 \subsection{Dynamic Programming and Tabular RL}
 
-The compact Gym environment, \texttt{VacuumCleaner-v1}, is used for tabular Q-learning, Value Iteration, and Policy Iteration. The logged configuration uses a \(2\times2\) grid, discount factor \(\gamma=0.95\), movement success probability \(p_{\mathrm{move}}=0.9\), spontaneous dirt probability \(\epsilon=0.20\), \(500\) Q-learning episodes, at most \(100\) planning iterations, and \(50\) stochastic evaluation episodes.
+The compact Gym environment, \texttt{VacuumCleaner-v1}, is used for tabular Q-learning, Value Iteration, and Policy Iteration. The logged configuration uses a \(2\times2\) grid, discount factor \(\gamma=0.95\), movement success probability \(p_{\mathrm{move}}=0.9\), dirt transition parameters \(\rho_0=0.20\), \(\rho_1=0.10\), \(\rho_2=0.05\), and \(\rho_3=0\), \(500\) Q-learning episodes, at most \(100\) planning iterations, and \(50\) stochastic evaluation episodes.
 
 \begin{table}[H]
 \centering

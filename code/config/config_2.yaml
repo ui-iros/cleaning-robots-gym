@@ -1,24 +1,41 @@
 grid_rows: 4
 grid_cols: 2
-battery_capacity: 20
-charge_amount: 3
+battery_capacity: 100
+charge_amount: 5
 max_steps: 500
 dock_position: [1, 1]
 obstacle:
   mode: fixed
+  count: 1
   position: [4, 2]
-  include_in_observation: false
 p_move: 0.9
-epsilon: 0.2
-eta_13: 0.25
-eta_23: 0.5
+dirt_dynamics:
+  rho0: 0.20
+  rho1: 0.10
+  rho2: 0.05
+  rho3: 0.0
 random_seed: 12345
 initial_dirt_probs:
-  q0: 0.4
-  q1: 0.3
-  q2: 0.2
-  q3: 0.1
+  q0: 0.25
+  q1: 0.25
+  q2: 0.25
+  q3: 0.25
 rewards:
   step_cost: 1.0
-  dirt_penalty_scale: 0.5
-  depletion_penalty: 500.0
+  move_cost: 1.0
+  slip_penalty: 2.0
+  bump_penalty: 5.0
+  idle_penalty: 2.0
+  clean_cost: 2.0
+  waste_penalty: 4.0
+  dock_clean_penalty: 8.0
+  charge_cost: 1.0
+  full_charge_penalty: 5.0
+  away_charge_penalty: 10.0
+  alpha_1: 8.0
+  alpha_2: 12.0
+  alpha_3: 16.0
+  alpha_charge: 0.8
+  lambda_return: 2.0
+  low_battery_threshold: 25
+  reset_penalty: 100.0

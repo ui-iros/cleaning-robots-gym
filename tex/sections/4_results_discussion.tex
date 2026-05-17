@@ -4,7 +4,7 @@
 \subsection{Gym Deep RL Results on Environment v2}
 
 For \texttt{VacuumCleaner-v2}, the completed runs that we use are the deep reinforcement learning methods:
-DQN, REINFORCE with a value baseline, REINFORCE without a baseline, and TRPO.
+DQN, TRPO, PPO, and A2C.
 Unlike the smaller \texttt{v1} environment, this version is large enough that the saved logs focus on sampled deep-RL training instead of exact tabular planning.
 
 To make the comparison more stable, we run the same
@@ -22,9 +22,9 @@ and the mean total runtime.
 Algorithm & Mean reward across seeds & Std across seeds & Mean runtime (s) & Seeds \\
 \hline
 DQN & -558.18 & 4.47 & 340.87 & 3 \\
-REINFORCE with baseline & -810.57 & 161.99 & 141.65 & 3 \\
-REINFORCE without baseline & -705.98 & 85.50 & 135.52 & 3 \\
 TRPO & -565.54 & 2.71 & 91.86 & 3 \\
+PPO & -558.86 & 6.04 & 55.25 & 3 \\
+A2C & -562.50 & 3.76 & 50.52 & 3 \\
 \hline
 \end{tabular}
 \end{table}
@@ -32,14 +32,14 @@ TRPO & -565.54 & 2.71 & 91.86 & 3 \\
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.92\textwidth]{figs/deep_rl_v2_comparison.png}
-\caption{Summary comparison for the multi-seed deep-RL runs on \texttt{VacuumCleaner-v2}. The left panel shows mean test reward across seeds with one-standard-deviation error bars, and the right panel shows mean total runtime. The figure shows the main trade-off: DQN has the best mean reward, TRPO has the most stable result and lowest runtime, and both REINFORCE variants are less stable.}
+\caption{Summary comparison for the multi-seed deep-RL runs on \texttt{VacuumCleaner-v2}. The left panel shows mean test reward across seeds with one-standard-deviation error bars, and the right panel shows mean total runtime. The figure shows the main trade-off: DQN has the best mean reward, while TRPO has the most stable result and lowest runtime.}
 \label{fig:deep_rl_v2_comparison}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.92\textwidth]{figs/deep_rl_v2_multiseed_learning_curves.png}
-\caption{Multi-seed training curves on \texttt{VacuumCleaner-v2}. Each line shows the mean training reward across three seeds, and the shaded region shows one standard deviation across seeds. DQN and TRPO have relatively consistent trajectories, while both REINFORCE variants show larger dispersion across runs.}
+\caption{Multi-seed training curves on \texttt{VacuumCleaner-v2}. Each line shows the mean training reward across three seeds, and the shaded region shows one standard deviation across seeds.}
 \label{fig:deep_rl_v2_multiseed_curves}
 \end{figure}
 
@@ -50,7 +50,7 @@ average final score across repeated training.
 
 Second, TRPO is the most stable method in the multi-seed comparison.
 Its standard deviation across seeds is only \(2.71\), compared with \(4.47\)
-for DQN and much larger values for both REINFORCE variants. This means that the
+for DQN. This means that the
 trust-region update is competitive in reward and also more reproducible across
 random initializations.
 
@@ -60,22 +60,12 @@ whereas TRPO averages only \(91.86\) seconds. Therefore, if final reward and
 compute cost are considered together, TRPO becomes the best compromise in our
 implementation.
 
-Finally, the REINFORCE variants are less stable than the value-based and
-trust-region baselines. The multi-seed experiment shows that both variants are highly sensitive to training randomness:
-REINFORCE with baseline reaches a mean reward of only \(-810.57\) with a
-cross-seed standard deviation of \(161.99\), while REINFORCE without baseline
-reaches \(-705.98\) with a cross-seed standard deviation of \(85.50\). This
-suggests that, for \texttt{VacuumCleaner-v2}, our current REINFORCE setup is
-not as reliable as DQN or TRPO.
-
 From these results, DQN gives the best average final performance on
 \texttt{VacuumCleaner-v2}, TRPO gives the most stable result and lowest
-runtime, and the REINFORCE variants are still less stable under repeated runs.
+runtime among the completed multi-seed runs.
 
 Figure~\ref{fig:deep_rl_v2_multiseed_curves} complements this table-level
 comparison by showing the full training trajectories across seeds. The shaded
-bands show that DQN and TRPO are not only competitive at the end of training,
-but also relatively consistent during learning. The wider bands for the
-REINFORCE variants indicate stronger sensitivity to random initialization and
-sampled trajectories.
+bands show whether each method is consistent during learning across random
+seeds.
 

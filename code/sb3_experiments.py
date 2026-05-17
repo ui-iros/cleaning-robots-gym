@@ -56,10 +56,23 @@ class ClippedReward(gym.RewardWrapper):
 
 
 class EpisodeRewardCallback(BaseCallback):
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        algorithm_name: str,
+        total_timesteps: int,
+        log_interval_episodes: int = 50,
+        log_interval_seconds: float = 30.0,
+    ) -> None:
         super().__init__()
+        self.algorithm_name = algorithm_name
+        self.total_timesteps = int(total_timesteps)
+        self.log_interval_episodes = int(log_interval_episodes)
+        self.log_interval_seconds = float(log_interval_seconds)
         self.rewards: List[float] = []
         self.lengths: List[int] = []
+        self.start_time = time.perf_counter()
+        self.last_log_time = self.start_time
+        self.last_log_episode = 0
 
     def _on_step(self) -> bool:
         infos = self.locals.get("infos", [])
@@ -68,6 +81,29 @@ class EpisodeRewardCallback(BaseCallback):
             if episode is not None:
                 self.rewards.append(float(episode["r"]))
                 self.lengths.append(int(episode["l"]))
+
+        episode_count = len(self.rewards)
+        now = time.perf_counter()
+        should_log_by_episode = (
+            episode_count > 0
+            and episode_count % self.log_interval_episodes == 0
+            and episode_count != self.last_log_episode
+        )
+        should_log_by_time = now - self.last_log_time >= self.log_interval_seconds
+        if should_log_by_episode or should_log_by_time:
+            recent_rewards = self.rewards[-min(50, episode_count) :] if episode_count else []
+            avg_reward = float(np.mean(recent_rewards)) if recent_rewards else float("nan")
+            percent = 100.0 * min(self.num_timesteps, self.total_timesteps) / max(self.total_timesteps, 1)
+            elapsed = now - self.start_time
+            print(
+                f"{self.algorithm_name} progress: "
+                f"{self.num_timesteps}/{self.total_timesteps} timesteps "
+                f"({percent:.1f}%), episodes={episode_count}, "
+                f"avg_reward_50={avg_reward:.2f}, elapsed={elapsed:.1f}s",
+                flush=True,
+            )
+            self.last_log_time = now
+            self.last_log_episode = episode_count
         return True
 
 
@@ -181,9 +217,11 @@ def run_sb3_experiment(
     seed = int(getattr(config, "seed", 12345))
     reward_clip = getattr(config, "reward_clip", None)
     train_env = make_v2_env(seed=seed, reward_clip=reward_clip)
-    callback = EpisodeRewardCallback()
-
     total_timesteps = int(num_episodes * steps_per_episode)
+    callback = EpisodeRewardCallback(
+        algorithm_name=algorithm_name,
+        total_timesteps=total_timesteps,
+    )
     print("=" * 60)
     print(f"Training {algorithm_name} with Stable-Baselines3")
     print("=" * 60)

@@ -5,10 +5,10 @@
 
 Our \texttt{p2gym} project contains two related Gym-based robot-vacuum environments.
 The first one, \texttt{VacuumCleaner-v1} in \texttt{env.py}, is a smaller environment used for classic tabular reinforcement learning and exact planning.
-The second one, \texttt{VacuumCleaner-v2} in \url{env_v2.py}, is a larger environment used for deep reinforcement learning experiments.
+The second one, \texttt{VacuumCleaner-v2} in \texttt{env.py}, is a larger environment used for deep reinforcement learning experiments.
 
-The algorithms implemented in the code are Value Iteration (VI), Policy Iteration (PI), discounted Q-learning, average-reward Q-learning, Deep Policy Gradient, Deep Q-Network (DQN), and Trust Region Policy Optimization (TRPO).
-The tabular methods are placed in \texttt{experiment.py}, while the deep methods are implemented in \url{deep_policy_gradient.py}, \texttt{dqn.py}, and \texttt{trpo.py}.
+The algorithms used in the code are Value Iteration (VI), Policy Iteration (PI), discounted Q-learning, average-reward Q-learning, Deep Q-Network (DQN), Trust Region Policy Optimization (TRPO), Proximal Policy Optimization (PPO), and Advantage Actor-Critic (A2C).
+The tabular methods are placed in \texttt{experiment.py}. The deep-RL scripts use Stable-Baselines3 for DQN, PPO, and A2C, and SB3-Contrib for TRPO.
 
 \subsection{Implementation of Deep Reinforcement Learning}
 
@@ -28,8 +28,7 @@ For the classic experiment reported in the saved logs, the main settings are:
 \item grid size: \(2 \times 2\),
 \item discount factor: \(\gamma = 0.95\) for discounted methods,
 \item movement success probability: \(p_{\text{move}} = 0.9\),
-\item spontaneous dirt parameter: \(\epsilon = 0.20\),
-\item dirt escalation parameters: \(\eta_{13}=0.25\) and \(\eta_{23}=0.50\),
+\item dirt transition parameters: \(\rho_0=0.20\), \(\rho_1=0.10\), \(\rho_2=0.05\), and \(\rho_3=0\),
 \item Q-learning training: \(500\) episodes and horizon \(100\),
 \item planning methods: up to \(100\) iterations,
 \item stochastic evaluation: \(50\) episodes.
@@ -41,18 +40,18 @@ The main settings used by the deep-RL scripts are:
 \item environment: \texttt{VacuumCleaner-v2},
 \item discount factor: \(\gamma = 0.95\),
 \item movement success probability: \(p_{\text{move}} = 0.9\),
-\item spontaneous dirt parameter: \(\epsilon = 0.20\),
-\item dirt escalation parameters: \(\eta_{13}=0.25\) and \(\eta_{23}=0.50\),
-\item Deep Policy Gradient: \(5000\) episodes, horizon \(500\), evaluation episodes \(100\), hidden dimension \(128\), policy learning rate \(10^{-4}\), and value learning rate \(10^{-3}\),
+\item dirt transition parameters: \(\rho_0=0.20\), \(\rho_1=0.10\), \(\rho_2=0.05\), and \(\rho_3=0\),
 \item DQN: \(5000\) episodes, horizon \(500\), evaluation episodes \(50\), hidden dimension \(128\), learning rate \(10^{-4}\), batch size \(128\), replay-memory capacity \(100000\), and soft target update \(\tau = 0.005\),
-\item TRPO: \(5000\) episodes, horizon \(500\), evaluation episodes \(50\), hidden dimension \(128\), GAE parameter \(\lambda = 0.97\), rollout batch size \(1024\), and trust-region limit \url{max_kl}=0.01.
+\item TRPO: \(5000\) episodes, horizon \(500\), evaluation episodes \(50\), hidden dimension \(128\), GAE parameter \(\lambda = 0.97\), rollout batch size \(1024\), and trust-region limit \url{max_kl}=0.01,
+\item PPO: \(5000\) episodes, horizon \(500\), evaluation episodes \(50\), hidden dimension \(128\), GAE parameter \(\lambda = 0.95\), clipping range \(0.2\), rollout batch size \(1024\), and minibatch size \(256\),
+\item A2C: \(5000\) episodes, horizon \(500\), evaluation episodes \(50\), hidden dimension \(128\), GAE parameter \(\lambda = 0.95\), rollout batch size \(1024\), and entropy coefficient \(0.01\).
 \end{itemize}
 
 To make the deep-RL comparison less dependent on one random run, the final
 \texttt{VacuumCleaner-v2} evaluation is repeated with three different random
 seeds, \(\{12345,12346,12347\}\). We report the mean test reward, standard
 deviation across seeds, and mean total runtime. The same multi-seed setup is
-used for DQN, REINFORCE with baseline, REINFORCE without baseline, and TRPO,
+used for DQN, TRPO, PPO, and A2C,
 and the results are discussed in Section~4.
 
 With this structure, \texttt{v1} is used for exact tabular planning and compact classic RL experiments, while \texttt{v2} is used to test the deep reinforcement learning methods on a larger and more difficult robot-vacuum environment.

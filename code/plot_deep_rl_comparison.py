@@ -29,16 +29,6 @@ def build_deep_rl_comparison_figure() -> Path:
             "#1f77b4",
         ),
         (
-            "REINFORCE\n+ baseline",
-            LOGS_DIR / "deep_pg_v2" / "deep_pg_v2_results.json",
-            "#2ca02c",
-        ),
-        (
-            "REINFORCE\nno baseline",
-            LOGS_DIR / "deep_pg_no_baseline_v2" / "deep_pg_no_baseline_v2_results.json",
-            "#d62728",
-        ),
-        (
             "TRPO",
             LOGS_DIR / "trpo_v2" / "trpo_v2_results.json",
             "#ff7f0e",
@@ -63,6 +53,8 @@ def build_deep_rl_comparison_figure() -> Path:
     colors = []
 
     for label, path, color in specs:
+        if not path.exists():
+            continue
         result = _load_result(path)
         labels.append(label)
         means.append(float(result["test_mean"]))
@@ -70,6 +62,9 @@ def build_deep_rl_comparison_figure() -> Path:
         runtimes.append(float(result["runtime_seconds"]["total"]))
         eval_counts.append(len(result.get("test_rewards", [])))
         colors.append(color)
+
+    if not labels:
+        raise FileNotFoundError(f"No deep-RL result files found in {LOGS_DIR}")
 
     x = np.arange(len(labels))
     fig, axes = plt.subplots(1, 2, figsize=(13, 5.2))

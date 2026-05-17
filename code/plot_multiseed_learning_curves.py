@@ -31,20 +31,6 @@ ALGORITHMS: Dict[str, Dict[str, str]] = {
         "label": "TRPO",
         "color": "#17becf",
     },
-    "REINFORCE with baseline": {
-        "subdir": "deep_pg_baseline",
-        "filename": "deep_pg_v2_results.json",
-        "key": "Deep Policy Gradient",
-        "label": "REINFORCE + baseline",
-        "color": "#2ca02c",
-    },
-    "REINFORCE without baseline": {
-        "subdir": "deep_pg_no_baseline",
-        "filename": "deep_pg_no_baseline_v2_results.json",
-        "key": "Deep Policy Gradient",
-        "label": "REINFORCE no baseline",
-        "color": "#d62728",
-    },
     "PPO": {
         "subdir": "ppo",
         "filename": "ppo_v2_results.json",
@@ -103,11 +89,17 @@ def plot_multiseed_learning_curves(window: int = 50) -> Path:
     fig, ax = plt.subplots(figsize=(11.5, 6.5))
 
     for _, spec in ALGORITHMS.items():
-        runs = load_runs(spec["subdir"], spec["filename"], spec["key"])
+        try:
+            runs = load_runs(spec["subdir"], spec["filename"], spec["key"])
+        except FileNotFoundError:
+            continue
         x, mean, std = aggregate_smoothed_runs(runs, window=window)
         color = spec["color"]
         ax.plot(x, mean, label=spec["label"], color=color, linewidth=2.2)
         ax.fill_between(x, mean - std, mean + std, color=color, alpha=0.18)
+
+    if not ax.lines:
+        raise FileNotFoundError(f"No multi-seed runs found in {MULTISEED_DIR}")
 
     ax.set_title("VacuumCleaner-v2 Multi-Seed Training Curves", fontsize=14)
     ax.set_xlabel("Episode")
