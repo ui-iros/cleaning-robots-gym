@@ -6,6 +6,7 @@
 Our \texttt{p2gym} project contains two related Gym-based robot-vacuum environments.
 The first one, \texttt{VacuumCleaner-v1} in \texttt{env.py}, is a smaller environment used for classic tabular reinforcement learning and exact planning.
 The second one, \texttt{VacuumCleaner-v2} in \texttt{env.py}, is a larger environment used for deep reinforcement learning experiments.
+Both environments use the same MDP structure from Section~\ref{sec:mdp}: seven actions \(\{\text{N},\text{S},\text{E},\text{W},\text{Stay},\text{Clean},\text{Charge}\}\), local adjacent-cell observations, scaled relative dock distance, stochastic movement, battery dynamics, and stochastic dirt escalation.
 
 The algorithms used in the code are Value Iteration (VI), Policy Iteration (PI), discounted Q-learning, average-reward Q-learning, Deep Q-Network (DQN), Trust Region Policy Optimization (TRPO), Proximal Policy Optimization (PPO), and Advantage Actor-Critic (A2C).
 The tabular methods are placed in \texttt{experiment.py}. The deep-RL scripts use Stable-Baselines3 for DQN, PPO, and A2C, and SB3-Contrib for TRPO.
@@ -26,9 +27,13 @@ For the classic experiment reported in the saved logs, the main settings are:
 \begin{itemize}
 \item environment: \texttt{VacuumCleaner-v1},
 \item grid size: \(2 \times 2\),
+\item battery range: \(0,\ldots,100\), with charge increment \(5\),
+\item obstacle setup: one sampled obstacle cell per episode,
 \item discount factor: \(\gamma = 0.95\) for discounted methods,
 \item movement success probability: \(p_{\text{move}} = 0.9\),
 \item dirt transition parameters: \(\rho_0=0.20\), \(\rho_1=0.10\), \(\rho_2=0.05\), and \(\rho_3=0\),
+\item initial battery: uniform over \(0,\ldots,100\),
+\item initial dirt distribution: uniform over levels \(0,1,2,3\) for each non-dock, non-obstacle cell,
 \item Q-learning training: \(500\) episodes and horizon \(100\),
 \item planning methods: up to \(100\) iterations,
 \item stochastic evaluation: \(50\) episodes.
@@ -38,13 +43,18 @@ Second, the deep reinforcement learning experiment is run on \texttt{VacuumClean
 The main settings used by the deep-RL scripts are:
 \begin{itemize}
 \item environment: \texttt{VacuumCleaner-v2},
+\item grid size: \(4 \times 2\),
+\item battery range: \(0,\ldots,100\), with charge increment \(5\),
+\item obstacle setup: one fixed obstacle at \((4,2)\),
 \item discount factor: \(\gamma = 0.95\),
 \item movement success probability: \(p_{\text{move}} = 0.9\),
 \item dirt transition parameters: \(\rho_0=0.20\), \(\rho_1=0.10\), \(\rho_2=0.05\), and \(\rho_3=0\),
-\item DQN: \(5000\) episodes, horizon \(500\), evaluation episodes \(50\), hidden dimension \(128\), learning rate \(10^{-4}\), batch size \(128\), replay-memory capacity \(100000\), and soft target update \(\tau = 0.005\),
-\item TRPO: \(5000\) episodes, horizon \(500\), evaluation episodes \(50\), hidden dimension \(128\), GAE parameter \(\lambda = 0.97\), rollout batch size \(1024\), and trust-region limit \url{max_kl}=0.01,
-\item PPO: \(5000\) episodes, horizon \(500\), evaluation episodes \(50\), hidden dimension \(128\), GAE parameter \(\lambda = 0.95\), clipping range \(0.2\), rollout batch size \(1024\), and minibatch size \(256\),
-\item A2C: \(5000\) episodes, horizon \(500\), evaluation episodes \(50\), hidden dimension \(128\), GAE parameter \(\lambda = 0.95\), rollout batch size \(1024\), and entropy coefficient \(0.01\).
+\item training budget: \(1000\) episodes with horizon \(500\), equivalent to \(500000\) environment steps per algorithm and seed,
+\item evaluation: \(20\) stochastic test episodes per trained model,
+\item DQN: hidden dimension \(128\), learning rate \(10^{-4}\), batch size \(128\), replay-memory capacity \(100000\), and soft target update \(\tau = 0.005\),
+\item TRPO: hidden dimension \(128\), GAE parameter \(\lambda = 0.97\), rollout batch size \(1024\), and trust-region limit \url{max_kl}=0.01,
+\item PPO: hidden dimension \(128\), GAE parameter \(\lambda = 0.95\), clipping range \(0.2\), rollout batch size \(1024\), minibatch size \(256\), and \(10\) update epochs,
+\item A2C: hidden dimension \(128\), GAE parameter \(\lambda = 0.95\), rollout batch size \(1024\), and entropy coefficient \(0.01\).
 \end{itemize}
 
 To make the deep-RL comparison less dependent on one random run, the final
@@ -53,5 +63,7 @@ seeds, \(\{12345,12346,12347\}\). We report the mean test reward, standard
 deviation across seeds, and mean total runtime. The same multi-seed setup is
 used for DQN, TRPO, PPO, and A2C,
 and the results are discussed in Section~4.
+The total deep-RL workload is therefore \(4\) algorithms \(\times\) \(3\)
+seeds \(\times\) \(500000\) environment steps.
 
 With this structure, \texttt{v1} is used for exact tabular planning and compact classic RL experiments, while \texttt{v2} is used to test the deep reinforcement learning methods on a larger and more difficult robot-vacuum environment.
