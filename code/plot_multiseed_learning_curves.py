@@ -86,7 +86,12 @@ def plot_multiseed_learning_curves(window: int = 50) -> Path:
     OUTPUT_FIG.parent.mkdir(parents=True, exist_ok=True)
 
     plt.style.use("seaborn-v0_8-darkgrid")
-    fig, ax = plt.subplots(figsize=(11.5, 6.5))
+    fig, ax = plt.subplots(figsize=(12.5, 8.0))
+
+    dqn_spec = ALGORITHMS["DQN"]
+    dqn_runs = load_runs(dqn_spec["subdir"], dqn_spec["filename"], dqn_spec["key"])
+    dqn_x, _, _ = aggregate_smoothed_runs(dqn_runs, window=window)
+    episode_limit = int(dqn_x[-1])
 
     for _, spec in ALGORITHMS.items():
         try:
@@ -94,6 +99,10 @@ def plot_multiseed_learning_curves(window: int = 50) -> Path:
         except FileNotFoundError:
             continue
         x, mean, std = aggregate_smoothed_runs(runs, window=window)
+        keep = x <= episode_limit
+        x = x[keep]
+        mean = mean[keep]
+        std = std[keep]
         color = spec["color"]
         ax.plot(x, mean, label=spec["label"], color=color, linewidth=2.2)
         ax.fill_between(x, mean - std, mean + std, color=color, alpha=0.18)
@@ -101,14 +110,19 @@ def plot_multiseed_learning_curves(window: int = 50) -> Path:
     if not ax.lines:
         raise FileNotFoundError(f"No multi-seed runs found in {MULTISEED_DIR}")
 
-    ax.set_title("VacuumCleaner-v2 Multi-Seed Training Curves", fontsize=14)
-    ax.set_xlabel("Episode")
-    ax.set_ylabel(f"Training Reward ({window}-episode moving average)")
-    ax.legend(frameon=True)
+    ax.set_xlabel("Episode", fontsize=24, fontweight="bold", labelpad=10)
+    ax.set_ylabel(f"Training Reward\n({window}-episode moving avg.)", fontsize=24, fontweight="bold", labelpad=12)
+    ax.set_xlim(0, episode_limit)
+    ax.tick_params(axis="both", labelsize=19)
+    for tick_label in ax.get_xticklabels() + ax.get_yticklabels():
+        tick_label.set_fontweight("bold")
+    legend = ax.legend(frameon=True, fontsize=19)
+    for text in legend.get_texts():
+        text.set_fontweight("bold")
     ax.grid(True, alpha=0.35)
 
-    plt.tight_layout()
-    plt.savefig(OUTPUT_FIG, dpi=180, bbox_inches="tight")
+    fig.subplots_adjust(left=0.22, right=0.98, bottom=0.16, top=0.98)
+    plt.savefig(OUTPUT_FIG, dpi=180)
     plt.close(fig)
     return OUTPUT_FIG
 

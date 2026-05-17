@@ -1,13 +1,18 @@
-grid_rows: 4
-grid_cols: 2
+grid_rows: 7
+grid_cols: 7
 battery_capacity: 100
 charge_amount: 5
 max_steps: 500
 dock_position: [1, 1]
 obstacle:
   mode: fixed
-  count: 1
-  position: [4, 2]
+  count: 5
+  positions:
+    - [2, 4]
+    - [3, 6]
+    - [4, 2]
+    - [5, 5]
+    - [6, 3]
 p_move: 0.9
 dirt_dynamics:
   rho0: 0.20

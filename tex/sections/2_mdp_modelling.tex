@@ -1,7 +1,7 @@
 \section{MDP Modelling}
 \label{sec:mdp}
 
-\subsection{Proposed Method: Robot Vacuum as a Local-Observation MDP}
+\subsection{Description of Each MDP Component}
 
 We model the vacuum-cleaning robot as a Markov Decision Process (MDP) because
 the robot has to repeatedly decide where to move, when to charge, and how to
@@ -209,7 +209,7 @@ The overall state space is defined as
 \mathcal{S}
 =
 \Bigl\{
-(g,b,\mathbf{z},\mathbf{rd})
+(g,b,\mathbf{z},\mathbf{d})
 \;\Big|\;
 g\in\mathcal{G}\setminus O,
 \;
@@ -285,8 +285,8 @@ s_t=(g_t,b_t,\mathbf{z}_t,\mathbf{rd}_t).
 \]
 
 Here, \(g_t\) is the robot's current position, \(b_t\) is the battery level,
-\(\mathbf{z}_t\) is the adjacent cell observation vector, and \(\mathbf{rd}_t\)
-is the scaled relative dock distance.
+\(\mathbf{z}_t\) is the adjacent cell observation vector, and
+\(\mathbf{rd}_t\) is the scaled relative dock distance.
 
 \subsubsection{Action Set \texorpdfstring{$\mathcal{A}$}{A}}
 
@@ -313,7 +313,7 @@ performing any cleaning activity.
 The action \(\text{Clean}\) represents a general cleaning operation performed on
 the robot's current cell. This single cleaning action is used for all dirt
 levels defined in the state representation. The specific effect of
-\(\text{Clean}\), including the resulting dirt reduction and cost, is
+\(\text{Clean}\), including the resulting dirt reduction, duration, and cost, is
 determined by the current cell status and is defined later in the transition
 function and reward function.
 
@@ -343,11 +343,11 @@ time unit.
 
 We define the transition distribution \(p(s'\mid s,a)\) for a normal state
 \[
-s=(g,b,\mathbf{z},\mathbf{rd})
+s=(g,b,\mathbf{z},\mathbf{d})
 \]
 and a next normal state
 \[
-s'=(g',b',\mathbf{z}',\mathbf{rd}').
+s'=(g',b',\mathbf{z}',\mathbf{d}').
 \]
 
 Navigation uncertainty is modeled using a movement success probability
@@ -899,3 +899,46 @@ Here, \(P_0(\mathbf{z}_0)\) denotes the probability of obtaining the initial
 adjacent-cell observation \(\mathbf{z}_0\), which is induced by the uniformly
 randomized initial dirt levels of the empty cells around the dock.
 
+\subsection{Gym Implementation}
+
+The MDP above is implemented as a Gym environment in \texttt{env.py}. The main
+environment class is \texttt{VacuumCleaningEnv}. It exposes the task through the
+standard Gym interface, so the same environment can be used by both tabular
+methods and deep reinforcement learning methods.
+
+The implementation defines two registered environments. \texttt{VacuumCleaner-v1}
+uses \texttt{config\_1.yaml} and is used for the smaller tabular experiment. This
+version uses a \(2 \times 2\) grid, the dock at \((1,1)\), and one sampled
+obstacle. \texttt{VacuumCleaner-v2} uses \texttt{config\_2.yaml} and is used for
+the larger deep-RL experiment. This version uses a \(7 \times 7\) grid with five
+fixed obstacle cells at \((2,4)\), \((3,6)\), \((4,2)\), \((5,5)\), and
+\((6,3)\). Both versions use the same battery capacity, charge amount,
+movement-success probability, dirt dynamics, and reward constants.
+
+The action space is implemented as a discrete space with seven actions:
+\[
+\{\text{N},\text{S},\text{E},\text{W},\text{Stay},\text{Clean},\text{Charge}\}.
+\]
+The observation returned by the environment is a vector containing the robot
+position, battery level, five local cell statuses, and the scaled relative dock
+distance:
+\[
+(x,y,b,z_{\text{self}},z_{\text{north}},z_{\text{east}},
+z_{\text{south}},z_{\text{west}},rd^x,rd^y).
+\]
+This matches the MDP description, where the agent does not receive the full grid
+as input but still gets enough local information to choose movement, cleaning,
+and charging actions.
+
+At the start of an episode, \texttt{reset()} places the robot at the dock,
+samples the initial battery level, builds the obstacle layout from the selected
+configuration, and samples the initial dirt levels for all non-dock and
+non-obstacle cells. During \texttt{step()}, the environment applies the selected
+action, updates the battery, handles cleaning, samples stochastic movement when
+needed, applies the dirt-transition process, computes the reward, and checks
+whether the episode has terminated or reached the maximum step limit.
+
+The code also contains an explicit transition-distribution function for the
+small environment. We use this only for supporting reduced-environment checks in
+the appendix. For the larger environment, the deep-RL methods interact with the
+sampled Gym rollout directly through \texttt{reset()} and \texttt{step()}.

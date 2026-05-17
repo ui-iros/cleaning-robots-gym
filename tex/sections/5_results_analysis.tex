@@ -1,0 +1,71 @@
+\section{Results and Analysis}
+\label{sec:results}
+
+\paragraph{Learning curve}
+
+Figure~\ref{fig:deep_rl_v2_multiseed_learning_curves} shows the multi-seed
+training curve on \texttt{VacuumCleaner-v2}. The curve uses a 50-episode moving
+average. Since the number of completed episodes is not the same for every
+algorithm, the plot is limited to the DQN episode range. This makes the visual
+comparison easier to read, because TRPO, PPO, and A2C finish many more short
+episodes within the same timestep budget.
+
+\begin{figure}[ht]
+    \centering
+    \makebox[\textwidth][c]{%
+        \hspace*{-0.195\textwidth}%
+        \includegraphics[width=1.12\textwidth]{figs/deep_rl_v2_multiseed_learning_curves.png}%
+    }
+    \caption{Multi-seed training curves on \texttt{VacuumCleaner-v2}. The plot is limited to the DQN episode range.}
+    \label{fig:deep_rl_v2_multiseed_learning_curves}
+\end{figure}
+
+From the training curve, DQN has the highest reward during training. It rises
+quickly, reaches a large peak, and then gradually decreases before becoming more
+stable. PPO and TRPO are much smoother, but their training rewards stay lower
+than DQN. A2C improves more slowly and remains the lowest among the four methods
+in most of the plotted range.
+
+\paragraph{Evaluation results}
+
+The final comparison is based on deterministic evaluation after training. Each
+method is evaluated on \(50\) episodes for each of the three seeds. The mean and
+standard deviation below are computed across seeds.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccc}
+\hline
+Method & Mean test reward & Std. across seeds & Mean runtime (s)\\
+\hline
+DQN  & \(312.42\) & \(91.17\) & \(597.99\)\\
+TRPO & \(130.07\) & \(3.03\)  & \(575.74\)\\
+PPO  & \(136.93\) & \(3.53\)  & \(507.21\)\\
+A2C  & \(111.57\) & \(1.58\)  & \(419.15\)\\
+\hline
+\end{tabular}
+\caption{Evaluation result on \texttt{VacuumCleaner-v2} using three random seeds.}
+\label{tab:deep_rl_v2_results}
+\end{table}
+
+DQN obtains the best mean test reward, but it also has the largest variation
+across seeds. This matches the learning curve: DQN can find high-reward
+behavior, but the training is less stable than the policy-gradient methods. PPO
+gets the second-best mean reward and is more stable across seeds. TRPO performs
+close to PPO, while A2C gives the lowest test reward but also has the shortest
+runtime.
+
+\paragraph{Analysis}
+
+One important detail is that the training curve uses the reward logged during
+training, where reward clipping is applied. The evaluation result is computed
+without reward clipping. Therefore, the learning curve is mainly used to compare
+training behavior, while the table is used as the main final performance
+comparison.
+
+The difference in completed episode counts also matters. DQN completes around
+\(4453\)--\(4875\) training episodes in the saved runs, while TRPO, PPO, and A2C
+complete more than \(15000\) episodes because their episodes often terminate
+earlier. For this reason, the figure should not be interpreted as every method
+having the same number of full episodes. The actual training budget is the same
+in timesteps, which is \(500000\) environment steps per method and seed.

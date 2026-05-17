@@ -375,11 +375,32 @@ class VacuumCleaningEnv(gym.Env):
         return self._state_to_obs(next_state), reward, terminated, truncated, info
 
     def _step_mpi(self, state: State, action: str) -> Tuple[State, float]:
-        dist = self._get_transition_distribution(state, action)
-        probs = np.array([prob for prob, _, _ in dist], dtype=float)
-        probs /= probs.sum()
-        idx = int(self.np_random.choice(len(dist), p=probs))
-        _, next_state, reward = dist[idx]
+        if state.is_failure:
+            return self._failure_state(), 0.0
+
+        battery_after = self._next_battery(state, action)
+        clean_dirt = self._apply_cleaning(state.dirt, state.robot_pos, action, state.obstacles)
+        dirt_next = self._sample_dirt_spontaneous_evolution(clean_dirt, state.obstacles)
+
+        movement_outcomes = self._movement_outcomes(state.robot_pos, action, state.obstacles)
+        move_probs = np.array([prob for prob, _, _ in movement_outcomes], dtype=float)
+        move_probs /= move_probs.sum()
+        move_idx = int(self.np_random.choice(len(movement_outcomes), p=move_probs))
+        _, next_pos, move_case = movement_outcomes[move_idx]
+
+        is_failure = (battery_after == 0) and (next_pos != self.dock_pos)
+        next_state = (
+            self._failure_state()
+            if is_failure
+            else self._make_state(next_pos, battery_after, dirt_next, state.obstacles)
+        )
+        reward = self._reward(
+            state=state,
+            action=action,
+            next_state=next_state,
+            move_case=move_case,
+            old_distance=self._dock_distance_score(state.robot_pos),
+        )
         return next_state, float(reward)
 
     def _get_transition_distribution(self, state: State, action: str) -> List[Tuple[float, State, float]]:
@@ -488,6 +509,23 @@ class VacuumCleaningEnv(gym.Env):
             mod_t = tuple(mod)
             final[mod_t] = final.get(mod_t, 0.0) + prob
         return final
+
+    def _sample_dirt_spontaneous_evolution(
+        self,
+        dirt: Tuple[int, ...],
+        obstacles: Tuple[Coord, ...],
+    ) -> Tuple[int, ...]:
+        obstacle_set = set(obstacles)
+        out = list(dirt)
+        for cell in self.cells:
+            if cell == self.dock_pos or cell in obstacle_set:
+                out[self.cell_to_idx[cell]] = 0
+                continue
+            idx = self.cell_to_idx[cell]
+            level = int(out[idx])
+            if level in {0, 1, 2} and self.np_random.random() < float(self.rho[level]):
+                out[idx] = level + 1
+        return tuple(out)
 
     def _tile_transition_probs(self, level: int) -> Dict[int, float]:
         if level in {0, 1, 2}:

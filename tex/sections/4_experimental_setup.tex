@@ -1,0 +1,50 @@
+\section{Experimental Setup}
+
+The main experiment uses \texttt{VacuumCleaner-v2}, which is loaded from
+\texttt{config\_2.yaml}. This setup is used to compare DQN, TRPO, PPO, and A2C
+on the same robot-vacuum environment.
+
+\paragraph{Environment configuration}
+
+\begin{itemize}
+    \item Environment: \texttt{VacuumCleaner-v2}.
+    \item Grid size: \(7 \times 7\).
+    \item Dock position: \((1,1)\).
+    \item Fixed obstacle positions: \((2,4)\), \((3,6)\), \((4,2)\), \((5,5)\), and \((6,3)\).
+    \item Battery capacity: \(100\).
+    \item Charging amount: \(5\) battery units per \texttt{Charge} action at the dock.
+    \item Maximum episode length: \(500\) steps.
+\end{itemize}
+
+\paragraph{Environment dynamics}
+
+\begin{itemize}
+    \item Movement success probability: \(p_{\text{move}}=0.9\).
+    \item If a valid movement fails, the robot stays in the same cell.
+    \item If the robot tries to move outside the grid or into an obstacle, it also stays in the same cell and receives a penalty.
+    \item Initial dirt levels are sampled uniformly from levels \(0,1,2,3\) for each non-dock and non-obstacle cell.
+    \item Dirt-transition probabilities are \(\rho_0=0.20\), \(\rho_1=0.10\), \(\rho_2=0.05\), and \(\rho_3=0\).
+\end{itemize}
+
+\paragraph{Training and evaluation}
+
+\begin{itemize}
+    \item Algorithms compared: DQN, TRPO, PPO, and A2C.
+    \item Training budget: \(500000\) environment steps per algorithm and seed.
+    \item Maximum steps per episode: \(500\).
+    \item Nominal full-length episode budget: \(1000\) episodes.
+    \item Evaluation: \(50\) test episodes after training.
+    \item Random seeds: \(12345\), \(12346\), and \(12347\).
+\end{itemize}
+
+\paragraph{Algorithm settings}
+
+All methods use discount factor \(\gamma=0.95\), hidden dimension \(128\), and
+reward clipping at \(10\). The method-specific settings are:
+
+\begin{itemize}
+    \item DQN: learning rate \(10^{-4}\), batch size \(128\), replay buffer size \(100000\), exploration from \(1.00\) to \(0.05\), and target update parameter \(\tau=0.005\).
+    \item TRPO: GAE parameter \(\lambda=0.97\), rollout size \(1024\), value learning rate \(10^{-3}\), value batch size \(256\), and \texttt{max\_kl}=0.01.
+    \item PPO: GAE parameter \(\lambda=0.95\), policy learning rate \(3\times10^{-4}\), value learning rate \(10^{-3}\), clipping range \(0.2\), rollout size \(1024\), minibatch size \(256\), and \(10\) update epochs.
+    \item A2C: policy learning rate \(3\times10^{-4}\), value learning rate \(10^{-3}\), GAE parameter \(\lambda=0.95\), rollout size \(1024\), minibatch size \(256\), and \(4\) update epochs.
+\end{itemize}

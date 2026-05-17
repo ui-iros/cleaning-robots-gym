@@ -1,0 +1,42 @@
+\section{Compared Methods}
+
+\subsection{Description of Each Compared Method}
+
+The main comparison in this work uses four deep reinforcement learning methods
+on \texttt{VacuumCleaner-v2}: DQN, TRPO, PPO, and A2C. These methods are chosen
+because they represent different ways of learning a policy from the same Gym
+environment. DQN learns from estimated action values, while TRPO, PPO, and A2C
+learn the policy more directly through actor-critic training.
+
+\paragraph{Deep Q-Network}
+
+DQN is used as the value-based baseline. The agent learns an approximation of
+the action-value function \(Q(s,a)\), then chooses the action with the largest
+estimated value. In the implementation, DQN uses a replay buffer, mini-batch
+updates, and a target update parameter so that the value estimates do not change
+too abruptly during training. This method is useful as a comparison because the
+action space of the environment is discrete.
+
+\paragraph{Trust Region Policy Optimization}
+
+TRPO is used as a policy-gradient method with a trust-region constraint. Instead
+of making very large policy updates, TRPO limits the update using a KL-divergence
+bound. This makes the method slower per update, but it is expected to give more
+stable policy changes. In this project, TRPO is run through \texttt{sb3-contrib}
+with generalized advantage estimation.
+
+\paragraph{Proximal Policy Optimization}
+
+PPO is another policy-gradient method, but it uses a clipped objective instead
+of the full trust-region update. This makes it simpler to train than TRPO while
+still preventing very large policy changes. PPO is included because it is a
+common baseline for Gym-style control tasks and is also often used in recent
+robot-learning work.
+
+\paragraph{Advantage Actor-Critic}
+
+A2C is used as the lighter actor-critic baseline. It learns both a policy and a
+value function, then uses the estimated advantage to update the policy. Compared
+with PPO and TRPO, A2C has a simpler update rule, so it is useful for checking
+whether the environment can already be handled by a less complex policy-gradient
+method.
