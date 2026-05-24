@@ -275,7 +275,7 @@ adjacent cell observation.
     \node[text=white] at (4.5,0.5) {$O_3$};
 
 \end{tikzpicture}
-\caption{Illustrative example of a household grid environment of size \(W \times H\) (shown here as a \(5 \times 5\) grid ) includes the dock location \(g_D\), a dirt-marked tile, several colored patterned tiles representing different dirt categories, and three obstacle cells ( \(O_1, O_2, O_3\) ).}
+\caption{Illustrative example of a household grid environment of size \(W \times H\) (shown here as a \(5 \times 5\) grid) includes the dock location \(g_D\), a dirt-marked tile, several colored patterned tiles representing different dirt categories, and three obstacle cells ( \(O_1, O_2, O_3\) ).}
 \label{fig:grid_state_space_example}
 \end{figure}
 
@@ -567,19 +567,15 @@ level, the movement outcome, and the scaled relative dock distance.
 
 The reward for one elementary transition is defined as
 \[
-R(s,a,s')
-=
--c_{\mathrm{step}}
-+
-r_{\mathrm{move}}(s,a,s')
-+
-r_{\mathrm{clean}}(s,a,s')
-+
-r_{\mathrm{charge}}(s,a,s')
-+
-r_{\mathrm{return}}(s,a,s')
--
-C_{\mathrm{reset}}\mathbb{I}[s'=s_{\mathrm{term}}],
+\begin{aligned}
+R(s,a,s') =
+&-c_{\mathrm{step}}
++ r_{\mathrm{move}}(s,a,s')
++ r_{\mathrm{clean}}(s,a,s') \\
+&+ r_{\mathrm{charge}}(s,a,s')
++ r_{\mathrm{return}}(s,a,s') \\
+&- C_{\mathrm{reset}}\mathbb{I}[s'=s_{\mathrm{term}}].
+\end{aligned}
 \]
 where \(c_{\mathrm{step}}>0\) is the general step cost, and
 \(C_{\mathrm{reset}}>0\) is the manual reset penalty when the robot reaches the
@@ -733,88 +729,69 @@ robot back to the dock.
 
 For the scaled implementation, the reward parameters are set as follows:
 
-\[
-\begin{array}{c|c|l}
-\text{Parameter} & \text{Value} & \text{Description}\\
+\begin{table}[H]
+\centering
+\caption{Reward parameter values used in the scaled implementation.}
+\label{tab:reward_parameters}
+\begin{tabular}{ccl}
 \hline
-c_{\mathrm{step}} & 1 & \text{general cost for each time step}\\
-c_{\mathrm{move}} & 1 & \text{cost for a successful movement action}\\
-c_{\mathrm{slip}} & 2 & \text{additional penalty when movement fails due to slip}\\
-c_{\mathrm{bump}} & 5 & \text{additional penalty for moving into a blocked cell}\\
-c_{\mathrm{idle}} & 2 & \text{penalty for staying idle}\\
-c_{\mathrm{clean}} & 2 & \text{operational cost for cleaning}\\
-c_{\mathrm{waste}} & 4 & \text{penalty for cleaning an already clean cell}\\
-c_{\mathrm{dock}} & 8 & \text{penalty for cleaning at the dock}\\
-c_{\mathrm{charge}} & 1 & \text{cost for spending one step charging}\\
-c_{\mathrm{full}} & 5 & \text{penalty for charging when the battery is already full}\\
-c_{\mathrm{away}} & 10 & \text{penalty for attempting to charge away from the dock}\\
-\alpha_1 & 8 & \text{reward for cleaning dirt level 1}\\
-\alpha_2 & 12 & \text{reward for cleaning dirt level 2}\\
-\alpha_3 & 16 & \text{reward for cleaning dirt level 3}\\
-\alpha_{\mathrm{charge}} & 0.8 & \text{reward multiplier for recovered battery}\\
-\lambda_{\mathrm{return}} & 2 & \text{return-to-dock shaping weight}\\
-b_{\mathrm{low}} & 25 & \text{low-battery threshold}\\
-C_{\mathrm{reset}} & 100 & \text{manual reset penalty after battery depletion}
-\end{array}
-\]
+\textbf{Parameter} & \textbf{Value} & \textbf{Description}\\
+\hline
+\(c_{\mathrm{step}}\) & 1 & general cost for each time step\\
+\(c_{\mathrm{move}}\) & 1 & cost for a successful movement action\\
+\(c_{\mathrm{slip}}\) & 2 & additional penalty when movement fails due to slip\\
+\(c_{\mathrm{bump}}\) & 5 & additional penalty for moving into a blocked cell\\
+\(c_{\mathrm{idle}}\) & 2 & penalty for staying idle\\
+\(c_{\mathrm{clean}}\) & 2 & operational cost for cleaning\\
+\(c_{\mathrm{waste}}\) & 4 & penalty for cleaning an already clean cell\\
+\(c_{\mathrm{dock}}\) & 8 & penalty for cleaning at the dock\\
+\(c_{\mathrm{charge}}\) & 1 & cost for spending one step charging\\
+\(c_{\mathrm{full}}\) & 5 & penalty for charging when the battery is already full\\
+\(c_{\mathrm{away}}\) & 10 & penalty for attempting to charge away from the dock\\
+\(\alpha_1\) & 8 & reward for cleaning dirt level 1\\
+\(\alpha_2\) & 12 & reward for cleaning dirt level 2\\
+\(\alpha_3\) & 16 & reward for cleaning dirt level 3\\
+\(\alpha_{\mathrm{charge}}\) & 0.8 & reward multiplier for recovered battery\\
+\(\lambda_{\mathrm{return}}\) & 2 & return-to-dock shaping weight\\
+\(b_{\mathrm{low}}\) & 25 & low-battery threshold\\
+\(C_{\mathrm{reset}}\) & 100 & manual reset penalty after battery depletion\\
+\hline
+\end{tabular}
+\end{table}
 
 \paragraph{Reward Table}
 
-Using the parameter values above, the action-specific reward components are
-summarized as follows:
+Using the parameter values above, the action-specific reward components are summarized as follows:
 
-\[
-\begin{array}{c|l|c}
-\text{Action} & \text{Condition} & \text{Action-specific reward}\\
+\begin{table}[H]
+\centering
+\caption{Action-specific reward components.}
+\label{tab:reward_components}
+\begin{tabular}{clc}
 \hline
-\text{N,S,E,W}
-& \text{valid movement and } g'\neq g
-& -1\\
-\text{N,S,E,W}
-& \text{valid movement but slip occurs, so } g'=g
-& -1-2=-3\\
-\text{N,S,E,W}
-& \text{movement into blocked cell or outside grid}
-& -1-5=-6\\
+\textbf{Action} & \textbf{Condition} & \textbf{Action-specific reward}\\
 \hline
-\text{Stay}
-& \text{robot remains idle}
-& -2\\
+N,S,E,W & valid movement and \(g'\neq g\) & \(-1\)\\
+N,S,E,W & valid movement but slip occurs, so \(g'=g\) & \(-1-2=-3\)\\
+N,S,E,W & movement into blocked cell or outside grid & \(-1-5=-6\)\\
 \hline
-\text{Clean}
-& z_{\text{self}}=1
-& 8-2=6\\
-\text{Clean}
-& z_{\text{self}}=2
-& 12-2=10\\
-\text{Clean}
-& z_{\text{self}}=3
-& 16-2=14\\
-\text{Clean}
-& z_{\text{self}}=0
-& -2-4=-6\\
-\text{Clean}
-& z_{\text{self}}=\text{Dock}
-& -2-8=-10\\
+Stay & robot remains idle & \(-2\)\\
 \hline
-\text{Charge}
-& z_{\text{self}}=\text{Dock},\ b<100
-& 0.8(b'-b)-1\\
-\text{Charge}
-& z_{\text{self}}=\text{Dock},\ b=100
-& -1-5=-6\\
-\text{Charge}
-& z_{\text{self}}\neq\text{Dock}
-& -1-10=-11\\
+Clean & \(z_{\mathrm{self}}=1\) & \(8-2=6\)\\
+Clean & \(z_{\mathrm{self}}=2\) & \(12-2=10\)\\
+Clean & \(z_{\mathrm{self}}=3\) & \(16-2=14\)\\
+Clean & \(z_{\mathrm{self}}=0\) & \(-2-4=-6\)\\
+Clean & \(z_{\mathrm{self}}=\mathrm{Dock}\) & \(-2-8=-10\)\\
 \hline
-\text{Any}
-& b\le 25,\ s'\neq s_{\mathrm{term}}
-& 2(D_t-D_{t+1})\\
-\text{Any}
-& s'=s_{\mathrm{term}}
-& -100
-\end{array}
-\]
+Charge & \(z_{\mathrm{self}}=\mathrm{Dock},\ b<100\) & \(0.8(b'-b)-1\)\\
+Charge & \(z_{\mathrm{self}}=\mathrm{Dock},\ b=100\) & \(-1-5=-6\)\\
+Charge & \(z_{\mathrm{self}}\neq\mathrm{Dock}\) & \(-1-10=-11\)\\
+\hline
+Any & \(b\le 25,\ s'\neq s_{\mathrm{term}}\) & \(2(D_t-D_{t+1})\)\\
+Any & \(s'=s_{\mathrm{term}}\) & \(-100\)\\
+\hline
+\end{tabular}
+\end{table}
 
 \subsubsection{Initial State Distribution \texorpdfstring{$\mathring{p}$}{p0}}
 

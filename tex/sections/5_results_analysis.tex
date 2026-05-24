@@ -33,10 +33,12 @@ method is evaluated on \(50\) episodes for each of the three seeds. The mean and
 standard deviation below are computed across seeds.
 
 \begin{table}[ht]
+\caption{Evaluation result on \texttt{VacuumCleaner-v2} using three random seeds.}
+\label{tab:deep_rl_v2_results}
 \centering
 \begin{tabular}{lccc}
 \hline
-Method & Mean test reward & Std. across seeds & Mean runtime (s)\\
+\textbf{Method} & \textbf{Mean test reward} & \textbf{Std. across seeds} & \textbf{Mean runtime (s)}\\
 \hline
 DQN  & \(312.42\) & \(91.17\) & \(597.99\)\\
 TRPO & \(130.07\) & \(3.03\)  & \(575.74\)\\
@@ -44,8 +46,6 @@ PPO  & \(136.93\) & \(3.53\)  & \(507.21\)\\
 A2C  & \(111.57\) & \(1.58\)  & \(419.15\)\\
 \hline
 \end{tabular}
-\caption{Evaluation result on \texttt{VacuumCleaner-v2} using three random seeds.}
-\label{tab:deep_rl_v2_results}
 \end{table}
 
 DQN obtains the best mean test reward, but it also has the largest variation

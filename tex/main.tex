@@ -1,10 +1,11 @@
 \documentclass{article}
-\usepackage[preprint,nonatbib]{project1}
+
+\usepackage[preprint]{project1}
+
 \usepackage{authblk}
 \usepackage[yyyymmdd,hhmmss]{datetime}
 \usepackage{graphicx}
 \usepackage{url}
-\usepackage[hidelinks]{hyperref}
 \usepackage{float}
 \usepackage{multirow}
 \usepackage{amsmath}
@@ -12,6 +13,30 @@
 \usepackage{tikz}
 \usetikzlibrary{patterns}
 \usepackage{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{tabularx}
+\usepackage{adjustbox}
+
+\captionsetup{
+  labelsep=period,
+  font=small
+}
+
+\captionsetup[figure]{
+  name=Fig.,
+  position=bottom,
+  labelfont=bf
+}
+
+\captionsetup[table]{
+  name=Table,
+  position=top,
+  labelfont=bf
+}
+
+\usepackage[hidelinks]{hyperref}
 
 \providecommand{\currenttime}{00:00:00}
 \providecommand{\texorpdfstring}[2]{#1}
@@ -40,10 +65,12 @@
 \input{sections/5_results_analysis}
 \input{sections/6_related_works}
 \input{sections/7_conclusion}
-\appendix
-\input{sections/8_appendix}
-\input{sections/9_disclosure}
+\input{sections/8_disclosure}
 
+\bibliographystyle{plainnat}
 \bibliography{references}
-\bibliographystyle{unsrt}
+
+\appendix
+\input{sections/appendix}
+
 \end{document}
