@@ -1,62 +1,7 @@
-\section{Reduced Environment and Tabular Experiments}
-\label{sec:appendix}
+\section{Conclusion}
 
-\subsection{Reduced Environment}
+In this project, we designed a vacuum-cleaning robot environment using a Markov Decision Process (MDP) formulation and implemented it as a Gym-compatible reinforcement learning environment. The environment includes several practical challenges such as uncertain movement, battery management, local observations, different dirt levels, charging limitations, and changing dirt conditions over time.
 
-We used \texttt{VacuumCleaner-v1} during early development and preliminary
-validation before moving to the larger \texttt{VacuumCleaner-v2} environment.
-This version has a smaller state space, so it is easier to analyze and can still
-be used with planning and tabular reinforcement learning methods. These experiments are only
-used as supporting checks, while the main comparison in the paper focuses on the
-larger environment and deep reinforcement learning methods.
+The experimental results show that each reinforcement learning method has different strengths and weaknesses in terms of performance, stability, and runtime. DQN achieved the highest average evaluation reward, but its results were also the most inconsistent across different random seeds. PPO and TRPO showed more stable training performance, while A2C had the fastest runtime but lower rewards compared to the other methods. These results show that the environment is complex enough to highlight the differences between various RL methods.
 
-\subsection{Dynamic Programming Methods}
-
-Value Iteration uses the known transition and reward model to update the value
-of each state. After the values converge, the policy is obtained by
-choosing the action with the best expected return from each state.
-
-Policy Iteration also uses the known model, but it separates the process into
-two steps. First, it evaluates the current policy. Then, it improves the policy
-by choosing better actions based on the evaluated values. These two steps are
-repeated until the policy becomes stable.
-
-Both methods are used only on the smaller environment. We include them here as
-supporting experiments because the larger environment is the main focus of the
-paper.
-
-\subsection{Q-Learning}
-
-Q-learning learns action values from sampled interaction with the environment.
-Unlike the dynamic programming methods, it does not require direct access to the
-full transition model.
-
-We tested Q-learning on \texttt{VacuumCleaner-v1} as a preliminary RL
-baseline. This helps check that the environment can be learned from interaction,
-but it is not used as the main method for the larger experiment.
-
-\subsection{Q-Learning and Planning Results}
-
-The reduced-environment results show that the planning methods achieve higher
-rewards than tabular Q-learning on the smaller environment. Q-learning obtains
-a mean reward of \(-681.51\). Value Iteration obtains a mean reward of
-\(-237.96\) with runtime \(25.89\) seconds, while Policy Iteration obtains a
-mean reward of \(-236.28\) with runtime \(339.09\) seconds. These results are
-used only as supporting validation for the smaller environment.
-
-\begin{table}[H]
-\centering
-\caption{Results on the reduced \texttt{VacuumCleaner-v1} environment.}
-\label{tab:gym_classic_results}
-\begin{adjustbox}{center}
-\begin{tabular}{lccccc}
-\hline
-\textbf{Algorithm} & \textbf{Mean Reward} & \textbf{Std. Dev.} & \textbf{Exact Return} & \textbf{Runtime (s)} & \textbf{Iterations / Episodes} \\
-\hline
-Q-learning & \(-681.51\) & \(144.28\) & N/A & \(0.62\) & 500 episodes \\
-Value Iteration & \(-237.96\) & \(24.05\) & \(-50.781\) & \(25.89\) & 100 iterations \\
-Policy Iteration & \(-236.28\) & \(26.55\) & \(-44.972\) & \(339.09\) & 100 iterations \\
-\hline
-\end{tabular}
-\end{adjustbox}
-\end{table}
+Overall, the proposed environment can be used as a benchmark for evaluating and comparing different reinforcement learning methods for robot vacuum-cleaning tasks.
