@@ -13,7 +13,7 @@ planning.
 
 The reduced environment is an MDP
 \[
-M_1 = (\mathcal{S},\mathcal{A},\mathcal{T},p,\mathcal{R},\mathring{p})
+M_1 = (\mathcal{S},\mathcal{A},\mathcal{T},p,R,\mathring{p})
 \]
 with a \(2\times2\) grid. The dock is fixed at
 \[
@@ -158,11 +158,11 @@ d'_g=\max(d_g-1,0).
 Cleaning at the dock does not change the dirt map and is penalized by the
 reward function.
 
-\subsubsection{Reward Function \(\mathcal{R}\)}
+\subsubsection{Reward Function \(R\)}
 
 For every normal transition, the reward starts with a step cost:
 \[
-\mathcal{R}(s,a,s')=-c_{\mathrm{step}}+r_{\mathrm{case}}(s,a,s')+r_{\mathrm{return}}(s,a,s').
+R(s,a,s')=-c_{\mathrm{step}}+r_{\mathrm{case}}(s,a,s')+r_{\mathrm{return}}(s,a,s').
 \]
 The constants in \texttt{config\_1.yaml} are shown in
 Table~\ref{tab:v1_reward_constants}. If the next state is the terminal state, an
