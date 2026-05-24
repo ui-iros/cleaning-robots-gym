@@ -567,7 +567,7 @@ Here, \(rd^{x'}\) represents the updated horizontal relative dock distance, whil
 are computed from the new robot position \(g'\), the fixed dock position
 \(g_D\), and the grid size using the scaling rule defined in the state set.
 
-\subsubsection{Reward Function \texorpdfstring{$R$}{R}}
+\subsubsection{Reward Function \texorpdfstring{$\mathcal{R}$}{R}}
 
 The reward function is designed to encourage the robot to clean dirty cells,
 avoid invalid actions, conserve battery, and return to the dock when the battery
@@ -578,7 +578,7 @@ level, the movement outcome, and the scaled relative dock distance.
 The reward for one elementary transition is defined as
 \[
 \begin{aligned}
-R(s,a,s') =
+\mathcal{R}(s,a,s') =
 &-c_{\mathrm{step}}
 + r_{\mathrm{move}}(s,a,s')
 + r_{\mathrm{clean}}(s,a,s') \\
