@@ -1,21 +1,21 @@
 \section{Compared Methods}
 
-The main comparison in this work uses four model-free deep reinforcement
-learning methods on \texttt{VacuumCleaner-v2}: DQN, TRPO, PPO, and A2C. These
+The main comparison in this work uses five model-free deep reinforcement
+learning methods on \texttt{VacuumCleaner-v2}: DQN, TRPO, PPO, A2C, and SAC. These
 methods are selected because they represent two different learning families.
 DQN is a value-based, off-policy method that learns an action-value function,
-whereas TRPO, PPO, and A2C are policy-gradient or actor-critic methods that
+whereas TRPO, PPO, A2C, and SAC are policy-gradient or actor-critic methods that
 learn a parameterized policy more directly. This comparison is useful because
 the proposed vacuum-cleaning task has a discrete action set, delayed effects
 from battery depletion and charging, stochastic movement, and reward shaping for
 returning to the dock.
 
-In the implementation, DQN, PPO, and A2C are taken from
+In the implementation, DQN, PPO, A2C, and SAC are taken from
 \texttt{stable-baselines3}, while TRPO is taken from \texttt{sb3-contrib}.
 Stable-Baselines3 provides PyTorch implementations of common reinforcement
 learning algorithms with a consistent training interface \citep{Raffin2021}.
 Using the same implementation framework also reduces differences caused by
-unrelated engineering choices. All four methods interact with the same Gym
+unrelated engineering choices. All five methods interact with the same Gym
 environment, use the same normalized observation wrapper, and use an
 \texttt{MlpPolicy} with two hidden layers of size \(128\) and ReLU activation.
 The method-specific hyperparameters are reported in
@@ -140,3 +140,25 @@ the clipped PPO objective, and it is simpler than TRPO because it does not solve
 a constrained trust-region update. For this reason, A2C is useful for checking
 whether the environment can already be handled by a less complex actor-critic
 method.
+
+\subsection{Soft Actor-Critic}
+
+Soft Actor-Critic (SAC) is an off-policy deep reinforcement learning algorithm
+that learns a maximum-entropy stochastic policy \(\pi_\theta(a\mid s)\) through
+entropy regularization \citep{Haarnoja2018SAC}. Unlike the on-policy methods
+(TRPO, PPO, A2C), SAC uses a replay buffer for experience storage and can reuse
+past transitions for learning, making it more sample-efficient. The method
+maintains three neural networks: an actor that samples actions, a critic that
+estimates action values, and a target critic used for stabilizing training.
+
+The core objective combines policy and value function updates with an entropy
+term that encourages exploration:
+\[
+\mathcal{J}(\pi) = \mathbb{E}_{s\sim\mathcal{D}}[\mathbb{E}_{a\sim\pi}[Q(s,a) - \alpha \log \pi(a\mid s)]],
+\]
+where \(\alpha\) is an entropy coefficient that can be automatically tuned
+(\(\alpha=\text{auto}\)). This automatic tuning helps balance exploration and
+exploitation without manual hyperparameter adjustment. SAC is included to
+represent a modern off-policy method that differs substantially from DQN in its
+approach to handling continuous and discrete action spaces while maintaining
+stable learning through entropy regularization.
