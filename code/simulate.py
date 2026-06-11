@@ -10,6 +10,7 @@ Usage:
 
 import argparse
 import json
+import time
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -23,12 +24,23 @@ from stable_baselines3 import PPO as SB3PPO
 from sb3_experiments import make_v2_env
 
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+DEFAULT_SIMULATION_DIR = SCRIPT_DIR / "logs" / "simulations"
+
+
+def default_model_path(algorithm: str, seed: int = 12345) -> Path:
+    algorithm = algorithm.lower().strip()
+    return SCRIPT_DIR / "logs" / "multiseed_v2" / algorithm / f"seed_{seed}" / f"{algorithm}_v2_policy.zip"
+
+
 def simulate_trained_policy(
     algorithm: str,
     model_path: str | Path,
     num_episodes: int = 3,
     steps_per_episode: int = 100,
-    output_dir: str | Path = "logs",
+    output_dir: str | Path = DEFAULT_SIMULATION_DIR,
+    render_mode: Optional[str] = None,
+    render_delay: float = 0.0,
 ) -> Dict:
     """
     Run a trained policy and export episode trajectories.
@@ -39,6 +51,8 @@ def simulate_trained_policy(
         num_episodes: Number of episodes to simulate
         steps_per_episode: Max steps per episode
         output_dir: Directory to save trajectories and results
+        render_mode: Optional Gymnasium render mode: 'human', 'rgb_array', or 'ansi'
+        render_delay: Extra delay after each rendered step, in seconds
     
     Returns:
         Dictionary containing simulation results and trajectories
@@ -64,7 +78,7 @@ def simulate_trained_policy(
         "a2c": ("A2C", SB3A2C),
     }
 
-    env = make_v2_env(seed=12345, reward_clip=None)
+    env = make_v2_env(seed=12345, reward_clip=None, render_mode=render_mode)
 
     if algorithm == 'dqn':
         algo_name, model_class = sb3_models[algorithm]
@@ -104,6 +118,10 @@ def simulate_trained_policy(
             action = int(action)
             next_obs, reward, terminated, truncated, info = env.step(action)
             done = terminated or truncated
+            if render_mode == "ansi":
+                print(env.render())
+            if render_delay > 0:
+                time.sleep(render_delay)
 
             step_data = {
                 "step": step,
@@ -166,7 +184,10 @@ def simulate_trained_policy(
 def simulate_all_algorithms(
     num_episodes: int = 3,
     steps_per_episode: int = 100,
-    output_dir: str | Path = "simulations",
+    output_dir: str | Path = DEFAULT_SIMULATION_DIR,
+    seed: int = 12345,
+    render_mode: Optional[str] = None,
+    render_delay: float = 0.0,
 ) -> Dict[str, Dict]:
     """
     Run simulations for all three algorithms.
@@ -185,10 +206,10 @@ def simulate_all_algorithms(
     all_results = {}
     
     algorithms = [
-        ('dqn', 'logs/dqn_v2/dqn_v2_policy.zip'),
-        ('trpo', 'logs/trpo_v2/trpo_v2_policy.zip'),
-        ('ppo', 'logs/ppo_v2/ppo_v2_policy.zip'),
-        ('a2c', 'logs/a2c_v2/a2c_v2_policy.zip'),
+        ("dqn", default_model_path("dqn", seed)),
+        ("trpo", default_model_path("trpo", seed)),
+        ("ppo", default_model_path("ppo", seed)),
+        ("a2c", default_model_path("a2c", seed)),
     ]
     
     for algo_name, model_path in algorithms:
@@ -200,6 +221,8 @@ def simulate_all_algorithms(
                 num_episodes=num_episodes,
                 steps_per_episode=steps_per_episode,
                 output_dir=algo_dir,
+                render_mode=render_mode,
+                render_delay=render_delay,
             )
             all_results[algo_name] = results
         except FileNotFoundError as e:
@@ -257,10 +280,29 @@ if __name__ == "__main__":
         help="Max steps per episode (default: 100)",
     )
     parser.add_argument(
+        "--seed",
+        type=int,
+        default=12345,
+        help="Policy seed folder to use when model_path is omitted (default: 12345)",
+    )
+    parser.add_argument(
+        "--render_mode",
+        type=str,
+        default=None,
+        choices=["human", "rgb_array", "ansi"],
+        help="Render mode for simulation. Use 'human' to open the visual window.",
+    )
+    parser.add_argument(
+        "--render_delay",
+        type=float,
+        default=0.0,
+        help="Extra delay in seconds after each step during rendering.",
+    )
+    parser.add_argument(
         "--output_dir",
         type=str,
-        default="simulations",
-        help="Output directory for results (default: simulations)",
+        default=str(DEFAULT_SIMULATION_DIR),
+        help="Output directory for results (default: code/logs/simulations)",
     )
     
     args = parser.parse_args()
@@ -270,20 +312,13 @@ if __name__ == "__main__":
             num_episodes=args.num_episodes,
             steps_per_episode=args.steps_per_episode,
             output_dir=args.output_dir,
+            seed=args.seed,
+            render_mode=args.render_mode,
+            render_delay=args.render_delay,
         )
     else:
         if args.model_path is None:
-            # Use default paths
-            default_paths = {
-                "dqn": "logs/dqn_v2/dqn_v2_policy.zip",
-                "trpo": "logs/trpo_v2/trpo_v2_policy.zip",
-                "ppo": "logs/ppo_v2/ppo_v2_policy.zip",
-                "a2c": "logs/a2c_v2/a2c_v2_policy.zip",
-            }
-            args.model_path = default_paths.get(args.algorithm)
-            if args.model_path is None:
-                print(f"Unknown algorithm: {args.algorithm}")
-                exit(1)
+            args.model_path = default_model_path(args.algorithm, args.seed)
         
         simulate_trained_policy(
             algorithm=args.algorithm,
@@ -291,4 +326,6 @@ if __name__ == "__main__":
             num_episodes=args.num_episodes,
             steps_per_episode=args.steps_per_episode,
             output_dir=args.output_dir,
+            render_mode=args.render_mode,
+            render_delay=args.render_delay,
         )

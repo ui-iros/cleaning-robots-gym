@@ -125,8 +125,9 @@ def make_v2_env(
     seed: Optional[int] = None,
     reward_clip: Optional[float] = None,
     continuous_actions: bool = False,
+    render_mode: Optional[str] = None,
 ) -> gym.Env:
-    base_env = gym.make("VacuumCleaner-v2")
+    base_env = gym.make("VacuumCleaner-v2", render_mode=render_mode)
     wrapped: gym.Env = NormalizedBoxObservation(base_env)
     if reward_clip is not None:
         wrapped = ClippedReward(wrapped, reward_clip)

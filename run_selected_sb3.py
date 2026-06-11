@@ -1,8 +1,13 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 from typing import Callable, Dict, Iterable, List
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+CODE_DIR = SCRIPT_DIR / "code"
+sys.path.insert(0, str(CODE_DIR))
 
 from a2c import A2CConfig, run_a2c_experiment
 from dqn import DQNConfig, run_dqn_experiment
@@ -11,7 +16,7 @@ from sac import SACConfig, run_sac_experiment
 from trpo import TRPOConfig, run_trpo_experiment
 
 
-DEFAULT_OUTPUT_DIR = Path(__file__).resolve().parent / "logs" / "multiseed_v2"
+DEFAULT_OUTPUT_DIR = CODE_DIR / "logs" / "multiseed_v2"
 
 
 def _seed_dir(base_dir: Path, run_name: str, seed: int) -> Path:
