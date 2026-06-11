@@ -140,25 +140,3 @@ the clipped PPO objective, and it is simpler than TRPO because it does not solve
 a constrained trust-region update. For this reason, A2C is useful for checking
 whether the environment can already be handled by a less complex actor-critic
 method.
-
-\subsection{Soft Actor-Critic}
-
-Soft Actor-Critic (SAC) is an off-policy deep reinforcement learning algorithm
-that learns a maximum-entropy stochastic policy \(\pi_\theta(a\mid s)\) through
-entropy regularization \citep{Haarnoja2018SAC}. Unlike the on-policy methods
-(TRPO, PPO, A2C), SAC uses a replay buffer for experience storage and can reuse
-past transitions for learning, making it more sample-efficient. The method
-maintains three neural networks: an actor that samples actions, a critic that
-estimates action values, and a target critic used for stabilizing training.
-
-The core objective combines policy and value function updates with an entropy
-term that encourages exploration:
-\[
-\mathcal{J}(\pi) = \mathbb{E}_{s\sim\mathcal{D}}[\mathbb{E}_{a\sim\pi}[Q(s,a) - \alpha \log \pi(a\mid s)]],
-\]
-where \(\alpha\) is an entropy coefficient that can be automatically tuned
-(\(\alpha=\text{auto}\)). This automatic tuning helps balance exploration and
-exploitation without manual hyperparameter adjustment. SAC is included to
-represent a modern off-policy method that differs substantially from DQN in its
-approach to handling continuous and discrete action spaces while maintaining
-stable learning through entropy regularization.

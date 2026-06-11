@@ -22,6 +22,7 @@ ALGORITHMS: Dict[str, Dict[str, str]] = {
         "filename": "dqn_v2_results.json",
         "key": "DQN",
         "label": "DQN",
+        "reference": "Mnih et al., 2013",
         "color": "#1f77b4",
     },
     "TRPO": {
@@ -29,6 +30,7 @@ ALGORITHMS: Dict[str, Dict[str, str]] = {
         "filename": "trpo_v2_results.json",
         "key": "TRPO",
         "label": "TRPO",
+        "reference": "Schulman et al., 2015",
         "color": "#17becf",
     },
     "PPO": {
@@ -36,6 +38,7 @@ ALGORITHMS: Dict[str, Dict[str, str]] = {
         "filename": "ppo_v2_results.json",
         "key": "PPO",
         "label": "PPO",
+        "reference": "Schulman et al., 2017",
         "color": "#9467bd",
     },
     "A2C": {
@@ -43,6 +46,7 @@ ALGORITHMS: Dict[str, Dict[str, str]] = {
         "filename": "a2c_v2_results.json",
         "key": "A2C",
         "label": "A2C",
+        "reference": "Mnih et al., 2016",
         "color": "#8c564b",
     },
 }
@@ -104,7 +108,7 @@ def plot_multiseed_learning_curves(window: int = 50) -> Path:
         mean = mean[keep]
         std = std[keep]
         color = spec["color"]
-        ax.plot(x, mean, label=spec["label"], color=color, linewidth=2.2)
+        ax.plot(x, mean, label=f"{spec['label']}\n{spec['reference']}", color=color, linewidth=2.2)
         ax.fill_between(x, mean - std, mean + std, color=color, alpha=0.18)
 
     if not ax.lines:
@@ -116,7 +120,7 @@ def plot_multiseed_learning_curves(window: int = 50) -> Path:
     ax.tick_params(axis="both", labelsize=19)
     for tick_label in ax.get_xticklabels() + ax.get_yticklabels():
         tick_label.set_fontweight("bold")
-    legend = ax.legend(frameon=True, fontsize=19)
+    legend = ax.legend(frameon=True, fontsize=15, loc="lower right", labelspacing=0.65)
     for text in legend.get_texts():
         text.set_fontweight("bold")
     ax.grid(True, alpha=0.35)

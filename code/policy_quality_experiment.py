@@ -102,6 +102,14 @@ COMPARISON_CSV_COLUMNS = [
     "mean_runtime_seconds",
 ]
 
+LATEX_ALGORITHM_LABELS = {
+    "DQN": r"DQN \citep{Mnih2015DQN}",
+    "PPO": r"PPO \citep{Schulman2017PPO}",
+    "TRPO": r"TRPO \citep{Schulman2015TRPO}",
+    "A2C": r"A2C \citep{Mnih2016A3C}",
+    "Random": "Random",
+}
+
 
 def _json_default(value: Any) -> Any:
     if isinstance(value, np.generic):
@@ -524,8 +532,9 @@ def write_latex_table(comparison: Dict[str, Any], path: Path) -> None:
         r"\hline",
     ]
     for row in rows:
+        algorithm_label = LATEX_ALGORITHM_LABELS.get(row["algorithm"], row["algorithm"])
         lines.append(
-            f"{row['algorithm']} & "
+            f"{algorithm_label} & "
             f"{_format_number(row['mean_time_to_all_clean_censored'], 2)} & "
             f"{_format_number(row['mean_clean_cell_time_ratio'], 4)} & "
             f"{_format_number(row['mean_battery_depletions_per_episode'], 4)} & "
