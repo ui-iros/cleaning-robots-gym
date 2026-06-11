@@ -1,0 +1,13 @@
+\begin{tabular}{lcccc}
+\hline
+\textbf{Method} & \textbf{Time to all clean} $\downarrow$ & \textbf{Clean-cell ratio} $\uparrow$ & \textbf{Battery resets/episode} $\downarrow$ & \textbf{Success rate} $\uparrow$\\
+\hline
+Random & 500.00 & 0.0027 & 76.1656 & 0.0000\\
+DQN & 500.00 & 0.0211 & 4.9767 & 0.0000\\
+PPO & 500.00 & 0.0074 & 7.4844 & 0.0000\\
+TRPO & 500.00 & 0.0164 & 14.5622 & 0.0000\\
+A2C & 500.00 & 0.0113 & 14.7733 & 0.0000\\
+\hline
+\end{tabular}
+
+% Time to all clean is censored at the rollout horizon for episodes that never reach a fully clean grid.
