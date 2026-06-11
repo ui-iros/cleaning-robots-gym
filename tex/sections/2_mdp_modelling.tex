@@ -215,8 +215,7 @@ robot to the docking station and restores its battery to full capacity.
 
 Let \(s_{\mathrm{init}}\) denote the initial state of a cleaning cycle. After
 the robot reaches \(s_{\mathrm{term}}\), the environment resets the robot to
-\(s_{\mathrm{init}}\), where the robot is located at the docking station with
-battery level \(100\%\). This reset is modeled as a forced transition rather
+\(s_{\mathrm{init}}\), where the robot is located at the docking station. This reset is modeled as a forced transition rather
 than a normal action selected by the robot. Therefore, we model the episode
 repetition explicitly. It means each time the robot reaches the terminal state, the
 current cleaning cycle ends, a new cleaning cycle starts from
