@@ -774,73 +774,8 @@ r_{\mathrm{terminal}}(s,a,s')
 This penalty represents the cost of human intervention required to move the
 robot back to the dock.
 
-\paragraph{Reward Parameter Values}
-
-For the scaled implementation, the reward parameters are set as follows:
-
-\begin{table}[H]
-\centering
-\caption{Reward parameter values used in the scaled implementation.}
-\label{tab:reward_parameters}
-\begin{tabular}{ccl}
-\hline
-\textbf{Parameter} & \textbf{Value} & \textbf{Description}\\
-\hline
-\(c_{\mathrm{step}}\) & 1 & general cost for each time step\\
-\(c_{\mathrm{move}}\) & 1 & cost for a successful movement action\\
-\(c_{\mathrm{slip}}\) & 2 & additional penalty when movement fails due to slip\\
-\(c_{\mathrm{bump}}\) & 5 & additional penalty for moving into a blocked cell\\
-\(c_{\mathrm{idle}}\) & 2 & penalty for staying idle\\
-\(c_{\mathrm{clean}}\) & 2 & operational cost for cleaning\\
-\(c_{\mathrm{waste}}\) & 4 & penalty for cleaning an already clean cell\\
-\(c_{\mathrm{dock}}\) & 8 & penalty for cleaning at the dock\\
-\(c_{\mathrm{charge}}\) & 1 & cost for spending one step charging\\
-\(c_{\mathrm{full}}\) & 5 & penalty for charging when the battery is already full\\
-\(c_{\mathrm{away}}\) & 10 & penalty for attempting to charge away from the dock\\
-\(\alpha_1\) & 8 & reward for cleaning dirt level 1\\
-\(\alpha_2\) & 12 & reward for cleaning dirt level 2\\
-\(\alpha_3\) & 16 & reward for cleaning dirt level 3\\
-\(\alpha_{\mathrm{charge}}\) & 0.8 & reward multiplier for recovered battery\\
-\(\lambda_{\mathrm{return}}\) & 2 & return-to-dock shaping weight\\
-\(b_{\mathrm{low}}\) & 25 & low-battery threshold\\
-\(C_{\mathrm{reset}}\) & 100 & manual reset penalty after battery depletion\\
-\hline
-\end{tabular}
-\end{table}
-
-\paragraph{Reward Table}
-
-Using the parameter values above, the action-specific reward components are summarized as follows:
-
-\begin{table}[H]
-\centering
-\caption{Action-specific reward components.}
-\label{tab:reward_components}
-\begin{tabular}{clc}
-\hline
-\textbf{Action} & \textbf{Condition} & \textbf{Action-specific reward}\\
-\hline
-N,S,E,W & valid movement and \(g'\neq g\) & \(-1\)\\
-N,S,E,W & valid movement but slip occurs, so \(g'=g\) & \(-1-2=-3\)\\
-N,S,E,W & movement into blocked cell or outside grid & \(-1-5=-6\)\\
-\hline
-Stay & robot remains idle & \(-2\)\\
-\hline
-Clean & \(z_{\mathrm{self}}=1\) & \(8-2=6\)\\
-Clean & \(z_{\mathrm{self}}=2\) & \(12-2=10\)\\
-Clean & \(z_{\mathrm{self}}=3\) & \(16-2=14\)\\
-Clean & \(z_{\mathrm{self}}=0\) & \(-2-4=-6\)\\
-Clean & \(z_{\mathrm{self}}=\mathrm{Dock}\) & \(-2-8=-10\)\\
-\hline
-Charge & \(z_{\mathrm{self}}=\mathrm{Dock},\ b<100\) & \(0.8(b'-b)-1\)\\
-Charge & \(z_{\mathrm{self}}=\mathrm{Dock},\ b=100\) & \(-1-5=-6\)\\
-Charge & \(z_{\mathrm{self}}\neq\mathrm{Dock}\) & \(-1-10=-11\)\\
-\hline
-Any & \(b\le 25,\ s'\neq s_{\mathrm{term}}\) & \(2(D_t-D_{t+1})\)\\
-Any & \(s'=s_{\mathrm{term}}\) & \(-100\)\\
-\hline
-\end{tabular}
-\end{table}
+The numerical reward constants used in the experiments are reported in
+Section~\ref{sec:experimental_setup}.
 
 \subsection{Initial State Distribution \texorpdfstring{$\mathring{p}$}{p0}}
 
