@@ -78,7 +78,7 @@ def ensure_env_registered() -> None:
 
 
 class VacuumCleaningEnv(gym.Env):
-    metadata = {"render_modes": ["human", "rgb_array", "ansi"], "render_fps": 6}
+    metadata = {"render_modes": ["human", "rgb_array", "ansi"], "render_fps": 8}
 
     ACTIONS = ["N", "S", "E", "W", "Stay", "Clean", "Charge"]
     MOVE_ACTIONS = {"N", "S", "E", "W"}
@@ -178,6 +178,11 @@ class VacuumCleaningEnv(gym.Env):
         self._font = None
         self._small_font = None
         self._pygame = None
+        self._previous_robot_pos: Optional[Coord] = None
+        self._last_action_name: Optional[str] = None
+        self._last_reward = 0.0
+        self._episode_return = 0.0
+        self._last_manual_reset = False
 
     def _build_possible_obstacle_sets(self, obstacle_cfg: ConfigDict) -> List[Tuple[Coord, ...]]:
         mode = obstacle_cfg.get("mode", "sampled")
@@ -348,6 +353,11 @@ class VacuumCleaningEnv(gym.Env):
 
         self._current_state = self._make_state(self.dock_pos, battery, tuple(dirt), self.obstacles)
         self._step_count = 0
+        self._previous_robot_pos = None
+        self._last_action_name = None
+        self._last_reward = 0.0
+        self._episode_return = 0.0
+        self._last_manual_reset = False
         if self.render_mode == "human":
             self.render()
         return self._state_to_obs(self._current_state), {}
@@ -361,11 +371,17 @@ class VacuumCleaningEnv(gym.Env):
             raise ValueError(f"Invalid action {action}. Must be in [0, {len(self.ACTIONS) - 1}]")
 
         action_name = self.ACTIONS[int(action)]
+        previous_state = self._current_state
         next_state, reward, manual_reset = self._step_mpi(self._current_state, action_name)
         self._current_state = next_state
         if not next_state.is_failure:
             self._set_episode_obstacles(next_state.obstacles)
         self._step_count += 1
+        self._previous_robot_pos = None if previous_state.is_failure else previous_state.robot_pos
+        self._last_action_name = action_name
+        self._last_reward = float(reward)
+        self._episode_return += float(reward)
+        self._last_manual_reset = bool(manual_reset)
 
         terminated = next_state.is_failure
         truncated = self._step_count >= self._max_steps
@@ -639,22 +655,23 @@ class VacuumCleaningEnv(gym.Env):
             self._font = pygame.font.SysFont("segoeui", 18, bold=True)
             self._small_font = pygame.font.SysFont("segoeui", 13)
 
-        cell_size = 70
-        margin = 20
-        header_height = 54
-        side_panel_width = 210
+        cell_size = 72
+        margin = 22
+        header_height = 62
+        side_panel_width = 260
         grid_width = self.grid_cols * cell_size
         grid_height = self.grid_rows * cell_size
         width = margin * 3 + grid_width + side_panel_width
-        height = margin * 2 + header_height + grid_height
+        height = margin * 2 + header_height + grid_height + 64
         surface = pygame.Surface((width, height))
-        surface.fill((241, 245, 249))
+        surface.fill((238, 242, 247))
 
         state = self._current_state
         colors = {
             "grid": (203, 213, 225),
             "text": (15, 23, 42),
             "muted": (100, 116, 139),
+            "subtle": (148, 163, 184),
             "clean": (255, 255, 255),
             "dock": (220, 252, 231),
             "robot": (37, 99, 235),
@@ -668,6 +685,9 @@ class VacuumCleaningEnv(gym.Env):
             "panel": (255, 255, 255),
             "panel_line": (226, 232, 240),
             "battery": (34, 197, 94),
+            "warning": (245, 158, 11),
+            "danger": (239, 68, 68),
+            "accent": (79, 70, 229),
         }
 
         def draw_text(text, pos, color=None, font=None):
@@ -681,6 +701,12 @@ class VacuumCleaningEnv(gym.Env):
             color = color or colors["text"]
             label = font.render(text, True, color)
             surface.blit(label, label.get_rect(center=rect.center))
+
+        def draw_card(rect, title, value, value_color=None):
+            pygame.draw.rect(surface, (248, 250, 252), rect, border_radius=12)
+            pygame.draw.rect(surface, colors["panel_line"], rect, width=1, border_radius=12)
+            draw_text(title, (rect.left + 12, rect.top + 9), colors["muted"])
+            draw_text(value, (rect.left + 12, rect.top + 29), value_color or colors["text"], self._font)
 
         def draw_dock(rect):
             pygame.draw.rect(surface, colors["dock"], rect, border_radius=10)
@@ -757,6 +783,8 @@ class VacuumCleaningEnv(gym.Env):
         def draw_tile(pos, rect):
             pygame.draw.rect(surface, (226, 232, 240), rect.move(1, 2), border_radius=10)
             inner = rect.inflate(-8, -8)
+            if pos == self._previous_robot_pos and pos != state.robot_pos:
+                pygame.draw.rect(surface, (219, 234, 254), inner, border_radius=10)
             if pos == self.dock_pos:
                 draw_dock(inner)
             elif pos in set(state.obstacles):
@@ -772,8 +800,8 @@ class VacuumCleaningEnv(gym.Env):
         grid_top = margin + header_height
         panel_left = grid_left + grid_width + margin
 
-        draw_text("VacuumCleaner-v2", (margin, 12), colors["text"], self._font)
-        draw_text("Policy rollout visualization", (margin, 35), colors["muted"], self._small_font)
+        draw_text("VacuumCleaner-v2 Policy Viewer", (margin, 13), colors["text"], self._font)
+        draw_text("Fixed-horizon rollout with battery relocation and dynamic dirt", (margin, 39), colors["muted"], self._small_font)
 
         grid_bg = pygame.Rect(grid_left - 2, grid_top - 2, grid_width + 4, grid_height + 4)
         pygame.draw.rect(surface, colors["panel"], grid_bg, border_radius=14)
@@ -784,23 +812,52 @@ class VacuumCleaningEnv(gym.Env):
                 rect = pygame.Rect(left, top, cell_size, cell_size)
                 draw_tile((row, col), rect)
 
-        panel = pygame.Rect(panel_left, grid_top, side_panel_width, grid_height)
+        panel = pygame.Rect(panel_left, grid_top, side_panel_width, height - grid_top - margin)
         pygame.draw.rect(surface, colors["panel"], panel, border_radius=14)
         pygame.draw.rect(surface, colors["panel_line"], panel, width=1, border_radius=14)
 
         total_dirt = int(sum(state.dirt))
         battery_ratio = state.battery / max(self.battery_capacity, 1)
-        battery_color = colors["battery"] if battery_ratio > 0.25 else colors["sticky"]
+        battery_color = colors["battery"] if battery_ratio > 0.25 else colors["danger"]
+        progress_ratio = min(1.0, self._step_count / max(self._max_steps, 1))
+        reward_color = colors["battery"] if self._last_reward >= 0 else colors["danger"]
+        action_label = self._last_action_name or "Reset"
 
         y = panel.top + 20
         draw_text("Run Status", (panel.left + 18, y), colors["text"], self._font)
-        y += 38
-        draw_text(f"Step {self._step_count}/{self._max_steps}", (panel.left + 18, y), colors["muted"])
-        y += 26
-        draw_text(f"Position {state.robot_pos}", (panel.left + 18, y), colors["muted"])
-        y += 26
-        draw_text(f"Total dirt {total_dirt}", (panel.left + 18, y), colors["muted"])
-        y += 34
+        if self._last_manual_reset:
+            badge = pygame.Rect(panel.right - 94, y - 2, 72, 22)
+            pygame.draw.rect(surface, (254, 242, 242), badge, border_radius=11)
+            draw_centered_text("RESET", badge, colors["danger"], self._small_font)
+        y += 36
+
+        card_width = (side_panel_width - 48) // 2
+        draw_card(pygame.Rect(panel.left + 18, y, card_width, 56), "Action", action_label, colors["accent"])
+        draw_card(
+            pygame.Rect(panel.left + 30 + card_width, y, card_width, 56),
+            "Reward",
+            f"{self._last_reward:.1f}",
+            reward_color,
+        )
+        y += 66
+        draw_card(pygame.Rect(panel.left + 18, y, card_width, 56), "Position", str(state.robot_pos))
+        draw_card(
+            pygame.Rect(panel.left + 30 + card_width, y, card_width, 56),
+            "Dirt",
+            str(total_dirt),
+            colors["warning"],
+        )
+        y += 70
+
+        draw_text("Episode Progress", (panel.left + 18, y), colors["text"])
+        progress_rect = pygame.Rect(panel.left + 18, y + 24, side_panel_width - 54, 14)
+        pygame.draw.rect(surface, (226, 232, 240), progress_rect, border_radius=7)
+        progress_fill = progress_rect.copy()
+        progress_fill.width = max(2, int(progress_rect.width * progress_ratio))
+        pygame.draw.rect(surface, colors["accent"], progress_fill, border_radius=7)
+        draw_text(f"{self._step_count}/{self._max_steps} steps", (panel.left + 18, y + 43), colors["muted"])
+        y += 66
+
         draw_text("Battery", (panel.left + 18, y), colors["text"])
         battery_rect = pygame.Rect(panel.left + 18, y + 24, side_panel_width - 54, 16)
         pygame.draw.rect(surface, (226, 232, 240), battery_rect, border_radius=8)
@@ -808,11 +865,21 @@ class VacuumCleaningEnv(gym.Env):
         fill_rect.width = int(battery_rect.width * battery_ratio)
         pygame.draw.rect(surface, battery_color, fill_rect, border_radius=8)
         draw_text(f"{state.battery}/{self.battery_capacity}", (panel.left + 18, y + 46), colors["muted"])
-        y += 88
+        if battery_ratio <= 0.25:
+            draw_text("Low battery", (panel.right - 92, y + 46), colors["danger"])
+        y += 68
+
+        draw_card(
+            pygame.Rect(panel.left + 18, y, side_panel_width - 54, 50),
+            "Episode Return",
+            f"{self._episode_return:.1f}",
+            colors["accent"],
+        )
+        y += 62
         pygame.draw.line(surface, colors["panel_line"], (panel.left + 18, y), (panel.right - 18, y), 1)
-        y += 22
+        y += 14
         draw_text("Legend", (panel.left + 18, y), colors["text"], self._font)
-        y += 34
+        y += 30
 
         legend_items = [
             ("Dock", "dock"),
@@ -823,8 +890,13 @@ class VacuumCleaningEnv(gym.Env):
             ("Obstacle", "obstacle"),
             ("Clean", "clean"),
         ]
-        for label, kind in legend_items:
-            icon_rect = pygame.Rect(panel.left + 18, y - 3, 24, 24)
+        legend_col_width = (side_panel_width - 54) // 2
+        for index, (label, kind) in enumerate(legend_items):
+            col = index % 2
+            row = index // 2
+            item_x = panel.left + 18 + col * legend_col_width
+            item_y = y + row * 30
+            icon_rect = pygame.Rect(item_x, item_y - 2, 22, 22)
             if kind == "dock":
                 draw_dock(icon_rect)
             elif kind == "robot":
@@ -840,8 +912,7 @@ class VacuumCleaningEnv(gym.Env):
             else:
                 pygame.draw.rect(surface, colors["clean"], icon_rect, border_radius=6)
                 pygame.draw.rect(surface, colors["grid"], icon_rect, width=1, border_radius=6)
-            draw_text(label, (panel.left + 54, y), colors["muted"])
-            y += 32
+            draw_text(label, (item_x + 28, item_y + 1), colors["muted"])
 
         return np.transpose(pygame.surfarray.array3d(surface), axes=(1, 0, 2))
 
