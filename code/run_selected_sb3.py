@@ -7,6 +7,7 @@ from typing import Callable, Dict, Iterable, List
 from a2c import A2CConfig, run_a2c_experiment
 from dqn import DQNConfig, run_dqn_experiment
 from ppo import PPOConfig, run_ppo_experiment
+from sac import SACConfig, run_sac_experiment
 from trpo import TRPOConfig, run_trpo_experiment
 
 
@@ -61,11 +62,23 @@ def _run_a2c(seed: int, output_dir: Path, num_episodes: int, steps_per_episode: 
     )
 
 
+def _run_sac(seed: int, output_dir: Path, num_episodes: int, steps_per_episode: int, eval_episodes: int) -> None:
+    run_sac_experiment(
+        num_episodes=num_episodes,
+        steps_per_episode=steps_per_episode,
+        eval_episodes=eval_episodes,
+        output_dir=output_dir,
+        show_plot=False,
+        config=SACConfig(seed=seed),
+    )
+
+
 RUNNERS: Dict[str, tuple[str, Callable[[int, Path, int, int, int], None]]] = {
     "dqn": ("dqn", _run_dqn),
     "trpo": ("trpo", _run_trpo),
     "ppo": ("ppo", _run_ppo),
     "a2c": ("a2c", _run_a2c),
+    "sac": ("sac", _run_sac),
 }
 
 
@@ -120,7 +133,7 @@ def _parse_args() -> argparse.Namespace:
         "--seeds",
         type=int,
         nargs="+",
-        default=[12345, 12346, 12347],
+        default=[12345, 12346, 12347, 12348, 12349],
         help="Seeds to run.",
     )
     parser.add_argument("--num_episodes", type=int, default=1000)

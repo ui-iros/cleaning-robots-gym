@@ -14,6 +14,7 @@ import numpy as np
 from a2c import A2CConfig, run_a2c_experiment
 from dqn import DQNConfig, run_dqn_experiment
 from ppo import PPOConfig, run_ppo_experiment
+from sac import SACConfig, run_sac_experiment
 from trpo import TRPOConfig, run_trpo_experiment
 
 
@@ -176,6 +177,29 @@ def run_multiseed_experiment(
         )
     summary["A2C"] = _aggregate_run_summaries(a2c_runs)
 
+    sac_runs: List[Dict] = []
+    for seed in seeds:
+        run_output_dir = _seed_dir(output_dir, "sac", seed)
+        results = run_sac_experiment(
+            num_episodes=num_episodes,
+            steps_per_episode=steps_per_episode,
+            eval_episodes=eval_episodes,
+            output_dir=run_output_dir,
+            show_plot=False,
+            config=SACConfig(seed=seed),
+        )
+        sac_data = results["SAC"]
+        sac_runs.append(
+            {
+                "seed": seed,
+                "output_dir": str(run_output_dir),
+                "test_mean": float(sac_data["test_mean"]),
+                "test_std": float(sac_data["test_std"]),
+                "runtime_total_seconds": float(sac_data["runtime_seconds"]["total"]),
+            }
+        )
+    summary["SAC"] = _aggregate_run_summaries(sac_runs)
+
     summary_file = output_dir / "multiseed_summary.json"
     with open(summary_file, "w", encoding="utf-8") as file:
         json.dump(summary, file, indent=2)
@@ -195,7 +219,7 @@ def _parse_args() -> argparse.Namespace:
         "--seeds",
         type=int,
         nargs="+",
-        default=[12345, 12346, 12347],
+        default=[12345, 12346, 12347, 12348, 12349],
         help="List of random seeds to run.",
     )
     parser.add_argument("--num_episodes", type=int, default=5000)
