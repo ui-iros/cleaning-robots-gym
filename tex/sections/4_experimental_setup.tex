@@ -23,6 +23,10 @@ on the same robot-vacuum environment.
     \item Movement success probability: \(p_{\text{move}}=0.9\).
     \item If a valid movement fails, the robot stays in the same cell.
     \item If the robot tries to move outside the grid or into an obstacle, it also stays in the same cell and receives a penalty.
+    \item If the battery is depleted away from the dock, the robot receives a
+    manual relocation penalty and is moved to the dock with battery \(0\); the
+    episode continues and the robot must choose \texttt{Charge} to recover
+    battery.
     \item Initial dirt levels are sampled uniformly from levels \(0,1,2,3\) for each non-dock and non-obstacle cell.
     \item Dirt-transition probabilities are \(\rho_0=0.20\), \(\rho_1=0.10\), \(\rho_2=0.05\), and \(\rho_3=0\).
 \end{itemize}
@@ -56,7 +60,7 @@ For the scaled implementation, the reward parameters are set as follows:
 \(\alpha_{\mathrm{charge}}\) & 0.8 & reward multiplier for recovered battery\\
 \(\lambda_{\mathrm{return}}\) & 2 & return-to-dock shaping weight\\
 \(b_{\mathrm{low}}\) & 25 & low-battery threshold\\
-\(C_{\mathrm{reset}}\) & 100 & manual reset penalty after battery depletion\\
+\(C_{\mathrm{reset}}\) & 100 & manual relocation penalty after battery depletion\\
 \hline
 \end{tabular}
 \end{table}
@@ -64,7 +68,8 @@ For the scaled implementation, the reward parameters are set as follows:
 \paragraph{Reward table}
 
 Using the parameter values above, the action-specific reward components are
-summarized as follows:
+summarized as follows, where \(\bar g\) denotes the intermediate position before
+any forced dock relocation:
 
 \begin{table}[H]
 \centering
@@ -74,8 +79,8 @@ summarized as follows:
 \hline
 \textbf{Action} & \textbf{Condition} & \textbf{Action-specific reward}\\
 \hline
-N,S,E,W & valid movement and \(g'\neq g\) & \(-1\)\\
-N,S,E,W & valid movement but slip occurs, so \(g'=g\) & \(-1-2=-3\)\\
+N,S,E,W & valid movement and \(\bar g\neq g\) & \(-1\)\\
+N,S,E,W & valid movement but slip occurs, so \(\bar g=g\) & \(-1-2=-3\)\\
 N,S,E,W & movement into blocked cell or outside grid & \(-1-5=-6\)\\
 \hline
 Stay & robot remains idle & \(-2\)\\
@@ -90,8 +95,8 @@ Charge & \(z_{\mathrm{self}}=\mathrm{Dock},\ b<100\) & \(0.8(b'-b)-1\)\\
 Charge & \(z_{\mathrm{self}}=\mathrm{Dock},\ b=100\) & \(-1-5=-6\)\\
 Charge & \(z_{\mathrm{self}}\neq\mathrm{Dock}\) & \(-1-10=-11\)\\
 \hline
-Any & \(b\le 25,\ s'\neq s_{\mathrm{term}}\) & \(2(D_t-D_{t+1})\)\\
-Any & \(s'=s_{\mathrm{term}}\) & \(-100\)\\
+Any & \(b\le 25,\ \eta_t=0\) & \(2(D_t-D_{t+1})\)\\
+Any & \(\eta_t=1\) & \(-100\)\\
 \hline
 \end{tabular}
 \end{table}

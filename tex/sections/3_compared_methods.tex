@@ -79,9 +79,10 @@ state.
 
 TRPO is included because the vacuum-cleaning environment contains several
 penalties that can make aggressive policy updates unstable, such as invalid
-movement, failed charging, and terminal reset penalties. A trust-region update
-can make policy changes smoother, although it is usually more computationally
-expensive than simpler first-order methods. In this project, TRPO is run through
+movement, failed charging, and battery-depletion relocation penalties. A
+trust-region update can make policy changes smoother, although it is usually
+more computationally expensive than simpler first-order methods. In this
+project, TRPO is run through
 \texttt{sb3-contrib} with generalized advantage estimation, conjugate-gradient
 updates, line search, and a KL target. Therefore, TRPO serves as the most
 conservative policy-gradient method in the comparison.

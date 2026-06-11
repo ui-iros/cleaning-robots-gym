@@ -5,10 +5,10 @@
 
 Figure~\ref{fig:deep_rl_v2_multiseed_learning_curves} shows the multi-seed
 training curve on \texttt{VacuumCleaner-v2}. The curve uses a 50-episode moving
-average. Since the number of completed episodes is not the same for every
-algorithm, the plot is limited to the DQN episode range. This makes the visual
-comparison easier to read, because TRPO, PPO, and A2C finish many more short
-episodes within the same timestep budget.
+average. In the current environment, battery depletion does not terminate the
+episode; instead, the robot is relocated to the dock and the rollout continues
+until the fixed horizon is reached. Therefore, each training episode is measured
+under the same maximum horizon.
 
 \begin{figure}[ht]
     \centering
@@ -16,7 +16,7 @@ episodes within the same timestep budget.
         \hspace*{-0.195\textwidth}%
         \includegraphics[width=1.12\textwidth]{figs/deep_rl_v2_multiseed_learning_curves.png}%
     }
-    \caption{Multi-seed training curves on \texttt{VacuumCleaner-v2}. The plot is limited to the DQN episode range.}
+    \caption{Multi-seed training curves on \texttt{VacuumCleaner-v2}.}
     \label{fig:deep_rl_v2_multiseed_learning_curves}
 \end{figure}
 
@@ -63,9 +63,7 @@ without reward clipping. Therefore, the learning curve is mainly used to compare
 training behavior, while the table is used as the main final performance
 comparison.
 
-The difference in completed episode counts also matters. DQN completes around
-\(4453\)--\(4875\) training episodes in the saved runs, while TRPO, PPO, and A2C
-complete more than \(15000\) episodes because their episodes often terminate
-earlier. For this reason, the figure should not be interpreted as every method
-having the same number of full episodes. The actual training budget is the same
-in timesteps, which is \(500000\) environment steps per method and seed.
+The task is continuing in the sense that battery depletion does not end the
+episode, but each rollout is still evaluated over a finite horizon of \(500\)
+steps. The actual training budget is \(500000\) environment steps per method and
+seed, corresponding to a nominal budget of \(1000\) full-length episodes.

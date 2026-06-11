@@ -284,7 +284,6 @@ class VacuumCleaningEnv(gym.Env):
                         for cell, level in zip(variable, dirt_levels):
                             dirt[self.cell_to_idx[cell]] = int(level)
                         all_states.append(self._make_state(robot_pos, battery, tuple(dirt), obstacles))
-        all_states.append(self._failure_state())
         return all_states
 
     def _state_to_obs(self, state: State) -> np.ndarray:
@@ -355,7 +354,7 @@ class VacuumCleaningEnv(gym.Env):
             raise ValueError(f"Invalid action {action}. Must be in [0, {len(self.ACTIONS) - 1}]")
 
         action_name = self.ACTIONS[int(action)]
-        next_state, reward = self._step_mpi(self._current_state, action_name)
+        next_state, reward, manual_reset = self._step_mpi(self._current_state, action_name)
         self._current_state = next_state
         if not next_state.is_failure:
             self._set_episode_obstacles(next_state.obstacles)
@@ -371,12 +370,14 @@ class VacuumCleaningEnv(gym.Env):
             "total_dirt": sum(next_state.dirt) if not next_state.is_failure else 0,
             "at_dock": next_state.robot_pos == self.dock_pos if not next_state.is_failure else False,
             "obstacles": list(next_state.obstacles) if not next_state.is_failure else [],
+            "battery_depleted": bool(manual_reset),
+            "manual_reset": bool(manual_reset),
         }
         return self._state_to_obs(next_state), reward, terminated, truncated, info
 
-    def _step_mpi(self, state: State, action: str) -> Tuple[State, float]:
+    def _step_mpi(self, state: State, action: str) -> Tuple[State, float, bool]:
         if state.is_failure:
-            return self._failure_state(), 0.0
+            return self._failure_state(), 0.0, False
 
         battery_after = self._next_battery(state, action)
         clean_dirt = self._apply_cleaning(state.dirt, state.robot_pos, action, state.obstacles)
@@ -388,20 +389,18 @@ class VacuumCleaningEnv(gym.Env):
         move_idx = int(self.np_random.choice(len(movement_outcomes), p=move_probs))
         _, next_pos, move_case = movement_outcomes[move_idx]
 
-        is_failure = (battery_after == 0) and (next_pos != self.dock_pos)
-        next_state = (
-            self._failure_state()
-            if is_failure
-            else self._make_state(next_pos, battery_after, dirt_next, state.obstacles)
-        )
+        manual_reset = (battery_after == 0) and (next_pos != self.dock_pos)
+        final_pos = self.dock_pos if manual_reset else next_pos
+        next_state = self._make_state(final_pos, battery_after, dirt_next, state.obstacles)
         reward = self._reward(
             state=state,
             action=action,
             next_state=next_state,
             move_case=move_case,
             old_distance=self._dock_distance_score(state.robot_pos),
+            manual_reset=manual_reset,
         )
-        return next_state, float(reward)
+        return next_state, float(reward), bool(manual_reset)
 
     def _get_transition_distribution(self, state: State, action: str) -> List[Tuple[float, State, float]]:
         if state.is_failure:
@@ -419,18 +418,16 @@ class VacuumCleaningEnv(gym.Env):
         old_distance = self._dock_distance_score(state.robot_pos)
         for move_prob, next_pos, move_case in self._movement_outcomes(state.robot_pos, action, state.obstacles):
             for dirt_next, dirt_prob in dirt_dist.items():
-                is_failure = (battery_after == 0) and (next_pos != self.dock_pos)
-                next_state = (
-                    self._failure_state()
-                    if is_failure
-                    else self._make_state(next_pos, battery_after, dirt_next, state.obstacles)
-                )
+                manual_reset = (battery_after == 0) and (next_pos != self.dock_pos)
+                final_pos = self.dock_pos if manual_reset else next_pos
+                next_state = self._make_state(final_pos, battery_after, dirt_next, state.obstacles)
                 reward = self._reward(
                     state=state,
                     action=action,
                     next_state=next_state,
                     move_case=move_case,
                     old_distance=old_distance,
+                    manual_reset=manual_reset,
                 )
                 outcomes.append((move_prob * dirt_prob, next_state, reward))
 
@@ -539,6 +536,7 @@ class VacuumCleaningEnv(gym.Env):
         next_state: State,
         move_case: str,
         old_distance: int,
+        manual_reset: bool = False,
     ) -> float:
         reward = -self.step_cost
 
@@ -570,7 +568,7 @@ class VacuumCleaningEnv(gym.Env):
             else:
                 reward -= self.charge_cost + self.away_charge_penalty
 
-        if next_state.is_failure:
+        if manual_reset or next_state.is_failure:
             reward -= self.reset_penalty
         elif state.battery <= self.low_battery_threshold:
             reward += self.return_weight * (old_distance - self._dock_distance_score(next_state.robot_pos))
