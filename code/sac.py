@@ -66,6 +66,7 @@ def run_sac_experiment(
         model_filename="sac_v2_policy.zip",
         plot_filename="sac_v2_plots.png",
         show_plot=show_plot,
+        continuous_actions=True,
     )
 
 

@@ -55,6 +55,20 @@ class ClippedReward(gym.RewardWrapper):
         return float(np.clip(reward, -self.clip_value, self.clip_value))
 
 
+class ContinuousToDiscreteAction(gym.ActionWrapper):
+    def __init__(self, wrapped_env: gym.Env):
+        super().__init__(wrapped_env)
+        if not isinstance(wrapped_env.action_space, gym.spaces.Discrete):
+            raise TypeError("ContinuousToDiscreteAction requires a Discrete action space.")
+        self._num_actions = int(wrapped_env.action_space.n)
+        self.action_space = gym.spaces.Box(low=-1.0, high=1.0, shape=(1,), dtype=np.float32)
+
+    def action(self, action: np.ndarray) -> int:
+        scalar = float(np.asarray(action, dtype=np.float32).reshape(-1)[0])
+        scaled = (np.clip(scalar, -1.0, 1.0) + 1.0) * 0.5 * (self._num_actions - 1)
+        return int(np.rint(scaled))
+
+
 class EpisodeRewardCallback(BaseCallback):
     def __init__(
         self,
@@ -107,11 +121,17 @@ class EpisodeRewardCallback(BaseCallback):
         return True
 
 
-def make_v2_env(seed: Optional[int] = None, reward_clip: Optional[float] = None) -> gym.Env:
+def make_v2_env(
+    seed: Optional[int] = None,
+    reward_clip: Optional[float] = None,
+    continuous_actions: bool = False,
+) -> gym.Env:
     base_env = gym.make("VacuumCleaner-v2")
     wrapped: gym.Env = NormalizedBoxObservation(base_env)
     if reward_clip is not None:
         wrapped = ClippedReward(wrapped, reward_clip)
+    if continuous_actions:
+        wrapped = ContinuousToDiscreteAction(wrapped)
     wrapped = Monitor(wrapped)
     if seed is not None:
         wrapped.reset(seed=int(seed))
@@ -123,8 +143,9 @@ def evaluate_model(
     num_episodes: int,
     steps_per_episode: int,
     seed: int,
+    continuous_actions: bool = False,
 ) -> Dict[str, Any]:
-    eval_env = make_v2_env(seed=seed, reward_clip=None)
+    eval_env = make_v2_env(seed=seed, reward_clip=None, continuous_actions=continuous_actions)
     rewards: List[float] = []
     steps: List[int] = []
 
@@ -134,7 +155,9 @@ def evaluate_model(
         episode_steps = 0
         for _ in range(steps_per_episode):
             action, _ = model.predict(obs, deterministic=True)
-            obs, reward, terminated, truncated, _ = eval_env.step(int(action))
+            if not continuous_actions:
+                action = int(action)
+            obs, reward, terminated, truncated, _ = eval_env.step(action)
             episode_reward += float(reward)
             episode_steps += 1
             if terminated or truncated:
@@ -209,6 +232,7 @@ def run_sb3_experiment(
     plot_filename: str,
     show_plot: bool = False,
     implementation_label: str = "stable_baselines3",
+    continuous_actions: bool = False,
 ) -> Dict[str, Dict[str, Any]]:
     total_start_time = time.perf_counter()
     output_dir = Path(output_dir)
@@ -216,7 +240,7 @@ def run_sb3_experiment(
 
     seed = int(getattr(config, "seed", 12345))
     reward_clip = getattr(config, "reward_clip", None)
-    train_env = make_v2_env(seed=seed, reward_clip=reward_clip)
+    train_env = make_v2_env(seed=seed, reward_clip=reward_clip, continuous_actions=continuous_actions)
     total_timesteps = int(num_episodes * steps_per_episode)
     callback = EpisodeRewardCallback(
         algorithm_name=algorithm_name,
@@ -249,6 +273,7 @@ def run_sb3_experiment(
         num_episodes=eval_episodes,
         steps_per_episode=steps_per_episode,
         seed=seed + 10_000,
+        continuous_actions=continuous_actions,
     )
     eval_time_seconds = time.perf_counter() - eval_start_time
     total_time_seconds = time.perf_counter() - total_start_time
