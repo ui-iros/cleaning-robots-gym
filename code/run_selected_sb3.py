@@ -136,7 +136,7 @@ def _parse_args() -> argparse.Namespace:
         default=[12345, 12346, 12347, 12348, 12349],
         help="Seeds to run.",
     )
-    parser.add_argument("--num_episodes", type=int, default=1000)
+    parser.add_argument("--num_episodes", type=int, default=5000)
     parser.add_argument("--steps_per_episode", type=int, default=500)
     parser.add_argument("--eval_episodes", type=int, default=20)
     parser.add_argument("--output_dir", type=str, default=str(DEFAULT_OUTPUT_DIR))
