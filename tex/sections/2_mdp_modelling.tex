@@ -1,8 +1,6 @@
 \section{MDP Modelling}
 \label{sec:mdp}
 
-\subsection{Description of Each MDP Component}
-
 We model the vacuum-cleaning robot as a Markov Decision Process (MDP) because
 the robot has to repeatedly decide where to move, when to charge, and how to
 clean the environment under uncertainty. The uncertainty comes from several
@@ -10,7 +8,7 @@ parts of the problem, such as imperfect navigation, stochastic dirt
 accumulation, and different initial household layouts.
 
 
-\subsubsection{State Set \texorpdfstring{$\mathcal{S}$}{S}}
+\subsection{State Set \texorpdfstring{$\mathcal{S}$}{S}}
 
 Let the environment be a \(W\times H\) grid
 \[
@@ -298,7 +296,7 @@ Here, \(g_t\) is the robot's current position, \(b_t\) is the battery level,
 \(\mathbf{z}_t\) is the adjacent cell observation vector, and
 \(\mathbf{rd}_t\) is the scaled relative dock distance.
 
-\subsubsection{Action Set \texorpdfstring{$\mathcal{A}$}{A}}
+\subsection{Action Set \texorpdfstring{$\mathcal{A}$}{A}}
 
 The fixed input action set is
 \[
@@ -335,7 +333,7 @@ from the dock, cleaning at the dock, cleaning an already clean cell, or moving
 into an obstacle or outside the grid, are modeled as no-op transitions with an
 additional penalty.
 
-\subsubsection{Time Set \texorpdfstring{$\mathcal{T}$}{T} and Action Duration}
+\subsection{Time Set \texorpdfstring{$\mathcal{T}$}{T} and Action Duration}
 
 The time set is
 \[
@@ -349,7 +347,7 @@ current condition. This discretization allows all robot activities, such as
 movement, cleaning, staying idle, and charging, to be represented using a common
 time unit.
 
-\subsubsection{Transition Distribution \texorpdfstring{$p$}{p}}
+\subsection{Transition Distribution \texorpdfstring{$p$}{p}}
 
 We define the transition distribution \(p(s'\mid s,a)\) for a normal state
 \[
@@ -567,7 +565,7 @@ Here, \(rd^{x'}\) represents the updated horizontal relative dock distance, whil
 are computed from the new robot position \(g'\), the fixed dock position
 \(g_D\), and the grid size using the scaling rule defined in the state set.
 
-\subsubsection{Reward Function \texorpdfstring{$\mathcal{R}$}{R}}
+\subsection{Reward Function \texorpdfstring{$R$}{R}}
 
 The reward function is designed to encourage the robot to clean dirty cells,
 avoid invalid actions, conserve battery, and return to the dock when the battery
@@ -578,7 +576,7 @@ level, the movement outcome, and the scaled relative dock distance.
 The reward for one elementary transition is defined as
 \[
 \begin{aligned}
-\mathcal{R}(s,a,s') =
+R(s,a,s') =
 &-c_{\mathrm{step}}
 + r_{\mathrm{move}}(s,a,s')
 + r_{\mathrm{clean}}(s,a,s') \\
@@ -803,7 +801,7 @@ Any & \(s'=s_{\mathrm{term}}\) & \(-100\)\\
 \end{tabular}
 \end{table}
 
-\subsubsection{Initial State Distribution \texorpdfstring{$\mathring{p}$}{p0}}
+\subsection{Initial State Distribution \texorpdfstring{$\mathring{p}$}{p0}}
 
 The initial state distribution defines the starting condition of the robot at
 the beginning of an episode. The grid size, dock location, and obstacle layout
