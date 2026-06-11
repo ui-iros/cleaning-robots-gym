@@ -16,6 +16,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from stable_baselines3 import A2C as SB3A2C
+from stable_baselines3 import DQN as SB3DQN
 from stable_baselines3 import PPO as SB3PPO
 from sb3_contrib import TRPO as SB3TRPO
 
@@ -39,6 +40,7 @@ class AlgorithmSpec:
 
 
 ALGORITHMS: Dict[str, AlgorithmSpec] = {
+    "dqn": AlgorithmSpec("dqn", "DQN", SB3DQN, "dqn_v2_policy.zip", "dqn"),
     "ppo": AlgorithmSpec("ppo", "PPO", SB3PPO, "ppo_v2_policy.zip", "ppo"),
     "trpo": AlgorithmSpec("trpo", "TRPO", SB3TRPO, "trpo_v2_policy.zip", "trpo"),
     "a2c": AlgorithmSpec("a2c", "A2C", SB3A2C, "a2c_v2_policy.zip", "a2c"),
@@ -575,7 +577,7 @@ def compare_existing_results(output_dir: str | Path = DEFAULT_OUTPUT_DIR) -> Dic
     if not loaded:
         raise FileNotFoundError(f"No policy_quality_*.json files found under {output_dir}")
 
-    order = ["Random", "PPO", "TRPO", "A2C"]
+    order = ["Random", "DQN", "PPO", "TRPO", "A2C"]
     rows: List[Dict[str, Any]] = []
     for label in order:
         result = loaded.get(label)
@@ -635,7 +637,7 @@ def compare_existing_results(output_dir: str | Path = DEFAULT_OUTPUT_DIR) -> Dic
 def _parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "Evaluate converged PPO/TRPO/A2C policies on policy-quality metrics "
+            "Evaluate converged DQN/PPO/TRPO/A2C policies on policy-quality metrics "
             "without retraining."
         )
     )
@@ -649,7 +651,7 @@ def _parse_args() -> argparse.Namespace:
         action="store_true",
         help="Only aggregate existing policy_quality_*.json files in output_dir.",
     )
-    parser.add_argument("--episodes", type=int, default=1000)
+    parser.add_argument("--episodes", type=int, default=300)
     parser.add_argument("--steps_per_episode", type=int, default=500)
     parser.add_argument("--seeds", type=int, nargs="+", default=list(DEFAULT_SEEDS))
     parser.add_argument("--eval_seed_offset", type=int, default=10_000)
@@ -670,7 +672,7 @@ def main() -> None:
         compare_existing_results(args.output_dir)
         return
     if args.algo is None:
-        raise SystemExit("Please pass --algo {ppo,trpo,a2c,random,all} or --compare_only.")
+        raise SystemExit("Please pass --algo {dqn,ppo,trpo,a2c,random,all} or --compare_only.")
     if args.model_path is not None and args.algo in {"all", "random"}:
         raise SystemExit("--model_path can only be used with one trained algorithm at a time.")
 
