@@ -139,14 +139,33 @@ The local observation vector is defined as
 \paragraph{Scaled Relative Dock Distance}
 
 To make the robot's navigation information transferable across different grid
-sizes, we define a scaled relative dock distance which represents the relative position of the docking station
-with respect to the robot's current position. This feature gives the agent
-coarse information about the direction and relative distance to the dock, while
-keeping the observation range fixed for any grid size.
+sizes, we define a scaled relative dock distance which represents the relative
+position of the docking station with respect to the robot's current position.
+This feature gives the agent coarse information about the direction and
+relative distance to the dock, while keeping the observation range fixed for any
+grid size.
+
+In a physical robot, this relative information can be obtained from odometry.
+At the beginning of an episode, the robot starts from the docking station, so
+the dock can be used as the origin or reference pose. As the robot moves, wheel
+encoder readings estimate how far the wheels have travelled, while the IMU
+provides heading and rotation information. By integrating the encoder and IMU
+measurements, the robot maintains an odometric pose estimate
+\(\hat p_t=(\hat x_t,\hat y_t,\hat\theta_t)\). This continuous pose estimate is
+then projected onto the grid to obtain the robot cell \(g_t\). Thus, the scaled
+relative dock distance is not introduced as an additional global sensor, but as
+a compact navigation feature derived from the robot's odometry with respect to
+the known dock position.
 
 Let the robot position at time \(t\) be \(g_t=(x_t,y_t)\), and let the dock
 position be \(g_D=(x_D,y_D)\). The relative displacement from the robot to the
-dock is represented by the scaled relative dock distance
+dock is
+\[
+\Delta x_t=x_D-x_t,
+\qquad
+\Delta y_t=y_D-y_t.
+\]
+This displacement is represented by the scaled relative dock distance
 \[
 \mathbf{rd}_t=(rd^x_t,rd^y_t),
 \qquad
