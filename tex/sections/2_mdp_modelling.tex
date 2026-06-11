@@ -211,13 +211,35 @@ This state represents complete battery depletion away from the docking station.
 When the robot reaches this state, the cleaning attempt is considered failed
 because the robot can no longer move by itself. The robot does not choose any
 normal action in this state. Instead, the environment performs a forced reset
-transition that represents manual intervention, which is an involvement of human actions to  moves the robot
+transition that represents manual intervention, where a human moves the robot
 back to the dock.
 
 Let \(s_{\mathrm{init}}\) denote the initial state of a cleaning cycle. 
 This reset is modeled as a forced transition rather than a normal action selected
 by the robot. The detailed transition rule and the corresponding reset penalty
 are defined later in the transition function and reward function.
+
+We model the repetition of cleaning episodes explicitly. Let
+\(e=0,1,2,\dots\) denote the episode index, and let \(\tau_e\) be the final time
+step of episode \(e\). If the robot fails because its battery is depleted away
+from the dock, then
+\[
+s_{\tau_e}^{(e)}=s_{\mathrm{term}}.
+\]
+After this terminal state, the current episode ends and the next episode begins
+from the initial-state distribution:
+\[
+s_0^{(e+1)} \sim \mathring{p}.
+\]
+Equivalently, the forced reset transition can be written as
+\[
+p\!\left(s_0^{(e+1)}=s \mid s_{\tau_e}^{(e)}=s_{\mathrm{term}}\right)
+=
+\mathring{p}(s).
+\]
+This reset transition is not part of the agent's action set
+\(\mathcal{A}\); it only represents the external reset that starts the next
+cleaning episode.
 
 \paragraph{State Space Definition}
 
