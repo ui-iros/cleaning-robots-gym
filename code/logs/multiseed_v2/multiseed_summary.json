@@ -1,145 +1,261 @@
 {
   "DQN": {
-    "num_seeds": 3,
+    "num_seeds": 5,
     "seeds": [
       12345,
       12346,
-      12347
+      12347,
+      12348,
+      12349
     ],
-    "test_mean_across_seeds": 312.4233333333334,
-    "test_std_across_seeds": 91.17402054435371,
-    "within_run_test_std_mean": 178.85875355091153,
-    "runtime_total_mean_seconds": 597.9852493666671,
-    "runtime_total_std_seconds": 20.440643402811624,
+    "test_mean_across_seeds": 1589.8784,
+    "test_std_across_seeds": 526.0217506550846,
+    "within_run_test_std_mean": 517.8715515012423,
+    "runtime_total_mean_seconds": 3179.5294350794,
+    "runtime_total_std_seconds": 456.5684725844159,
     "runs": [
       {
         "seed": 12345,
-        "output_dir": "C:\\Users\\Joy\\Desktop\\FASILKOM\\TERM 6\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\dqn\\seed_12345",
-        "test_mean": 237.22000000000003,
-        "test_std": 25.705166795801965,
-        "runtime_total_seconds": 626.3909433000008
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\dqn\\seed_12345",
+        "test_mean": 1849.22,
+        "test_std": 78.76407556748191,
+        "runtime_total_seconds": 2988.001585000002
       },
       {
         "seed": 12346,
-        "output_dir": "C:\\Users\\Joy\\Desktop\\FASILKOM\\TERM 6\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\dqn\\seed_12346",
-        "test_mean": 440.73000000000013,
-        "test_std": 438.5535054015645,
-        "runtime_total_seconds": 588.4264597000001
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\dqn\\seed_12346",
+        "test_mean": 1867.0900000000001,
+        "test_std": 139.22728863265274,
+        "runtime_total_seconds": 3184.122489199999
       },
       {
         "seed": 12347,
-        "output_dir": "C:\\Users\\Joy\\Desktop\\FASILKOM\\TERM 6\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\dqn\\seed_12347",
-        "test_mean": 259.32000000000005,
-        "test_std": 72.31758845536815,
-        "runtime_total_seconds": 579.1383451000002
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\dqn\\seed_12347",
+        "test_mean": 1899.3120000000001,
+        "test_std": 128.6401751242589,
+        "runtime_total_seconds": 4041.841783197
+      },
+      {
+        "seed": 12348,
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\dqn\\seed_12348",
+        "test_mean": 1793.7,
+        "test_std": 104.61601215875129,
+        "runtime_total_seconds": 2711.6104156
+      },
+      {
+        "seed": 12349,
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\dqn\\seed_12349",
+        "test_mean": 540.0699999999999,
+        "test_std": 2138.1102060230664,
+        "runtime_total_seconds": 2972.0709024000007
       }
     ]
   },
   "TRPO": {
-    "num_seeds": 3,
+    "num_seeds": 5,
     "seeds": [
       12345,
       12346,
-      12347
+      12347,
+      12348,
+      12349
     ],
-    "test_mean_across_seeds": 130.06666666666666,
-    "test_std_across_seeds": 3.030493175852548,
-    "within_run_test_std_mean": 85.65369004887957,
-    "runtime_total_mean_seconds": 575.7404865000002,
-    "runtime_total_std_seconds": 3.6499822799915425,
+    "test_mean_across_seeds": 1127.8719999999998,
+    "test_std_across_seeds": 315.6062482524705,
+    "within_run_test_std_mean": 87.72307770814031,
+    "runtime_total_mean_seconds": 4828.721294848401,
+    "runtime_total_std_seconds": 649.3583622074917,
     "runs": [
       {
         "seed": 12345,
-        "output_dir": "C:\\Users\\Joy\\Desktop\\FASILKOM\\TERM 6\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\trpo\\seed_12345",
-        "test_mean": 134.35,
-        "test_std": 87.39580939610319,
-        "runtime_total_seconds": 570.6444601000003
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\trpo\\seed_12345",
+        "test_mean": 973.54,
+        "test_std": 64.0397407864835,
+        "runtime_total_seconds": 5689.929841100005
       },
       {
         "seed": 12346,
-        "output_dir": "C:\\Users\\Joy\\Desktop\\FASILKOM\\TERM 6\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\trpo\\seed_12346",
-        "test_mean": 128.05,
-        "test_std": 81.39746617677973,
-        "runtime_total_seconds": 579.0001472000004
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\trpo\\seed_12346",
+        "test_mean": 1036.34,
+        "test_std": 70.68567323015323,
+        "runtime_total_seconds": 5103.992666703
       },
       {
         "seed": 12347,
-        "output_dir": "C:\\Users\\Joy\\Desktop\\FASILKOM\\TERM 6\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\trpo\\seed_12347",
-        "test_mean": 127.8,
-        "test_std": 88.16779457375578,
-        "runtime_total_seconds": 577.5768521999998
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\trpo\\seed_12347",
+        "test_mean": 936.94,
+        "test_std": 87.5784014469321,
+        "runtime_total_seconds": 4583.944562777
+      },
+      {
+        "seed": 12348,
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\trpo\\seed_12348",
+        "test_mean": 1754.92,
+        "test_std": 135.0931293589722,
+        "runtime_total_seconds": 5028.390417993
+      },
+      {
+        "seed": 12349,
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\trpo\\seed_12349",
+        "test_mean": 937.62,
+        "test_std": 81.21844371816047,
+        "runtime_total_seconds": 3737.3489856690003
       }
     ]
   },
   "PPO": {
-    "num_seeds": 3,
+    "num_seeds": 5,
     "seeds": [
       12345,
       12346,
-      12347
+      12347,
+      12348,
+      12349
     ],
-    "test_mean_across_seeds": 136.93333333333334,
-    "test_std_across_seeds": 3.528534477025211,
-    "within_run_test_std_mean": 85.84285831326558,
-    "runtime_total_mean_seconds": 507.2129829999988,
-    "runtime_total_std_seconds": 123.31792383461038,
+    "test_mean_across_seeds": 1762.55,
+    "test_std_across_seeds": 98.34195889852916,
+    "within_run_test_std_mean": 134.21351369433592,
+    "runtime_total_mean_seconds": 3266.5204249794006,
+    "runtime_total_std_seconds": 876.9587405331272,
     "runs": [
       {
         "seed": 12345,
-        "output_dir": "C:\\Users\\Joy\\Desktop\\FASILKOM\\TERM 6\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\ppo\\seed_12345",
-        "test_mean": 138.75,
-        "test_std": 85.48442840658174,
-        "runtime_total_seconds": 681.4162772999989
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\ppo\\seed_12345",
+        "test_mean": 1633.22,
+        "test_std": 150.27312334546056,
+        "runtime_total_seconds": 4757.813436959001
       },
       {
         "seed": 12346,
-        "output_dir": "C:\\Users\\Joy\\Desktop\\FASILKOM\\TERM 6\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\ppo\\seed_12346",
-        "test_mean": 140.05,
-        "test_std": 88.81073977847498,
-        "runtime_total_seconds": 427.24398609999844
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\ppo\\seed_12346",
+        "test_mean": 1838.52,
+        "test_std": 146.04523134974315,
+        "runtime_total_seconds": 3334.8169322470003
       },
       {
         "seed": 12347,
-        "output_dir": "C:\\Users\\Joy\\Desktop\\FASILKOM\\TERM 6\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\ppo\\seed_12347",
-        "test_mean": 132.0,
-        "test_std": 83.23340675474002,
-        "runtime_total_seconds": 412.97868559999915
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\ppo\\seed_12347",
+        "test_mean": 1653.66,
+        "test_std": 151.22693014142686,
+        "runtime_total_seconds": 3327.553727091
+      },
+      {
+        "seed": 12348,
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\ppo\\seed_12348",
+        "test_mean": 1864.15,
+        "test_std": 84.90893651436225,
+        "runtime_total_seconds": 2843.3328149
+      },
+      {
+        "seed": 12349,
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\ppo\\seed_12349",
+        "test_mean": 1823.2,
+        "test_std": 138.61334712068677,
+        "runtime_total_seconds": 2069.0852137
       }
     ]
   },
   "A2C": {
-    "num_seeds": 3,
+    "num_seeds": 5,
     "seeds": [
       12345,
       12346,
-      12347
+      12347,
+      12348,
+      12349
     ],
-    "test_mean_across_seeds": 111.56666666666666,
-    "test_std_across_seeds": 1.5792051446499535,
-    "within_run_test_std_mean": 74.08018006727953,
-    "runtime_total_mean_seconds": 419.14948576666575,
-    "runtime_total_std_seconds": 58.3498693466053,
+    "test_mean_across_seeds": 1048.8799999999999,
+    "test_std_across_seeds": 39.173699340246166,
+    "within_run_test_std_mean": 67.12833376371643,
+    "runtime_total_mean_seconds": 4052.498318839401,
+    "runtime_total_std_seconds": 774.5439915230102,
     "runs": [
       {
         "seed": 12345,
-        "output_dir": "C:\\Users\\Joy\\Desktop\\FASILKOM\\TERM 6\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\a2c\\seed_12345",
-        "test_mean": 110.45,
-        "test_std": 73.92325412209613,
-        "runtime_total_seconds": 373.1630608999985
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\a2c\\seed_12345",
+        "test_mean": 1039.82,
+        "test_std": 63.36424543857522,
+        "runtime_total_seconds": 4233.539121572
       },
       {
         "seed": 12346,
-        "output_dir": "C:\\Users\\Joy\\Desktop\\FASILKOM\\TERM 6\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\a2c\\seed_12346",
-        "test_mean": 110.45,
-        "test_std": 72.48549854970993,
-        "runtime_total_seconds": 382.8047050999994
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\a2c\\seed_12346",
+        "test_mean": 1044.48,
+        "test_std": 59.87428162408297,
+        "runtime_total_seconds": 4554.143503501
       },
       {
         "seed": 12347,
-        "output_dir": "C:\\Users\\Joy\\Desktop\\FASILKOM\\TERM 6\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\a2c\\seed_12347",
-        "test_mean": 113.8,
-        "test_std": 75.83178753003256,
-        "runtime_total_seconds": 501.4806912999993
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\a2c\\seed_12347",
+        "test_mean": 1003.28,
+        "test_std": 64.23645071141462,
+        "runtime_total_seconds": 4371.878013459
+      },
+      {
+        "seed": 12348,
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\a2c\\seed_12348",
+        "test_mean": 1121.7,
+        "test_std": 79.492200875306,
+        "runtime_total_seconds": 2524.0665520000002
+      },
+      {
+        "seed": 12349,
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\a2c\\seed_12349",
+        "test_mean": 1035.12,
+        "test_std": 68.6744901692033,
+        "runtime_total_seconds": 4578.864403665
+      }
+    ]
+  },
+  "SAC": {
+    "num_seeds": 5,
+    "seeds": [
+      12345,
+      12346,
+      12347,
+      12348,
+      12349
+    ],
+    "test_mean_across_seeds": 173.37199999999996,
+    "test_std_across_seeds": 471.0182161403102,
+    "within_run_test_std_mean": 155.90805153259274,
+    "runtime_total_mean_seconds": 30922.724595175405,
+    "runtime_total_std_seconds": 1165.8298753916329,
+    "runs": [
+      {
+        "seed": 12345,
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\sac\\seed_12345",
+        "test_mean": 751.76,
+        "test_std": 137.84956438088588,
+        "runtime_total_seconds": 32939.200315442
+      },
+      {
+        "seed": 12346,
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\sac\\seed_12346",
+        "test_mean": 261.48,
+        "test_std": 157.3664818187151,
+        "runtime_total_seconds": 30761.471738004
+      },
+      {
+        "seed": 12347,
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\sac\\seed_12347",
+        "test_mean": 236.86,
+        "test_std": 141.76487717343812,
+        "runtime_total_seconds": 29391.716804269
+      },
+      {
+        "seed": 12348,
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\sac\\seed_12348",
+        "test_mean": 306.64,
+        "test_std": 152.34917262656862,
+        "runtime_total_seconds": 31152.457023272
+      },
+      {
+        "seed": 12349,
+        "output_dir": "D:\\TATAN_KULIAH_PASSED\\SEMESTER 6 (ONGOING)\\MLRL\\mrl26\\project\\p2drl\\submission\\p2drl-2306217430\\code\\logs\\multiseed_v2\\sac\\seed_12349",
+        "test_mean": -689.88,
+        "test_std": 190.21016166335593,
+        "runtime_total_seconds": 30368.77709489
       }
     ]
   }

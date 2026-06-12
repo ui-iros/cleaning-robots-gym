@@ -49,6 +49,14 @@ ALGORITHMS: Dict[str, Dict[str, str]] = {
         "reference": "Mnih et al., 2016",
         "color": "#8c564b",
     },
+    "SAC": {
+        "subdir": "sac",
+        "filename": "sac_v2_results.json",
+        "key": "SAC",
+        "label": "SAC",
+        "reference": "Haarnoja et al., 2018",
+        "color": "#2ca02c",
+    },
 }
 
 

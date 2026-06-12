@@ -19,6 +19,7 @@ ALGORITHMS = {
     "TRPO": ("trpo", "trpo_v2_results.json", "TRPO"),
     "PPO": ("ppo", "ppo_v2_results.json", "PPO"),
     "A2C": ("a2c", "a2c_v2_results.json", "A2C"),
+    "SAC": ("sac", "sac_v2_results.json", "SAC"),
 }
 
 

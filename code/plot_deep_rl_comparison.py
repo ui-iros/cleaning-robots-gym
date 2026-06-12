@@ -1,4 +1,3 @@
-import json
 from pathlib import Path
 
 import matplotlib
@@ -9,41 +8,28 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parent.parent
-LOGS_DIR = ROOT / "code" / "logs"
+SUMMARY_FILE = ROOT / "code" / "logs" / "multiseed_v2" / "multiseed_summary.json"
 FIGS_DIR = ROOT / "tex" / "figs"
 
 
-def _load_result(path: Path) -> dict:
+def _load_summary(path: Path) -> dict:
+    import json
+
     with open(path, "r", encoding="utf-8") as handle:
-        data = json.load(handle)
-    return next(iter(data.values()))
+        return json.load(handle)
 
 
 def build_deep_rl_comparison_figure() -> Path:
     FIGS_DIR.mkdir(parents=True, exist_ok=True)
 
-    specs = [
-        (
-            "DQN",
-            LOGS_DIR / "dqn_v2" / "dqn_v2_results.json",
-            "#1f77b4",
-        ),
-        (
-            "TRPO",
-            LOGS_DIR / "trpo_v2" / "trpo_v2_results.json",
-            "#ff7f0e",
-        ),
-        (
-            "PPO",
-            LOGS_DIR / "ppo_v2" / "ppo_v2_results.json",
-            "#9467bd",
-        ),
-        (
-            "A2C",
-            LOGS_DIR / "a2c_v2" / "a2c_v2_results.json",
-            "#8c564b",
-        ),
-    ]
+    colors_by_label = {
+        "DQN": "#1f77b4",
+        "TRPO": "#17becf",
+        "PPO": "#9467bd",
+        "A2C": "#8c564b",
+        "SAC": "#2ca02c",
+    }
+    summary = _load_summary(SUMMARY_FILE)
 
     labels = []
     means = []
@@ -52,22 +38,22 @@ def build_deep_rl_comparison_figure() -> Path:
     eval_counts = []
     colors = []
 
-    for label, path, color in specs:
-        if not path.exists():
+    for label, color in colors_by_label.items():
+        if label not in summary:
             continue
-        result = _load_result(path)
+        result = summary[label]
         labels.append(label)
-        means.append(float(result["test_mean"]))
-        stds.append(float(result["test_std"]))
-        runtimes.append(float(result["runtime_seconds"]["total"]))
-        eval_counts.append(len(result.get("test_rewards", [])))
+        means.append(float(result["test_mean_across_seeds"]))
+        stds.append(float(result["test_std_across_seeds"]))
+        runtimes.append(float(result["runtime_total_mean_seconds"]))
+        eval_counts.append(int(result["num_seeds"]))
         colors.append(color)
 
     if not labels:
-        raise FileNotFoundError(f"No deep-RL result files found in {LOGS_DIR}")
+        raise FileNotFoundError(f"No multi-seed summary data found in {SUMMARY_FILE}")
 
     x = np.arange(len(labels))
-    fig, axes = plt.subplots(1, 2, figsize=(13, 5.2))
+    fig, axes = plt.subplots(1, 2, figsize=(13.8, 5.4))
 
     ax = axes[0]
     ax.bar(
@@ -85,14 +71,19 @@ def build_deep_rl_comparison_figure() -> Path:
     ax.set_xticklabels(labels, fontsize=9)
     ax.grid(True, axis="y", alpha=0.3)
 
+    reward_top = max(mean + std for mean, std in zip(means, stds))
+    reward_bottom = min(mean - std for mean, std in zip(means, stds))
+    reward_span = max(reward_top - reward_bottom, 1.0)
+    ax.set_ylim(min(0.0, reward_bottom - reward_span * 0.10), reward_top + reward_span * 0.28)
+
     for idx, (mean, std, count) in enumerate(zip(means, stds, eval_counts)):
         ax.text(
             idx,
-            mean + std + 20,
-            f"{mean:.1f}\n±{std:.1f}\n(n={count})",
+            mean + std + reward_span * 0.035,
+            f"{mean:.1f}\n±{std:.1f}\n(seeds={count})",
             ha="center",
             va="bottom",
-            fontsize=8,
+            fontsize=7.5,
         )
 
     ax = axes[1]
@@ -109,10 +100,13 @@ def build_deep_rl_comparison_figure() -> Path:
     ax.set_xticklabels(labels, fontsize=9)
     ax.grid(True, axis="y", alpha=0.3)
 
+    runtime_top = max(runtimes)
+    ax.set_ylim(0.0, runtime_top * 1.14)
+
     for idx, runtime in enumerate(runtimes):
         ax.text(
             idx,
-            runtime + max(runtimes) * 0.025,
+            runtime + runtime_top * 0.025,
             f"{runtime:.1f}",
             ha="center",
             va="bottom",
