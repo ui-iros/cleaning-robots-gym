@@ -189,6 +189,8 @@ class VacuumCleaningEnv(gym.Env):
         self._episode_return = 0.0
         self._last_manual_reset = False
         self._last_boom_pos: Optional[Coord] = None
+        self._last_move_case = "none"
+        self._last_collision_pos: Optional[Coord] = None
 
     def _build_possible_obstacle_sets(self, obstacle_cfg: ConfigDict) -> List[Tuple[Coord, ...]]:
         mode = obstacle_cfg.get("mode", "sampled")
@@ -372,6 +374,8 @@ class VacuumCleaningEnv(gym.Env):
         self._episode_return = 0.0
         self._last_manual_reset = False
         self._last_boom_pos = None
+        self._last_move_case = "none"
+        self._last_collision_pos = None
         if self.render_mode == "human":
             self.render()
         return self._state_to_obs(self._current_state), {}
@@ -388,7 +392,7 @@ class VacuumCleaningEnv(gym.Env):
         previous_state = self._current_state
         self._previous_battery = previous_state.battery
         self._previous_step_count = self._step_count
-        next_state, reward, manual_reset, boom_pos = self._step_mpi(self._current_state, action_name)
+        next_state, reward, manual_reset, boom_pos, move_case, collision_pos = self._step_mpi(self._current_state, action_name)
         self._current_state = next_state
         if not next_state.is_failure:
             self._set_episode_obstacles(next_state.obstacles)
@@ -399,6 +403,8 @@ class VacuumCleaningEnv(gym.Env):
         self._episode_return += float(reward)
         self._last_manual_reset = bool(manual_reset)
         self._last_boom_pos = boom_pos
+        self._last_move_case = move_case
+        self._last_collision_pos = collision_pos
 
         terminated = next_state.is_failure
         truncated = self._step_count >= self._max_steps
@@ -412,14 +418,16 @@ class VacuumCleaningEnv(gym.Env):
             "obstacles": list(next_state.obstacles) if not next_state.is_failure else [],
             "battery_depleted": bool(manual_reset),
             "manual_reset": bool(manual_reset),
+            "move_case": move_case,
+            "collision_pos": collision_pos,
         }
         if self.render_mode == "human":
             self.render()
         return self._state_to_obs(next_state), reward, terminated, truncated, info
 
-    def _step_mpi(self, state: State, action: str) -> Tuple[State, float, bool, Optional[Coord]]:
+    def _step_mpi(self, state: State, action: str) -> Tuple[State, float, bool, Optional[Coord], str, Optional[Coord]]:
         if state.is_failure:
-            return self._failure_state(), 0.0, False, None
+            return self._failure_state(), 0.0, False, None, "none", None
 
         battery_after = self._next_battery(state, action)
         clean_dirt = self._apply_cleaning(state.dirt, state.robot_pos, action, state.obstacles)
@@ -430,6 +438,7 @@ class VacuumCleaningEnv(gym.Env):
         move_probs /= move_probs.sum()
         move_idx = int(self.np_random.choice(len(movement_outcomes), p=move_probs))
         _, next_pos, move_case = movement_outcomes[move_idx]
+        collision_pos = self._target_for_action(state.robot_pos, action) if move_case == "bump" else None
 
         manual_reset = (battery_after == 0) and (next_pos != self.dock_pos)
         boom_pos = next_pos if manual_reset else None
@@ -443,7 +452,7 @@ class VacuumCleaningEnv(gym.Env):
             old_distance=self._dock_distance_score(state.robot_pos),
             manual_reset=manual_reset,
         )
-        return next_state, float(reward), bool(manual_reset), boom_pos
+        return next_state, float(reward), bool(manual_reset), boom_pos, move_case, collision_pos
 
     def _get_transition_distribution(self, state: State, action: str) -> List[Tuple[float, State, float]]:
         if state.is_failure:
@@ -510,6 +519,18 @@ class VacuumCleaningEnv(gym.Env):
         if not self._is_inside(target) or target in set(obstacles):
             return [(1.0, pos, "bump")]
         return [(self.p_move, target, "success"), (1.0 - self.p_move, pos, "slip")]
+
+    def _target_for_action(self, pos: Coord, action: str) -> Coord:
+        x, y = pos
+        if action == "N":
+            return (x - 1, y)
+        if action == "S":
+            return (x + 1, y)
+        if action == "E":
+            return (x, y + 1)
+        if action == "W":
+            return (x, y - 1)
+        return pos
 
     def _apply_cleaning(
         self,
@@ -667,6 +688,7 @@ class VacuumCleaningEnv(gym.Env):
         robot_progress: float = 1.0,
         ui_progress: float = 1.0,
         boom_phase: float = 1.0,
+        collision_phase: float = 1.0,
         show_home: bool = False,
     ) -> np.ndarray:
         if self._current_state is None:
@@ -696,6 +718,7 @@ class VacuumCleaningEnv(gym.Env):
         robot_progress = float(np.clip(robot_progress, 0.0, 1.0))
         ui_progress = float(np.clip(ui_progress, 0.0, 1.0))
         boom_phase = float(np.clip(boom_phase, 0.0, 1.0))
+        collision_phase = float(np.clip(collision_phase, 0.0, 1.0))
         colors = {
             "bg": (235, 239, 245),
             "board": (246, 248, 251),
@@ -839,6 +862,32 @@ class VacuumCleaningEnv(gym.Env):
             pygame.draw.circle(surface, (255, 255, 255), center, max(12, rect.width // 5))
             draw_centered_text("BOOM", pygame.Rect(rect.left - 4, center[1] - 10, rect.width + 8, 22), colors["danger"], self._mono_font)
 
+        def draw_collision(rect, phase=1.0):
+            center = rect.center
+            ring_radius = 12 + int(18 * phase)
+            alpha = max(35, int(190 * (1.0 - phase)))
+            ring = pygame.Surface((rect.width, rect.height), pygame.SRCALPHA)
+            pygame.draw.circle(ring, (220, 38, 38, alpha), (rect.width // 2, rect.height // 2), ring_radius, width=4)
+            surface.blit(ring, rect.topleft)
+            jitter = int(4 * np.sin(phase * np.pi * 6))
+            spark_color = (255, 214, 10)
+            for angle in range(0, 360, 45):
+                rad = np.deg2rad(angle)
+                inner = (
+                    center[0] + int(np.cos(rad) * (8 + jitter)),
+                    center[1] + int(np.sin(rad) * (8 + jitter)),
+                )
+                outer = (
+                    center[0] + int(np.cos(rad) * (18 + 10 * phase)),
+                    center[1] + int(np.sin(rad) * (18 + 10 * phase)),
+                )
+                pygame.draw.line(surface, spark_color, inner, outer, width=3)
+            badge = pygame.Rect(0, 0, 48, 20)
+            badge.center = (center[0], center[1] - 24)
+            pygame.draw.rect(surface, (254, 242, 242), badge, border_radius=10)
+            pygame.draw.rect(surface, colors["danger"], badge, width=1, border_radius=10)
+            draw_centered_text("BUMP", badge, colors["danger"], self._mono_font)
+
         def draw_legend_marker(rect, kind):
             pygame.draw.rect(surface, colors["panel_soft"], rect, border_radius=7)
             pygame.draw.rect(surface, colors["panel_line"], rect, width=1, border_radius=7)
@@ -954,6 +1003,24 @@ class VacuumCleaningEnv(gym.Env):
                 if self._last_boom_pos == (row, col):
                     draw_boom(rect.inflate(-12, -12), boom_phase)
 
+        if self._last_move_case == "bump" and self._last_collision_pos is not None:
+            collision_pos = self._last_collision_pos
+            if self._is_inside(collision_pos):
+                collision_rect = cell_rect(collision_pos).inflate(-10, -10)
+            else:
+                current_rect = cell_rect(state.robot_pos).inflate(-10, -10)
+                collision_rect = current_rect.copy()
+                target = collision_pos
+                if target[0] < 1:
+                    collision_rect.centery = current_rect.top + 4
+                elif target[0] > self.grid_rows:
+                    collision_rect.centery = current_rect.bottom - 4
+                elif target[1] < 1:
+                    collision_rect.centerx = current_rect.left + 4
+                elif target[1] > self.grid_cols:
+                    collision_rect.centerx = current_rect.right - 4
+            draw_collision(collision_rect, collision_phase)
+
         if (
             self._previous_robot_pos is not None
             and self._previous_robot_pos != state.robot_pos
@@ -992,14 +1059,16 @@ class VacuumCleaningEnv(gym.Env):
 
         y = panel.top + 18
         draw_section_label("Run Status", y)
-        mode_label = "RESET" if self._last_manual_reset else "ACTIVE"
-        mode_fill = (254, 242, 242) if self._last_manual_reset else (236, 253, 245)
-        mode_color = colors["danger"] if self._last_manual_reset else colors["battery"]
+        is_bump = self._last_move_case == "bump"
+        mode_label = "RESET" if self._last_manual_reset else "BUMP" if is_bump else "ACTIVE"
+        mode_fill = (254, 242, 242) if self._last_manual_reset or is_bump else (236, 253, 245)
+        mode_color = colors["danger"] if self._last_manual_reset or is_bump else colors["battery"]
         draw_pill(pygame.Rect(panel.right - 100, y - 1, 80, 22), mode_label, mode_fill, mode_color)
         y += 40
 
         card_width = (side_panel_width - 58) // 2
-        draw_card(pygame.Rect(panel.left + 18, y, card_width, 56), "Last Action", action_label, colors["accent"])
+        action_color = colors["danger"] if is_bump else colors["accent"]
+        draw_card(pygame.Rect(panel.left + 18, y, card_width, 56), "Last Action", action_label, action_color)
         draw_card(
             pygame.Rect(panel.left + 40 + card_width, y, card_width, 56),
             "Position",
@@ -1134,7 +1203,13 @@ class VacuumCleaningEnv(gym.Env):
         if self.render_mode == "human":
             pygame = self._load_pygame()
             show_home = self._step_count == 0 and self._last_action_name is None
-            final_frame = self._render_frame(robot_progress=1.0, ui_progress=1.0, boom_phase=1.0, show_home=show_home)
+            final_frame = self._render_frame(
+                robot_progress=1.0,
+                ui_progress=1.0,
+                boom_phase=1.0,
+                collision_phase=1.0,
+                show_home=show_home,
+            )
             if self._window is None:
                 self._window = pygame.display.set_mode((final_frame.shape[1], final_frame.shape[0]))
                 pygame.display.set_caption("VacuumCleaner")
@@ -1152,6 +1227,8 @@ class VacuumCleaningEnv(gym.Env):
                 progress_values = tuple(i / 36 for i in range(1, 37))
             elif self._last_manual_reset:
                 progress_values = tuple(i / 18 for i in range(1, 19))
+            elif self._last_move_case == "bump":
+                progress_values = tuple(i / 14 for i in range(1, 15))
             elif animate_move or animate_ui:
                 progress_values = (0.18, 0.36, 0.58, 0.78, 1.0)
             else:
@@ -1162,7 +1239,13 @@ class VacuumCleaningEnv(gym.Env):
                         self.close()
                         return None
                 if show_home:
-                    frame = self._render_frame(robot_progress=1.0, ui_progress=1.0, boom_phase=1.0, show_home=True)
+                    frame = self._render_frame(
+                        robot_progress=1.0,
+                        ui_progress=1.0,
+                        boom_phase=1.0,
+                        collision_phase=1.0,
+                        show_home=True,
+                    )
                 elif progress >= 0.999:
                     frame = final_frame
                 else:
@@ -1170,12 +1253,13 @@ class VacuumCleaningEnv(gym.Env):
                         robot_progress=progress,
                         ui_progress=progress,
                         boom_phase=progress,
+                        collision_phase=progress,
                         show_home=False,
                     )
                 surface = pygame.surfarray.make_surface(np.transpose(frame, axes=(1, 0, 2)))
                 self._window.blit(surface, (0, 0))
                 pygame.display.flip()
-                self._clock.tick(30 if show_home or self._last_manual_reset else max(24, self.metadata["render_fps"]))
+                self._clock.tick(30 if show_home or self._last_manual_reset or self._last_move_case == "bump" else max(24, self.metadata["render_fps"]))
             return None
         if self.render_mode == "rgb_array":
             return self._render_frame()
