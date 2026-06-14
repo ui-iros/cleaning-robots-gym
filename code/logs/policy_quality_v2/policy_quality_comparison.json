@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-06-14T17:46:43.627671+00:00",
+  "created_at": "2026-06-14T18:57:28.499680+00:00",
   "metric_definitions": {
     "time_to_all_clean": "First step index where every non-dock and non-obstacle grid cell has dirt level 0; 0 means the reset state was already fully clean.",
     "time_to_all_clean_censored": "Same metric, but episodes that never become fully clean are recorded as their rollout length.",
@@ -91,24 +91,24 @@
       "mean_all_clean_time_ratio": 0.0,
       "mean_battery_depletions_per_episode": 0.0,
       "total_battery_depletions": 0,
-      "mean_runtime_seconds": 65.08689776666672
+      "mean_runtime_seconds": 190.65465190000637
     },
     {
       "algorithm": "SAC",
       "num_seeds": 3,
       "seeds": "12345 12346 12347",
       "total_eval_episodes": 900,
-      "mean_reward": -3500.0,
-      "std_reward_across_seeds": 0.0,
-      "mean_time_to_all_clean_censored": 500.0,
-      "std_time_to_all_clean_censored_across_seeds": 0.0,
-      "mean_time_to_all_clean_success_only": null,
-      "all_clean_success_rate": 0.0,
-      "mean_clean_cell_time_ratio": 0.36375337180935285,
-      "mean_all_clean_time_ratio": 0.0,
-      "mean_battery_depletions_per_episode": 0.0,
-      "total_battery_depletions": 0,
-      "mean_runtime_seconds": 138.85506143333623
+      "mean_reward": -1256.7322222222222,
+      "std_reward_across_seeds": 1315.5710586107925,
+      "mean_time_to_all_clean_censored": 476.4311111111112,
+      "std_time_to_all_clean_censored_across_seeds": 12.79519595419205,
+      "mean_time_to_all_clean_success_only": 220.44123931623935,
+      "all_clean_success_rate": 0.09333333333333334,
+      "mean_clean_cell_time_ratio": 0.7951393337356295,
+      "mean_all_clean_time_ratio": 0.002055888223552894,
+      "mean_battery_depletions_per_episode": 4.0088888888888885,
+      "total_battery_depletions": 3608,
+      "mean_runtime_seconds": 117.86932426667772
     }
   ]
 }

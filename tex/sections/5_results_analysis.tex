@@ -77,40 +77,12 @@ SAC & 500.00 & 0.3638 & 0.0000 & 0.0000\\
 \end{adjustbox}
 \end{table}
 
-\paragraph{Analysis}
+\paragraph{Policy-quality interpretation.}
+Table~\ref{tab:policy_quality_v2_results} shows that PPO achieves the best overall policy quality under the current evaluation setting. PPO obtains the highest clean-cell ratio (0.8956), the highest success rate (71.67\%), and the lowest mean time-to-all-clean among the successful methods (330.44). Since episodes that fail to reach a fully clean grid are censored at 500 timesteps, PPO's lower time-to-all-clean indicates that it not only succeeds more often, but also tends to complete the cleaning task earlier within the evaluation horizon. TRPO is the closest competitor, with a slightly lower clean-cell ratio (0.8800), success rate (64.44\%), and a longer mean time-to-all-clean (354.05). This confirms the learning-curve observation that PPO and TRPO produce the most reliable policies, likely because their constrained policy updates help maintain stable behavior in a task that combines cleaning rewards, movement costs, charging decisions, and battery-depletion penalties.
 
-Table~\ref{tab:policy_quality_v2_results} shows that PPO achieves the best
-policy-quality in this evaluation. It leads the compared methods in clean-cell
-ratio (0.8956) and success rate (71.67\%), meaning it most often completes the
-full-grid cleaning task within the 500-step horizon. TRPO is the second-best
-method by the same criteria, with a slightly lower success rate (64.44\%) and a
-comparable clean-cell ratio (0.8800).
+DQN, A2C, and SAC show different failure modes. DQN has very low battery resets (0.0267), but its time-to-all-clean remains censored at 500 and its success rate is 0.00\%, meaning that the learned policy avoids battery depletion but does not complete the full cleaning objective. A2C also has zero battery resets, but its clean-cell ratio is only 0.3638 and its success rate is also 0.00\%, suggesting that it learns an overly conservative or ineffective behavior that avoids depletion without producing sufficient cleaning coverage. SAC performs better than DQN and A2C in terms of cleanliness, reaching a clean-cell ratio of 0.7951, but it has a low success rate (9.33\%), a high mean time-to-all-clean (476.43), and more frequent battery resets (4.0089 per episode). This suggests that SAC can clean many cells, but its policy is less reliable in completing the entire grid and managing the battery over the full horizon. Overall, the final evaluation supports PPO as the strongest method, followed by TRPO, while SAC shows partial cleaning ability but weaker task completion, and DQN/A2C fail to solve the full cleaning task despite avoiding battery resets.
 
-Both A2C and SAC have identical policy-quality statistics in this comparison. They never complete a full clean within the allotted horizon, their mean time to
-all clean is censored at 500.00 steps, and they perform zero forced battery
-resets on average. The matching clean-cell ratios (0.3638) indicate that both
-policies produce similar local cleaning behavior, but neither is robust enough to
-reach the full cleaning objective under the current evaluation setting.
-
-DQN also avoids battery resets, but it does not finish the task. Its time-to-all-
-clean is censored at 500.00 and its success rate is 0.00\%. This means the DQN
-policies spend much of the horizon in reasonably clean local states, but they do
-not achieve a fully clean grid within the fixed evaluation budget.
-
-The random baseline remains the weakest reference point, which it has an extremely low
-clean-cell ratio (0.4068), a very high number of battery resets per episode
-(75.9967), and zero successful full-clean rollouts.
-
-Overall, the policy-quality evaluation distinguishes two different strengths:
-PPO and TRPO excel at consistent task completion, while DQN, SAC, and A2C are
-more limited in their ability to fully clean the grid within the 500-step
-window. The battery-reset metric shows that the best-performing methods also
-manage battery use efficiently, with PPO and TRPO requiring far fewer recharge
-cycles than the random policy.
-
-
-
-\paragraph{Policy-viewer interpretation}
+\paragraph{Policy - Simulator}
 
 \begin{figure}[H]
     \centering
@@ -122,12 +94,11 @@ cycles than the random policy.
     \label{fig:policy_viewer_snapshot}
 \end{figure}
 
-The policy viewer in Figure~\ref{fig:policy_viewer_snapshot} provides
+The policy simulator in Figure~\ref{fig:policy_viewer_snapshot} provides
 representative simulation snapshots that mirror the quantitative
 policy-quality metrics. Cleaning choices, battery-management actions, obstacle
 avoidance, and task sequencing observed in the viewer map directly to
 measures such as clean-cell ratio, battery resets, time-to-all-clean, and
 success rate. Therefore, the policy viewer offers a qualitative confirmation of
 Table~\ref{tab:policy_quality_v2_results} and is particularly useful for
-inspecting per-seed behaviors when aggregated metrics show high variability
-(for example, in the SAC runs).
+inspecting per-seed behaviors when aggregated metrics show high variability.

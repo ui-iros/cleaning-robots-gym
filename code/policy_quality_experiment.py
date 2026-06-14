@@ -174,9 +174,39 @@ def _episode_seed(training_seed: int, eval_seed_offset: int, episode_idx: int) -
 
 
 def _model_action_fn(model: Any) -> Callable[[np.ndarray, gym.Env], int]:
-    def choose_action(obs: np.ndarray, _: gym.Env) -> int:
+    def choose_action(obs: np.ndarray, rollout_env: gym.Env):
+        # Get model action (may be scalar, array, or nested)
         action, _ = model.predict(obs, deterministic=True)
-        return int(np.asarray(action).reshape(-1)[0])
+
+        # If environment expects continuous action (Box), return array/float
+        a_space = getattr(rollout_env, "action_space", None)
+        if hasattr(a_space, "shape") and isinstance(a_space, gym.spaces.Box):
+            # Ensure returned action matches Box shape
+            arr = np.asarray(action, dtype=np.float32)
+            if arr.shape == a_space.shape:
+                return arr
+            # try to coerce scalar to the required shape
+            try:
+                return np.full(a_space.shape, float(np.asarray(arr).reshape(-1)[0]), dtype=np.float32)
+            except Exception:
+                return arr.astype(np.float32)
+
+        # Otherwise treat as discrete: coerce to int and clamp
+        try:
+            arr = np.asarray(action)
+            val = arr.reshape(-1)[0]
+        except Exception:
+            val = action
+        try:
+            chosen = int(np.asarray(val).item())
+        except Exception:
+            chosen = int(np.round(float(val)))
+        try:
+            if hasattr(a_space, "n"):
+                chosen = int(np.clip(chosen, 0, int(a_space.n) - 1))
+        except Exception:
+            pass
+        return chosen
 
     return choose_action
 
@@ -326,7 +356,9 @@ def evaluate_seed_run(
     else:
         choose_action = _random_action_fn
 
-    rollout_env = make_v2_env(seed=seed + eval_seed_offset, reward_clip=None)
+    # Use continuous_actions wrapper for algorithms that were trained with continuous action wrappers (SAC)
+    continuous = spec.key.lower() == "sac"
+    rollout_env = make_v2_env(seed=seed + eval_seed_offset, reward_clip=None, continuous_actions=continuous)
     episode_metrics: List[Dict[str, Any]] = []
     start_time = time.perf_counter()
     try:
