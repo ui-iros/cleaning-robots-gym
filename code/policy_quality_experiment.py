@@ -18,6 +18,7 @@ import numpy as np
 from stable_baselines3 import A2C as SB3A2C
 from stable_baselines3 import DQN as SB3DQN
 from stable_baselines3 import PPO as SB3PPO
+from stable_baselines3 import SAC as SB3SAC
 from sb3_contrib import TRPO as SB3TRPO
 
 import env  # noqa: F401 - registers VacuumCleaner-v1 and VacuumCleaner-v2
@@ -44,6 +45,7 @@ ALGORITHMS: Dict[str, AlgorithmSpec] = {
     "ppo": AlgorithmSpec("ppo", "PPO", SB3PPO, "ppo_v2_policy.zip", "ppo"),
     "trpo": AlgorithmSpec("trpo", "TRPO", SB3TRPO, "trpo_v2_policy.zip", "trpo"),
     "a2c": AlgorithmSpec("a2c", "A2C", SB3A2C, "a2c_v2_policy.zip", "a2c"),
+    "sac": AlgorithmSpec("sac", "SAC", SB3SAC, "sac_v2_policy.zip", "sac"),
     "random": AlgorithmSpec("random", "Random", None, None, None),
 }
 
@@ -107,6 +109,7 @@ LATEX_ALGORITHM_LABELS = {
     "PPO": r"PPO \citep{Schulman2017PPO}",
     "TRPO": r"TRPO \citep{Schulman2015TRPO}",
     "A2C": r"A2C \citep{Mnih2016A3C}",
+    "SAC": r"SAC \citep{Haarnoja2018SAC}",
     "Random": "Random",
 }
 
@@ -586,7 +589,7 @@ def compare_existing_results(output_dir: str | Path = DEFAULT_OUTPUT_DIR) -> Dic
     if not loaded:
         raise FileNotFoundError(f"No policy_quality_*.json files found under {output_dir}")
 
-    order = ["Random", "DQN", "PPO", "TRPO", "A2C"]
+    order = ["Random", "DQN", "PPO", "TRPO", "A2C", "SAC"]
     rows: List[Dict[str, Any]] = []
     for label in order:
         result = loaded.get(label)
