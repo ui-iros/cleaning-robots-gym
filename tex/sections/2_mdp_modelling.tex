@@ -96,17 +96,18 @@ d_x=0 \qquad \forall x\in O.
 
 The robot vacuum is assumed to have limited local observability. Instead of
 observing the full environment state, the robot only observes the condition of
-its current cell and the four directly adjacent cells. Each observed cell is
+its current cell and the eight surrounding adjacent cells, including diagonal
+neighbors. Each observed cell is
 represented by its status, which may correspond to the docking station, a
 specific dirtiness level, a wall, or an obstacle. A wall represents a position
 outside the grid and is treated as non-traversable in the same way as an
 obstacle.
 
-Because the robot's movement actions are restricted to the four cardinal
-directions, north, south, east, and west, the local observation only includes
-the cells that are directly relevant to the next movement decision. Therefore,
-the observation consists of five cells: the current cell occupied by the robot
-and the four adjacent cells in the north, south, east, and west directions.
+Although the robot's movement actions are restricted to the four cardinal
+directions, north, south, east, and west, the local sensor provides a
+nine-cell neighborhood around the robot. Therefore, the observation consists of
+the current cell occupied by the robot, the four cardinally adjacent cells, and
+the four diagonally adjacent cells.
 
 Let \(\mathbf{z}\) denotes Adjacent Cells vector detected by robot's sensor.
 Each component of \(\mathbf{z}\) represents the observed status of one cell and
@@ -133,7 +134,9 @@ The local observation vector is defined as
 \[
 \mathbf{z}
 =
-(z_{\text{self}},z_{\text{north}},z_{\text{east}},z_{\text{south}},z_{\text{west}}).
+(z_{\text{self}},z_{\text{north}},z_{\text{east}},z_{\text{south}},
+z_{\text{west}},z_{\text{northwest}},z_{\text{northeast}},
+z_{\text{southeast}},z_{\text{southwest}}).
 \]
 
 \paragraph{Scaled Relative Dock Distance}
@@ -237,7 +240,7 @@ g\in\mathcal{G}\setminus O,
 \;
 b\in\{0,\dots,100\},
 \;
-\mathbf{z}\in Z^5,
+\mathbf{z}\in Z^9,
 \;
 \mathbf{rd}=(rd^x,rd^y),
 \;
@@ -690,7 +693,8 @@ adjacent-cell observation vector is therefore
 \mathbf{z}'
 =
 (z'_{\text{self}},z'_{\text{north}},z'_{\text{east}},
-z'_{\text{south}},z'_{\text{west}}).
+z'_{\text{south}},z'_{\text{west}},z'_{\text{northwest}},
+z'_{\text{northeast}},z'_{\text{southeast}},z'_{\text{southwest}}).
 \]
 
 Each component \(z'_i\) is determined by the status of the corresponding cell
@@ -1009,12 +1013,13 @@ dirt dynamics defined in the transition distribution.
 
 Given the initial robot position and initial dirt condition, the initial
 adjacent-cell observation is obtained by projecting the status of the current
-cell and the four adjacent cells:
+cell and the eight surrounding adjacent cells:
 \[
 \mathbf{z}_0
 =
 (z_{\text{self},0},z_{\text{north},0},z_{\text{east},0},
-z_{\text{south},0},z_{\text{west},0}).
+z_{\text{south},0},z_{\text{west},0},z_{\text{northwest},0},
+z_{\text{northeast},0},z_{\text{southeast},0},z_{\text{southwest},0}).
 \]
 
 Since the robot starts at the dock, the initial scaled relative dock distance is
@@ -1065,11 +1070,12 @@ The action space is implemented as a discrete space with seven actions:
 \{\text{N},\text{S},\text{E},\text{W},\text{Stay},\text{Clean},\text{Charge}\}.
 \]
 The observation returned by the environment is a vector containing the robot
-position, battery level, five local cell statuses, and the scaled relative dock
+position, battery level, nine local cell statuses, and the scaled relative dock
 distance:
 \[
 (x,y,b,z_{\text{self}},z_{\text{north}},z_{\text{east}},
-z_{\text{south}},z_{\text{west}},rd^x,rd^y).
+z_{\text{south}},z_{\text{west}},z_{\text{northwest}},z_{\text{northeast}},
+z_{\text{southeast}},z_{\text{southwest}},rd^x,rd^y).
 \]
 This matches the MDP description, where the agent does not receive the full grid
 as input but still gets enough local information to choose movement, cleaning,
