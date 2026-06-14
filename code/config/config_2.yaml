@@ -37,10 +37,10 @@ rewards:
   charge_cost: 1.0
   full_charge_penalty: 5.0
   away_charge_penalty: 10.0
-  alpha_1: 8.0
-  alpha_2: 12.0
-  alpha_3: 16.0
+  alpha_1: 30.0
+  alpha_2: 40.0
+  alpha_3: 50.0
   alpha_charge: 0.8
   lambda_return: 2.0
   low_battery_threshold: 25
-  reset_penalty: 300.0
+  reset_penalty: 600.0

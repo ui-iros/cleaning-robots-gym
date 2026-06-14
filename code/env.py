@@ -233,8 +233,9 @@ class VacuumCleaningEnv(gym.Env):
         return valid_layouts
 
     def _build_observation_space(self) -> spaces.Box:
-        low = [0, 0, 0] + [0] * 5 + [-3, -3]
-        high = [self.grid_rows, self.grid_cols, self.battery_capacity] + [5] * 5 + [3, 3]
+        local_view_size = 9
+        low = [0, 0, 0] + [0] * local_view_size + [-3, -3]
+        high = [self.grid_rows, self.grid_cols, self.battery_capacity] + [5] * local_view_size + [3, 3]
         return spaces.Box(
             low=np.array(low, dtype=np.float32),
             high=np.array(high, dtype=np.float32),
@@ -319,6 +320,10 @@ class VacuumCleaningEnv(gym.Env):
             (x, y + 1),
             (x + 1, y),
             (x, y - 1),
+            (x - 1, y - 1),
+            (x - 1, y + 1),
+            (x + 1, y + 1),
+            (x + 1, y - 1),
         ]
         return [self._cell_status(pos, state) for pos in positions]
 
