@@ -135,8 +135,8 @@ class VacuumCleaningEnv(gym.Env):
             ],
             dtype=float,
         )
-        # self.rho = np.clip(self.rho, 0.0, 1.0)
-        self.rho = np.zeros_like(self.rho)
+        self.rho = np.clip(self.rho, 0.0, 1.0)
+        # self.rho = np.zeros_like(self.rho)
 
         reward_cfg = self.config.get("rewards", {})
         self.step_cost = float(reward_cfg.get("step_cost", 1.0))
