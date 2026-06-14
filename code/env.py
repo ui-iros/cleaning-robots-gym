@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 import gymnasium as gym
 import numpy as np
@@ -157,8 +157,9 @@ class VacuumCleaningEnv(gym.Env):
         }
         self.charge_reward_scale = float(reward_cfg.get("alpha_charge", 0.8))
         self.return_weight = float(reward_cfg.get("lambda_return", 2.0))
+        self.exploration_bonus = float(reward_cfg.get("exploration_bonus", 0.0))
         self.low_battery_threshold = int(reward_cfg.get("low_battery_threshold", 25))
-        self.reset_penalty = float(reward_cfg.get("reset_penalty", 100.0))
+        self.reset_penalty = float(reward_cfg.get("reset_penalty", 300.0))
 
         q_cfg = self.config.get("initial_dirt_probs")
         if q_cfg:
@@ -189,6 +190,7 @@ class VacuumCleaningEnv(gym.Env):
         self._episode_return = 0.0
         self._last_manual_reset = False
         self._last_boom_pos: Optional[Coord] = None
+        self._visited_positions: Set[Coord] = set()
 
     def _build_possible_obstacle_sets(self, obstacle_cfg: ConfigDict) -> List[Tuple[Coord, ...]]:
         mode = obstacle_cfg.get("mode", "sampled")
@@ -367,6 +369,7 @@ class VacuumCleaningEnv(gym.Env):
         self._episode_return = 0.0
         self._last_manual_reset = False
         self._last_boom_pos = None
+        self._visited_positions = {self.dock_pos}
         if self.render_mode == "human":
             self.render()
         return self._state_to_obs(self._current_state), {}
@@ -387,6 +390,7 @@ class VacuumCleaningEnv(gym.Env):
         self._current_state = next_state
         if not next_state.is_failure:
             self._set_episode_obstacles(next_state.obstacles)
+            self._visited_positions.add(next_state.robot_pos)
         self._step_count += 1
         self._previous_robot_pos = None if previous_state.is_failure else previous_state.robot_pos
         self._last_action_name = action_name
@@ -430,6 +434,12 @@ class VacuumCleaningEnv(gym.Env):
         boom_pos = next_pos if manual_reset else None
         final_pos = self.dock_pos if manual_reset else next_pos
         next_state = self._make_state(final_pos, battery_after, dirt_next, state.obstacles)
+        exploration_bonus_applies = (
+            self.exploration_bonus > 0.0
+            and not manual_reset
+            and final_pos in self.variable_cells
+            and final_pos not in self._visited_positions
+        )
         reward = self._reward(
             state=state,
             action=action,
@@ -437,6 +447,7 @@ class VacuumCleaningEnv(gym.Env):
             move_case=move_case,
             old_distance=self._dock_distance_score(state.robot_pos),
             manual_reset=manual_reset,
+            exploration_bonus_applies=exploration_bonus_applies,
         )
         return next_state, float(reward), bool(manual_reset), boom_pos
 
@@ -575,6 +586,7 @@ class VacuumCleaningEnv(gym.Env):
         move_case: str,
         old_distance: int,
         manual_reset: bool = False,
+        exploration_bonus_applies: bool = False,
     ) -> float:
         reward = -self.step_cost
 
@@ -605,6 +617,9 @@ class VacuumCleaningEnv(gym.Env):
                     reward += self.charge_reward_scale * recovered - self.charge_cost
             else:
                 reward -= self.charge_cost + self.away_charge_penalty
+
+        if exploration_bonus_applies:
+            reward += self.exploration_bonus
 
         if manual_reset or next_state.is_failure:
             reward -= self.reset_penalty
