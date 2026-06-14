@@ -1102,9 +1102,6 @@ distance:
 z_{\text{south}},z_{\text{west}},z_{\text{northwest}},z_{\text{northeast}},
 z_{\text{southeast}},z_{\text{southwest}},rd^x,rd^y).
 \]
-This matches the MDP description, where the agent does not receive the full grid
-as input but still gets enough local information to choose movement, cleaning,
-and charging actions.
 
 At the start of an episode, \texttt{reset()} places the robot at the dock,
 samples the initial battery level, builds the obstacle layout from the selected
@@ -1115,7 +1112,3 @@ needed, applies the dirt-transition process, performs forced dock relocation if
 the battery is depleted away from the dock, computes the reward, and checks
 whether the maximum step limit has been reached.
 
-The code also contains an explicit transition-distribution function for the
-small environment. We use this only for supporting reduced-environment checks in
-the appendix. For the larger environment, the deep-RL methods interact with the
-sampled Gym rollout directly through \texttt{reset()} and \texttt{step()}.

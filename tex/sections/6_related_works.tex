@@ -2,7 +2,7 @@
 
 There are not many works that directly model vacuum or floor-cleaning robots as an MDP or POMDP. The most related works to our project are \citet{Pinheiro2015}, \citet{Pathmakumar2021}, and \citet{Moon2022}. Together, these papers discuss three relevant aspects: planning under localization uncertainty, using dirt information in the reward design, and applying deep RL for cleaning path planning.
 
-\citet{Pinheiro2015} proposed a POMDP-based planning method for low-cost robotic vacuum cleaners in indoor environments with multiple rooms. Their work focuses on partial observability and localization uncertainty. The planner keeps a belief over possible rooms and combines localization actions with movement toward the cleaning goal. Compared with our work, their formulation focuses more on handling uncertain robot location. Our project instead defines the cleaning problem more explicitly as an MDP, including battery level, local adjacent-cell observation, dock-distance information, stochastic movement, dirt changes, charging, and reward shaping.
+\citet{Pinheiro2015} proposed a POMDP-based planning method for low-cost robotic vacuum cleaners in indoor environments with multiple rooms. Their work focuses on partial observability and localization uncertainty. The planner keeps a belief over possible rooms and combines localization actions with movement toward the cleaning goal. Compared with our work, their formulation focuses more on handling uncertain robot location. Our project instead defines the cleaning problem more explicitly as an MDP, including battery level, local adjacent-cell observation, dock-distance information, stochastic movement, dirt changes, charging, reward shaping, and five RL algorithms for comparison.
 
 \citet{Pathmakumar2021} formulated dirt exploration for a cleaning-auditing robot as a finite MDP and trained the policy using PPO. Their work is relevant to our project because it uses a reduced grid-based environment representation for reinforcement learning. In their setup, the original simulation environment is downsampled into a 7 $\times$ 7 matrix that represents possible sampling locations, dirt regions, and collision regions, so that training can be performed more efficiently. Their training and rollout are implemented using RLlib, PyTorch, and the OpenAI Gym toolkit. However, their task focuses on cleaning audit rather than full vacuum cleaning. In contrast, our formulation extends the problem by including movement, cleaning, battery management, charging, invalid actions, return-to-dock behavior, and dirt changes over time.
 
@@ -52,6 +52,7 @@ POMDP planning + A* &
 Localization and planning for low-cost vacuum robots &
 Not specified &
 Not specified \\
+\addlinespace[2pt]
 
 \citet{Pathmakumar2021} &
 MDP &
@@ -59,6 +60,7 @@ PPO &
 Dirt exploration for cleaning audit &
 Not specified &
 Yes \\
+\addlinespace[2pt]
 
 \citet{Moon2022} &
 MDP-like RL &
@@ -73,8 +75,8 @@ Not specified \\
 
 \textbf{This work} &
 MDP &
-VI, PI, Q-learning, DQN, TRPO, PPO, A2C &
-Vacuum-cleaning MDP with dirt, battery, charging, local observation, exact planning, and deep RL &
+DQN, TRPO, PPO, A2C, SAC &
+Vacuum-cleaning MDP with dirt, battery, charging, local observation, and deep RL &
 Available &
 Yes \\
 
@@ -83,4 +85,4 @@ Yes \\
 }
 \end{table}
 
-Overall, prior work mainly focuses on uncertain localization, dirt-based auditing, or PPO-based path optimization. Our project contributes a more explicit MDP environment for vacuum cleaning that includes movement uncertainty, local observation, different dirt levels, charging, and evaluation using both exact planning and deep RL methods.
+Overall, prior work mainly focuses on uncertain localization, dirt-based auditing, or PPO-based path optimization. Our project contributes a more explicit MDP environment for vacuum cleaning that includes movement uncertainty, local observation, different dirt levels, charging, and evaluation using using five deep RL algorithms.
