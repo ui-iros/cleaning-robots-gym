@@ -2,11 +2,12 @@
 \hline
 \textbf{Method} & \textbf{Time to all clean} $\downarrow$ & \textbf{Clean-cell ratio} $\uparrow$ & \textbf{Battery resets/episode} $\downarrow$ & \textbf{Success rate} $\uparrow$\\
 \hline
-Random & 500.00 & 0.0027 & 76.1656 & 0.0000\\
-DQN & 500.00 & 0.0211 & 4.9767 & 0.0000\\
-PPO & 500.00 & 0.0074 & 7.4844 & 0.0000\\
-TRPO & 500.00 & 0.0164 & 14.5622 & 0.0000\\
-A2C & 500.00 & 0.0113 & 14.7733 & 0.0000\\
+Random & 500.00 & 0.4068 & 75.9967 & 0.0000\\
+DQN \citep{Mnih2015DQN} & 500.00 & 0.3992 & 0.0267 & 0.0000\\
+PPO \citep{Schulman2017PPO} & 330.44 & 0.8956 & 0.0300 & 0.7167\\
+TRPO \citep{Schulman2015TRPO} & 354.05 & 0.8800 & 0.0422 & 0.6444\\
+A2C \citep{Mnih2016A3C} & 500.00 & 0.0113 & 14.7733 & 0.0000\\
+SAC \citep{Haarnoja2018SAC} & 200.00 & 0.5243 & 0.0000 & 0.0000\\
 \hline
 \end{tabular}
 
