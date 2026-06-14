@@ -13,14 +13,17 @@
 \usepackage{tikz}
 \usetikzlibrary{patterns}
 \usepackage{xcolor}
+\usepackage[table]{xcolor}
 \usepackage{array}
 \usepackage{booktabs}
 \usepackage{caption}
 \usepackage{tabularx}
 \usepackage{adjustbox}
+
 \usetikzlibrary{patterns, shapes.geometric}
 \usetikzlibrary{patterns, positioning}
 \usetikzlibrary{patterns}
+
 
 \captionsetup{
   labelsep=period,
@@ -36,7 +39,8 @@
 \captionsetup[table]{
   name=Table,
   position=top,
-  labelfont=bf
+  labelfont=bf,
+  skip=5pt
 }
 
 \usepackage[hidelinks]{hyperref}
@@ -74,7 +78,4 @@
 \bibliography{references}
 
 \clearpage
-\appendix
-\input{sections/appendix}
-
 \end{document}

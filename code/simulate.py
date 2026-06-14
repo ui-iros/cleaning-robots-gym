@@ -1,11 +1,12 @@
 """
-Run a saved policy and export episode trajectories for DQN, TRPO, PPO, or A2C.
+Run a saved policy and export episode trajectories for DQN, TRPO, PPO, A2C, or SAC.
 
 Usage:
     python simulate.py --algorithm dqn --num_episodes 10
     python simulate.py --algorithm trpo --num_episodes 3
     python simulate.py --algorithm ppo --num_episodes 3
     python simulate.py --algorithm a2c --num_episodes 3
+    python simulate.py --algorithm sac --num_episodes 3
 """
 
 import argparse
@@ -20,6 +21,7 @@ from sb3_contrib import TRPO as SB3TRPO
 from stable_baselines3 import A2C as SB3A2C
 from stable_baselines3 import DQN as SB3DQN
 from stable_baselines3 import PPO as SB3PPO
+from stable_baselines3 import SAC as SB3SAC
 
 from sb3_experiments import make_v2_env
 
@@ -46,7 +48,7 @@ def simulate_trained_policy(
     Run a trained policy and export episode trajectories.
     
     Args:
-        algorithm: One of 'dqn', 'trpo', 'ppo', or 'a2c'
+        algorithm: One of 'dqn', 'trpo', 'ppo', 'a2c', or 'sac'
         model_path: Path to the trained model checkpoint
         num_episodes: Number of episodes to simulate
         steps_per_episode: Max steps per episode
@@ -66,9 +68,9 @@ def simulate_trained_policy(
     
     algorithm = algorithm.lower().strip()
     
-    if algorithm not in ['dqn', 'trpo', 'ppo', 'a2c']:
+    if algorithm not in ['dqn', 'trpo', 'ppo', 'a2c', 'sac']:
         raise ValueError(
-            f"Unknown algorithm: {algorithm}. Must be 'dqn', 'trpo', 'ppo', or 'a2c'"
+            f"Unknown algorithm: {algorithm}. Must be 'dqn', 'trpo', 'ppo', 'a2c', or 'sac'"
         )
     
     sb3_models = {
@@ -76,22 +78,19 @@ def simulate_trained_policy(
         "trpo": ("TRPO", SB3TRPO),
         "ppo": ("PPO", SB3PPO),
         "a2c": ("A2C", SB3A2C),
+        "sac": ("SAC", SB3SAC),
     }
 
-    env = make_v2_env(seed=12345, reward_clip=None, render_mode=render_mode)
+    continuous_actions = algorithm == "sac"
+    env = make_v2_env(
+        seed=12345,
+        reward_clip=None,
+        continuous_actions=continuous_actions,
+        render_mode=render_mode,
+    )
 
-    if algorithm == 'dqn':
-        algo_name, model_class = sb3_models[algorithm]
-        model = model_class.load(model_path, env=env)
-    elif algorithm == 'trpo':
-        algo_name, model_class = sb3_models[algorithm]
-        model = model_class.load(model_path, env=env)
-    elif algorithm == 'ppo':
-        algo_name, model_class = sb3_models[algorithm]
-        model = model_class.load(model_path, env=env)
-    elif algorithm == 'a2c':
-        algo_name, model_class = sb3_models[algorithm]
-        model = model_class.load(model_path, env=env)
+    algo_name, model_class = sb3_models[algorithm]
+    model = model_class.load(model_path, env=env)
     
     print("=" * 60)
     print(f"Simulating {algo_name} Policy")
@@ -115,7 +114,8 @@ def simulate_trained_policy(
 
         for step in range(steps_per_episode):
             action, _ = model.predict(obs, deterministic=True)
-            action = int(action)
+            if not continuous_actions:
+                action = int(action)
             next_obs, reward, terminated, truncated, info = env.step(action)
             done = terminated or truncated
             if render_mode == "ansi":
@@ -126,7 +126,7 @@ def simulate_trained_policy(
             step_data = {
                 "step": step,
                 "observation": obs.tolist() if isinstance(obs, np.ndarray) else list(obs),
-                "action": int(action),
+                "action": action.tolist() if isinstance(action, np.ndarray) else int(action),
                 "reward": float(reward),
                 "next_observation": next_obs.tolist() if isinstance(next_obs, np.ndarray) else list(next_obs),
                 "done": bool(done),
@@ -190,7 +190,7 @@ def simulate_all_algorithms(
     render_delay: float = 0.0,
 ) -> Dict[str, Dict]:
     """
-    Run simulations for all three algorithms.
+    Run simulations for all supported algorithms.
     
     Args:
         num_episodes: Number of episodes per algorithm
@@ -210,6 +210,7 @@ def simulate_all_algorithms(
         ("trpo", default_model_path("trpo", seed)),
         ("ppo", default_model_path("ppo", seed)),
         ("a2c", default_model_path("a2c", seed)),
+        ("sac", default_model_path("sac", seed)),
     ]
     
     for algo_name, model_path in algorithms:
@@ -258,7 +259,7 @@ if __name__ == "__main__":
         "--algorithm",
         type=str,
         default="all",
-        choices=["dqn", "trpo", "ppo", "a2c", "all"],
+        choices=["dqn", "trpo", "ppo", "a2c", "sac", "all"],
         help="Algorithm to simulate (default: all)",
     )
     parser.add_argument(

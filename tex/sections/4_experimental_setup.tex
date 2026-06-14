@@ -75,7 +75,7 @@ implementation.
 
 \begin{table}[H]
 \centering
-\caption{Immediate reward values used by the implementation.}
+\caption{Immediate reward values used by the implementation. Here, \(\bar g\) is the intermediate position before any forced dock relocation, \(g\) is the robot's current position, \(z_{\mathrm{self}}\) is the robot's current cell type, \(D_t\) is the number of dirty cells at time \(t\), and \(b\) is the battery level. The symbol \(\eta_t\) appears in the last two rows and indicates whether the battery is low without forced relocation (\(\eta_t=0\)) or whether the robot is already being moved back to the dock after depletion (\(\eta_t=1\)).}
 \label{tab:reward_components}
 \begin{tabular}{clc}
 \hline
@@ -124,4 +124,5 @@ reward clipping at \(10\). The method-specific settings are:
     \item TRPO: GAE parameter \(\lambda=0.97\), rollout size \(1024\), value learning rate \(10^{-3}\), value batch size \(256\), and \texttt{max\_kl}=0.01.
     \item PPO: GAE parameter \(\lambda=0.95\), policy learning rate \(3\times10^{-4}\), value learning rate \(10^{-3}\), clipping range \(0.2\), rollout size \(1024\), minibatch size \(256\), and \(10\) update epochs.
     \item A2C: policy learning rate \(3\times10^{-4}\), value learning rate \(10^{-3}\), GAE parameter \(\lambda=0.95\), rollout size \(1024\), minibatch size \(256\), and \(4\) update epochs.
+    \item SAC: learning rate \(3\times10^{-4}\), batch size \(256\), replay buffer size \(1{,}000{,}000\), target smoothing coefficient \(\tau=0.005\), and automatic entropy tuning enabled.
 \end{itemize}

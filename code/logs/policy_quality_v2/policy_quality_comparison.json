@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-06-14T16:49:22.235686+00:00",
+  "created_at": "2026-06-14T17:46:43.627671+00:00",
   "metric_definitions": {
     "time_to_all_clean": "First step index where every non-dock and non-obstacle grid cell has dirt level 0; 0 means the reset state was already fully clean.",
     "time_to_all_clean_censored": "Same metric, but episodes that never become fully clean are recorded as their rollout length.",
@@ -81,34 +81,34 @@
       "num_seeds": 3,
       "seeds": "12345 12346 12347",
       "total_eval_episodes": 900,
-      "mean_reward": 1020.6955555555556,
-      "std_reward_across_seeds": 19.337319576276894,
+      "mean_reward": -1046.4777777777779,
+      "std_reward_across_seeds": 0.043744488188914715,
       "mean_time_to_all_clean_censored": 500.0,
       "std_time_to_all_clean_censored_across_seeds": 0.0,
       "mean_time_to_all_clean_success_only": null,
       "all_clean_success_rate": 0.0,
-      "mean_clean_cell_time_ratio": 0.0113171073872926,
+      "mean_clean_cell_time_ratio": 0.36375337180935285,
       "mean_all_clean_time_ratio": 0.0,
-      "mean_battery_depletions_per_episode": 14.773333333333333,
-      "total_battery_depletions": 13296,
-      "mean_runtime_seconds": 66.25938076666716
+      "mean_battery_depletions_per_episode": 0.0,
+      "total_battery_depletions": 0,
+      "mean_runtime_seconds": 65.08689776666672
     },
     {
       "algorithm": "SAC",
       "num_seeds": 3,
       "seeds": "12345 12346 12347",
       "total_eval_episodes": 900,
-      "mean_reward": -1400.0,
+      "mean_reward": -3500.0,
       "std_reward_across_seeds": 0.0,
-      "mean_time_to_all_clean_censored": 200.0,
+      "mean_time_to_all_clean_censored": 500.0,
       "std_time_to_all_clean_censored_across_seeds": 0.0,
       "mean_time_to_all_clean_success_only": null,
       "all_clean_success_rate": 0.0,
-      "mean_clean_cell_time_ratio": 0.5243387712599793,
+      "mean_clean_cell_time_ratio": 0.36375337180935285,
       "mean_all_clean_time_ratio": 0.0,
       "mean_battery_depletions_per_episode": 0.0,
       "total_battery_depletions": 0,
-      "mean_runtime_seconds": 65.81696936666656
+      "mean_runtime_seconds": 138.85506143333623
     }
   ]
 }

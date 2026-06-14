@@ -214,7 +214,7 @@ When the robot reaches this state, the cleaning attempt is considered failed
 because the robot can no longer move by itself. The robot does not choose any
 normal action in this state. Instead, the environment performs a forced reset
 transition that represents manual intervention, in which a human returns the
-robot to the docking station and restores its battery to full capacity.
+robot to the docking station and starts charging.
 
 Let \(s_{\mathrm{init}}\) denote the initial state of a cleaning cycle. After
 the robot reaches \(s_{\mathrm{term}}\), the environment resets the robot to

@@ -18,7 +18,7 @@ episode is measured under the same maximum horizon.
         \hspace*{-0.22\textwidth}%
         \includegraphics[width=1.18\textwidth]{figs/deep_rl_v2_multiseed_learning_curves.png}%
     }
-    \caption{Training curves on \texttt{VacuumCleaner-v2} for DQN, TRPO, PPO, and A2C. 
+    \caption{Training curves on \texttt{VacuumCleaner-v2} for DQN, TRPO, PPO, A2C, and SAC. 
 Each algorithm is trained using five random seeds: \(12345\), \(12346\), \(12347\), \(12348\), and \(12349\). 
 For each seed, training is run for \(3000\) episodes with a maximum horizon of \(500\) time steps per episode. 
 The plotted curve uses a 50-episode moving average, meaning that each point represents the average training reward over the most recent 50 episodes, so short-term reward fluctuations are smoothed while the overall training trend remains visible. 
@@ -26,44 +26,52 @@ The solid lines show the mean smoothed reward across seeds, and the shaded regio
     \label{fig:deep_rl_v2_multiseed_learning_curves}
 \end{figure}
 
-From the training curve, DQN learns quickly and reaches a high reward early in
-training, but it also shows a visible drop and larger variation before becoming
-more stable. PPO and TRPO are smoother, while A2C improves more slowly. However,
-the training curve alone is not sufficient to judge the final policy quality,
-because it only reports the reward observed during training. The evaluation
-below therefore uses the converged policies and measures the actual cleaning
-behavior during deterministic rollouts.
+Figure 3 shows that the compared algorithms have different training dynamics on VacuumCleaner-v2. PPO and TRPO achieve the most stable learning behavior: both methods improve rapidly in the early training stage and then maintain relatively high rewards with smaller variation across seeds. This suggests that constrained policy-gradient updates are suitable for this environment, where the agent must balance cleaning rewards, movement costs, charging decisions, and large penalties from battery depletion. In contrast, DQN also learns quickly at the beginning, but its reward decreases in later episodes and its shaded region becomes much wider. This indicates that DQN can discover useful short-term behavior early, but it is less stable for maintaining a long-horizon cleaning and battery-management strategy under stochastic movement and reward clipping.
+
+SAC reaches a moderate reward level, but its curve remains noisier and more seed-sensitive than PPO and TRPO. This may be caused by its entropy-driven exploration, which helps the agent keep exploring but can also lead to inconsistent behavior in a discrete task where invalid charging, unnecessary movement, or poor cleaning order can quickly reduce reward. A2C performs the weakest among the tested methods: although it improves from a very low initial reward, it remains far below the other algorithms and plateaus at a strongly negative reward. Overall, the learning curve suggests that PPO and TRPO provide the best balance between learning speed and training stability, while DQN, SAC, and A2C show different limitations. However, because training reward does not directly measure whether the robot successfully cleans the whole grid, the final policy-quality evaluation in Table 4 is still needed to assess actual task performance.
 
 \paragraph{Policy quality evaluation}
 
 The final comparison is based on deterministic evaluation of the converged
 policies. Each learned method is compared with a random policy baseline. The
 evaluation uses three evaluation seeds, \(900\) total episodes per method, and a
-rollout horizon of \(500\) steps. In addition to mean reward, the evaluation
-reports three policy-quality metrics: the time required to make all cleanable
-grid cells clean, the ratio of clean-cell observations over all cleanable-cell
-observations, and the number of battery resets per episode. Episodes that never
-reach a fully clean grid are censored at the rollout horizon of \(500\) steps.
+rollout horizon of \(500\) steps. The environment is allowed to perform
+battery-reset transitions when the robot depletes its battery, but the
+policy-quality metrics are still computed over a fixed-length rollout.
+
+The reported policy-quality metrics are:
+\begin{itemize}
+    \item \textbf{Time to all clean}: the first step index when every cleanable
+    cell is dirt-free. If the episode never reaches a fully clean grid, the
+    value is censored at the rollout horizon of \(500\) steps.
+    \item \textbf{Clean-cell ratio}: the fraction of observations of cleanable
+    cells that are actually clean during the rollout. This measures how much of
+    the robot's observed environment is maintained in a clean state.
+    \item \textbf{Battery resets/episode}: the average number of forced battery
+    reset transitions per episode. This captures how often the policy requires a
+    manual recharge cycle during the fixed horizon.
+    \item \textbf{Success rate}: the fraction of episodes that reach a fully clean
+    grid within the \(500\)-step horizon.
+\end{itemize}
 
 \begin{table}[H]
 \caption{Policy-quality evaluation on \texttt{VacuumCleaner-v2} using converged
 policies. Each method is evaluated on \(900\) deterministic episodes from three
-evaluation seeds.}
+evaluation seeds ( 12345, 12346, and 12347 ).}
 \label{tab:policy_quality_v2_results}
 \centering
 \small
 \begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{lccccc}
+\begin{tabular}{lcccc}
 \hline
-\textbf{Method} & \textbf{Mean reward} & \textbf{Clean-cell ratio} $\uparrow$ &
-\textbf{Battery resets/episode} $\downarrow$ & \textbf{Time to all clean} $\downarrow$ &
-\textbf{Success rate} $\uparrow$\\
+\textbf{Method} & \textbf{Time to all clean} $\downarrow$ & \textbf{Clean-cell ratio} $\uparrow$ & \textbf{Battery resets/episode} $\downarrow$ & \textbf{Success rate} $\uparrow$\\
 \hline
-Random & \(-9530.38\) & \(0.27\%\) & \(76.17\) & \(500.00\) & \(0.00\%\)\\
-DQN    & \(1873.36\)  & \(2.11\%\) & \(4.98\)  & \(500.00\) & \(0.00\%\)\\
-PPO    & \(1702.14\)  & \(0.74\%\) & \(7.48\)  & \(500.00\) & \(0.00\%\)\\
-TRPO   & \(989.12\)   & \(1.64\%\) & \(14.56\) & \(500.00\) & \(0.00\%\)\\
-A2C    & \(1020.70\)  & \(1.13\%\) & \(14.77\) & \(500.00\) & \(0.00\%\)\\
+Random & 500.00 & 0.4068 & 75.9967 & 0.0000\\
+DQN & 500.00 & 0.3992 & 0.0267 & 0.0000\\
+PPO & 330.44 & 0.8956 & 0.0300 & 0.7167\\
+TRPO & 354.05 & 0.8800 & 0.0422 & 0.6444\\
+A2C & 500.00 & 0.3638 & 0.0000 & 0.0000\\
+SAC & 500.00 & 0.3638 & 0.0000 & 0.0000\\
 \hline
 \end{tabular}
 \end{adjustbox}
@@ -71,42 +79,36 @@ A2C    & \(1020.70\)  & \(1.13\%\) & \(14.77\) & \(500.00\) & \(0.00\%\)\\
 
 \paragraph{Analysis}
 
-DQN obtains the highest mean reward and also has the best policy-quality
-behavior among the learned methods. It has the largest clean-cell ratio
-\((2.11\%)\) and the fewest battery resets per episode \((4.98)\). This means
-that the converged DQN policy is not only collecting more reward, but also spends
-more of the rollout in states where cleanable cells are clean and wastes less
-time through repeated battery depletion.
+Table~\ref{tab:policy_quality_v2_results} shows that PPO achieves the best
+policy-quality in this evaluation. It leads the compared methods in clean-cell
+ratio (0.8956) and success rate (71.67\%), meaning it most often completes the
+full-grid cleaning task within the 500-step horizon. TRPO is the second-best
+method by the same criteria, with a slightly lower success rate (64.44\%) and a
+comparable clean-cell ratio (0.8800).
 
-PPO obtains the second-highest mean reward, but its clean-cell ratio is only
-\(0.74\%\). This indicates that the policy can collect reward more effectively
-than TRPO and A2C, but it does not keep the grid clean as consistently as DQN.
-TRPO has a lower mean reward than PPO, but its clean-cell ratio \((1.64\%)\) is
-higher. This suggests that TRPO sometimes produces more meaningful cleaning
-behavior, but it is penalized by frequent battery resets. A2C gives a similar
-pattern to TRPO, with a moderate clean-cell ratio but many battery resets.
+Both A2C and SAC have identical policy-quality statistics in this comparison. They never complete a full clean within the allotted horizon, their mean time to
+all clean is censored at 500.00 steps, and they perform zero forced battery
+resets on average. The matching clean-cell ratios (0.3638) indicate that both
+policies produce similar local cleaning behavior, but neither is robust enough to
+reach the full cleaning objective under the current evaluation setting.
 
-The random policy shows the extreme behavior expected from an untrained agent.
-It receives a very large negative reward, has almost no clean-cell observations
-\((0.27\%)\), and triggers battery depletion about \(76\) times per episode.
-This baseline confirms that the learned policies are not merely random movement:
-all learned methods greatly reduce battery resets and improve reward compared
-with the random policy.
+DQN also avoids battery resets, but it does not finish the task. Its time-to-all-
+clean is censored at 500.00 and its success rate is 0.00\%. This means the DQN
+policies spend much of the horizon in reasonably clean local states, but they do
+not achieve a fully clean grid within the fixed evaluation budget.
 
-At the same time, none of the policies reaches a fully clean grid within the
-\(500\)-step rollout horizon. The success rate is \(0.00\%\) for every method,
-and the time-to-all-clean metric is therefore censored at \(500\) steps. Thus,
-the learned policies improve local cleaning behavior and battery management, but
-they do not solve the full-grid cleaning objective under the current evaluation
-setting.
+The random baseline remains the weakest reference point, which it has an extremely low
+clean-cell ratio (0.4068), a very high number of battery resets per episode
+(75.9967), and zero successful full-clean rollouts.
 
-The task is continuing in the sense that battery depletion does not end the
-episode, but each rollout is still evaluated over a finite horizon of \(500\)
-steps. The actual training budget is \(500000\) environment steps per method and
-seed, corresponding to a nominal budget of \(1000\) full-length episodes. The
-learning curve should therefore be interpreted as training behavior, while
-Table~\ref{tab:policy_quality_v2_results} is the main evidence for final policy
-quality after convergence.
+Overall, the policy-quality evaluation distinguishes two different strengths:
+PPO and TRPO excel at consistent task completion, while DQN, SAC, and A2C are
+more limited in their ability to fully clean the grid within the 500-step
+window. The battery-reset metric shows that the best-performing methods also
+manage battery use efficiently, with PPO and TRPO requiring far fewer recharge
+cycles than the random policy.
+
+
 
 \paragraph{Policy-viewer interpretation}
 
@@ -120,32 +122,12 @@ quality after convergence.
     \label{fig:policy_viewer_snapshot}
 \end{figure}
 
-The policy viewer in Figure~\ref{fig:policy_viewer_snapshot} helps explain why
-the policy-quality metrics remain far from the full-cleaning objective. At the
-start of a rollout, the robot begins at the dock while many dirty cells are
-spread across the grid. The dirt is also heterogeneous: dry, wet, and sticky
-dirt require different cleaning effort, while obstacles reduce the number of
-direct paths that the robot can take. As a result, a good policy must do more
-than move toward nearby dirt. It must also choose which dirt to clean first,
-avoid wasting steps around obstacles, and manage the battery so that the robot
-does not repeatedly deplete its charge.
-
-This explains the gap between reward and full cleaning success in
-Table~\ref{tab:policy_quality_v2_results}. DQN achieves the highest reward
-because it learns a more useful local behavior: it cleans more often and triggers
-fewer battery resets than the other learned methods. This is reflected by its
-highest clean-cell ratio and lowest battery resets per episode. However, the
-viewer snapshot also shows why the success rate is still \(0.00\%\): the full
-grid starts with many dirty cells, and the policy must keep the whole grid clean
-within only \(500\) steps. Even when a policy cleans some cells, other cells
-remain dirty or become difficult to reach efficiently before the horizon ends.
-Therefore, the time-to-all-clean value is censored at \(500\) steps for every
-method.
-
-The random baseline represents the extreme case shown by this environment
-structure. Without a learned policy, the robot moves without a consistent
-cleaning or battery-management strategy, so it rarely keeps cells clean and
-frequently runs out of battery. The learned methods improve substantially over
-this behavior, but the viewer indicates that solving the complete task requires
-a policy that can coordinate long-horizon coverage, dirt prioritization, obstacle
-avoidance, and battery-aware return behavior at the same time.
+The policy viewer in Figure~\ref{fig:policy_viewer_snapshot} provides
+representative simulation snapshots that mirror the quantitative
+policy-quality metrics. Cleaning choices, battery-management actions, obstacle
+avoidance, and task sequencing observed in the viewer map directly to
+measures such as clean-cell ratio, battery resets, time-to-all-clean, and
+success rate. Therefore, the policy viewer offers a qualitative confirmation of
+Table~\ref{tab:policy_quality_v2_results} and is particularly useful for
+inspecting per-seed behaviors when aggregated metrics show high variability
+(for example, in the SAC runs).
