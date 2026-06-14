@@ -15,16 +15,16 @@ obstacle:
     - [6, 3]
 p_move: 0.9
 dirt_dynamics:
-  rho0: 0.20
-  rho1: 0.10
-  rho2: 0.05
+  rho0: 0.003
+  rho1: 0.002
+  rho2: 0.001
   rho3: 0.0
 random_seed: 12345
 initial_dirt_probs:
-  q0: 0.25
-  q1: 0.25
-  q2: 0.25
-  q3: 0.25
+  q0: 0.70
+  q1: 0.20
+  q2: 0.08
+  q3: 0.02
 rewards:
   step_cost: 1.0
   move_cost: 1.0
