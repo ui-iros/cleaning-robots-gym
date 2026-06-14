@@ -54,49 +54,51 @@ For the scaled implementation, the reward parameters are set as follows:
 \(c_{\mathrm{charge}}\) & 1 & cost for spending one step charging\\
 \(c_{\mathrm{full}}\) & 5 & penalty for charging when the battery is already full\\
 \(c_{\mathrm{away}}\) & 10 & penalty for attempting to charge away from the dock\\
-\(\alpha_1\) & 8 & reward for cleaning dirt level 1\\
-\(\alpha_2\) & 12 & reward for cleaning dirt level 2\\
-\(\alpha_3\) & 16 & reward for cleaning dirt level 3\\
+\(\alpha_1\) & 30 & reward for cleaning dirt level 1\\
+\(\alpha_2\) & 40 & reward for cleaning dirt level 2\\
+\(\alpha_3\) & 50 & reward for cleaning dirt level 3\\
 \(\alpha_{\mathrm{charge}}\) & 0.8 & reward multiplier for recovered battery\\
 \(\lambda_{\mathrm{return}}\) & 2 & return-to-dock shaping weight\\
 \(b_{\mathrm{low}}\) & 25 & low-battery threshold\\
-\(C_{\mathrm{reset}}\) & 100 & manual relocation penalty after battery depletion\\
+\(C_{\mathrm{reset}}\) & 600 & manual relocation penalty after battery depletion\\
 \hline
 \end{tabular}
 \end{table}
 
 \paragraph{Reward table}
 
-Using the parameter values above, the action-specific reward components are
-summarized as follows, where \(\bar g\) denotes the intermediate position before
-any forced dock relocation:
+Using the parameter values above, the immediate reward returned by the
+environment is summarized as follows, where \(\bar g\) denotes the intermediate
+position before any forced dock relocation. The table includes the global
+step cost \(c_{\mathrm{step}}\), which is applied to every transition in the
+implementation.
 
 \begin{table}[H]
 \centering
-\caption{Action-specific reward components.}
+\caption{Immediate reward values used by the implementation.}
 \label{tab:reward_components}
 \begin{tabular}{clc}
 \hline
-\textbf{Action} & \textbf{Condition} & \textbf{Action-specific reward}\\
+\textbf{Action} & \textbf{Condition} & \textbf{Immediate reward}\\
 \hline
-N,S,E,W & valid movement and \(\bar g\neq g\) & \(-1\)\\
-N,S,E,W & valid movement but slip occurs, so \(\bar g=g\) & \(-1-2=-3\)\\
-N,S,E,W & movement into blocked cell or outside grid & \(-1-5=-6\)\\
+N,S,E,W & valid movement and \(\bar g\neq g\) & \(-1-1=-2\)\\
+N,S,E,W & valid movement but slip occurs, so \(\bar g=g\) & \(-1-1-2=-4\)\\
+N,S,E,W & movement into blocked cell or outside grid & \(-1-1-5=-7\)\\
 \hline
-Stay & robot remains idle & \(-2\)\\
+Stay & robot remains idle & \(-1-2=-3\)\\
 \hline
-Clean & \(z_{\mathrm{self}}=1\) & \(8-2=6\)\\
-Clean & \(z_{\mathrm{self}}=2\) & \(12-2=10\)\\
-Clean & \(z_{\mathrm{self}}=3\) & \(16-2=14\)\\
-Clean & \(z_{\mathrm{self}}=0\) & \(-2-4=-6\)\\
-Clean & \(z_{\mathrm{self}}=\mathrm{Dock}\) & \(-2-8=-10\)\\
+Clean & \(z_{\mathrm{self}}=1\) & \(-1+30-2=27\)\\
+Clean & \(z_{\mathrm{self}}=2\) & \(-1+40-2=37\)\\
+Clean & \(z_{\mathrm{self}}=3\) & \(-1+50-2=47\)\\
+Clean & \(z_{\mathrm{self}}=0\) & \(-1-2-4=-7\)\\
+Clean & \(z_{\mathrm{self}}=\mathrm{Dock}\) & \(-1-2-8=-11\)\\
 \hline
-Charge & \(z_{\mathrm{self}}=\mathrm{Dock},\ b<100\) & \(0.8(b'-b)-1\)\\
-Charge & \(z_{\mathrm{self}}=\mathrm{Dock},\ b=100\) & \(-1-5=-6\)\\
-Charge & \(z_{\mathrm{self}}\neq\mathrm{Dock}\) & \(-1-10=-11\)\\
+Charge & \(z_{\mathrm{self}}=\mathrm{Dock},\ b<100\) & \(-1+0.8(b'-b)-1=0.8(b'-b)-2\)\\
+Charge & \(z_{\mathrm{self}}=\mathrm{Dock},\ b=100\) & \(-1-1-5=-7\)\\
+Charge & \(z_{\mathrm{self}}\neq\mathrm{Dock}\) & \(-1-1-10=-12\)\\
 \hline
-Any & \(b\le 25,\ \eta_t=0\) & \(2(D_t-D_{t+1})\)\\
-Any & \(\eta_t=1\) & \(-100\)\\
+Any & \(b\le 25,\ \eta_t=0\) & add \(2(D_t-D_{t+1})\)\\
+Any & \(\eta_t=1\) & add \(-600\)\\
 \hline
 \end{tabular}
 \end{table}

@@ -749,8 +749,9 @@ The reward for one elementary transition is defined as
 R(s,a,s') =
 &-c_{\mathrm{step}}
 + r_{\mathrm{move}}(s,a,s')
-+ r_{\mathrm{clean}}(s,a,s') \\
-&+ r_{\mathrm{charge}}(s,a,s')
++ r_{\mathrm{idle}}(s,a,s') \\
+&+ r_{\mathrm{clean}}(s,a,s')
++ r_{\mathrm{charge}}(s,a,s')
 + r_{\mathrm{return}}(s,a,s') \\
 &- C_{\mathrm{reset}}\eta_t.
 \end{aligned}
@@ -791,6 +792,23 @@ Here, \(c_{\mathrm{move}}>0\) is the movement cost, \(c_{\mathrm{slip}}>0\)
 penalizes failed movement caused by navigation uncertainty, and
 \(c_{\mathrm{bump}}>0\) penalizes attempts to move into a blocked cell.
 
+\paragraph{Idle Reward}
+
+For the \(\text{Stay}\) action, the robot receives an additional idle penalty:
+\[
+r_{\mathrm{idle}}(s,a,s')
+=
+\begin{cases}
+-c_{\mathrm{idle}},
+& a=\text{Stay},\\
+0,
+& \text{otherwise}.
+\end{cases}
+\]
+
+Here, \(c_{\mathrm{idle}}>0\) penalizes spending a time step without moving,
+cleaning, or charging.
+
 \paragraph{Cleaning Reward}
 
 Let \(z_{\text{self}}\) denote the observed status of the robot's current cell.
@@ -810,9 +828,15 @@ For the \(\text{Clean}\) action, the reward is
 r_{\mathrm{clean}}(s,a,s')
 =
 \begin{cases}
-\alpha_{\mathrm{clean}}-c_{\mathrm{clean}},
+\alpha_1-c_{\mathrm{clean}},
 & a=\text{Clean}
-\text{ and } v(z_{\text{self}})>0,\\
+\text{ and } z_{\text{self}}=1,\\
+\alpha_2-c_{\mathrm{clean}},
+& a=\text{Clean}
+\text{ and } z_{\text{self}}=2,\\
+\alpha_3-c_{\mathrm{clean}},
+& a=\text{Clean}
+\text{ and } z_{\text{self}}=3,\\
 -c_{\mathrm{clean}}-c_{\mathrm{waste}},
 & a=\text{Clean}
 \text{ and } z_{\text{self}}=0,\\
@@ -824,7 +848,8 @@ r_{\mathrm{clean}}(s,a,s')
 \end{cases}
 \]
 
-Here, \(\alpha_{\mathrm{clean}}>0\) is the reward for reducing dirt,
+Here, \(\alpha_1,\alpha_2,\alpha_3>0\) are the rewards for reducing dirt
+levels \(1\), \(2\), and \(3\), respectively,
 \(c_{\mathrm{clean}}>0\) is the operational cost of cleaning,
 \(c_{\mathrm{waste}}>0\) penalizes cleaning an already clean cell, and
 \(c_{\mathrm{dock}}>0\) penalizes cleaning at the docking station.
@@ -920,10 +945,10 @@ action-specific reward components are summarized as follows:
 \toprule
 \textbf{Action} & \textbf{Condition} & \textbf{Action-specific reward} \\
 \midrule
-N,S,E,W & valid movement and $g' \neq g$ 
+N,S,E,W & valid movement and $\bar g \neq g$ 
 & $-c_{\mathrm{move}}$ \\
 
-N,S,E,W & valid movement but slip occurs, so $g' = g$ 
+N,S,E,W & valid movement but slip occurs, so $\bar g = g$ 
 & $-c_{\mathrm{move}} - c_{\mathrm{slip}}$ \\
 
 N,S,E,W & movement into blocked cell or outside grid 
@@ -956,11 +981,11 @@ Charge & $z_{\mathrm{self}}=\mathrm{Dock},\; b=100$
 Charge & $z_{\mathrm{self}} \neq \mathrm{Dock}$ 
 & $-c_{\mathrm{charge}} - c_{\mathrm{away}}$ \\
 
-Any & $b_t \leq b_{\mathrm{low}},\; s' \neq s_{\mathrm{term}}$ 
+Any & $b_t \leq b_{\mathrm{low}},\; \eta_t=0$ 
 & $\lambda_{\mathrm{return}}(D_t - D_{t+1})$ \\
 
-Any & $s' = s_{\mathrm{term}}$ 
-& $-c_{\mathrm{reset}}$ \\
+Any & $\eta_t=1$ 
+& $-C_{\mathrm{reset}}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
