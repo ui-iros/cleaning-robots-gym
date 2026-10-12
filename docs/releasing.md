@@ -1,7 +1,8 @@
 # Panduan Lisensi dan Rilis PyPI
 
 Proyek: `cleaning-robots-gym`, tim IROS Lab, Fasilkom Universitas Indonesia.
-Versi awal yang disiapkan: `0.1.0a1`. Environment: `CleaningRobots-v0`.
+Versi berikutnya yang disiapkan: `0.1.0a2`. Environment: `CleaningRobots-v0`.
+Versi `0.1.0a1` sudah digunakan untuk instalasi awal; jangan menimpa rilis itu.
 Menyiapkan file di repo tidak otomatis mengunggah package ke PyPI.
 
 ## 1. Sepakati Lisensi dan Identitas
@@ -30,9 +31,9 @@ Jalankan dari root repo dengan Python 3.10 atau lebih baru:
 
 ```powershell
 python -m pip install --upgrade build twine
-python -m build --outdir dist/0.1.0a1
-python -m twine check --strict dist/0.1.0a1/*
-python scripts/check_distribution.py dist/0.1.0a1
+python -m build --outdir dist/0.1.0a2
+python -m twine check --strict dist/0.1.0a2/*
+python scripts/check_distribution.py dist/0.1.0a2
 ```
 
 Gunakan subfolder sesuai versi agar arsip rilis lama tidak tercampur. Jangan
@@ -42,7 +43,7 @@ Uji wheel dalam virtual environment baru, bukan hanya import dari source:
 
 ```powershell
 python -m venv .release-venv
-$releaseWheel = (Get-ChildItem dist/0.1.0a1/*.whl).FullName
+$releaseWheel = (Get-ChildItem dist/0.1.0a2/*.whl).FullName
 .\.release-venv\Scripts\python.exe -m pip install "${releaseWheel}[video]"
 $env:SDL_VIDEODRIVER = "dummy"
 $env:SDL_AUDIODRIVER = "dummy"
@@ -107,8 +108,8 @@ Setelah berhasil, uji download dari TestPyPI dengan environment baru:
 
 ```powershell
 python -m venv .testpypi-venv
-.\.testpypi-venv\Scripts\python.exe -m pip install "gymnasium>=0.29.1" numpy PyYAML
-.\.testpypi-venv\Scripts\python.exe -m pip install --index-url https://test.pypi.org/simple/ --no-deps cleaning-robots-gym==0.1.0a1
+.\.testpypi-venv\Scripts\python.exe -m pip install "gymnasium>=0.29.1,<1.3.0" numpy PyYAML
+.\.testpypi-venv\Scripts\python.exe -m pip install --index-url https://test.pypi.org/simple/ --no-deps cleaning-robots-gym==0.1.0a2
 .\.testpypi-venv\Scripts\python.exe -I scripts/check_installation.py
 ```
 
@@ -119,9 +120,9 @@ di TestPyPI. Kedua layanan tidak berbagi file rilis.
 
 Setelah tim menyetujui lisensi, pemeriksaan, dan kode pada commit rilis:
 
-1. Pastikan `version = "0.1.0a1"` di `pyproject.toml` dan changelog sudah sesuai.
+1. Pastikan `version = "0.1.0a2"` di `pyproject.toml` dan changelog sudah sesuai.
 2. Buka GitHub Releases -> Draft a new release.
-3. Buat tag `v0.1.0a1` pada commit yang sudah diuji.
+3. Buat tag `v0.1.0a2` pada commit yang sudah diuji.
 4. Tandai sebagai pre-release, isi catatan perubahan, lalu Publish release.
 5. Tunggu job build dan pypi; setujui deployment bila required reviewer digunakan.
 
@@ -131,7 +132,7 @@ Workflow menolak tag yang tidak sama dengan `v` + versi di `pyproject.toml`.
 Setelah berhasil, pengguna dapat menginstal:
 
 ```powershell
-python -m pip install cleaning-robots-gym==0.1.0a1
+python -m pip install cleaning-robots-gym==0.1.0a2
 ```
 
 Pre-release perlu diminta secara eksplisit, misalnya dengan versi tepat atau
@@ -169,7 +170,9 @@ Pemeriksaan lokal pada 12 Oktober 2026 berhasil: build wheel dan sdist,
 `twine check --strict`, isi arsip (config dan lisensi), serta instalasi wheel
 di virtualenv baru. Pada Windows/Python 3.11 dengan Gymnasium 1.4.0, pemeriksaan
 API Gymnasium, determinisme seed, frame RGB, dan ekspor MP4 RecordVideo berhasil.
-Import berasal dari `site-packages`, bukan package di checkout.
+Import berasal dari `site-packages`, bukan package di checkout. Hasil tersebut
+milik pemeriksaan awal `0.1.0a1`; dependency Gymnasium `0.1.0a2` kini dibatasi
+ke versi di bawah 1.3 agar sesuai dengan rentang Stable-Baselines3 2.7.
 Python 3.10/3.12 dan Linux masih perlu dikonfirmasi oleh workflow CI.
 
 - Kesesuaian seluruh persamaan MDP, distribusi awal, rewards, dan konfigurasi dengan paper.
