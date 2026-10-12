@@ -1,4 +1,8 @@
-# Research Scripts
+# cleaning-robots-gym/scripts
+
+This folder contains example training loops for the environment in
+`cleaning_robots_gym/envs`, together with evaluation, plotting, and video tools.
+It is a top-level repository directory, separate from the installed package.
 
 Run these commands from the repository root after installing `.[research]`.
 
@@ -7,7 +11,7 @@ Run these commands from the repository root after installing `.[research]`.
 | `train.py` | Train selected algorithms and seeds; skip existing results |
 | `train_multiseed.py` | Run the multi-seed benchmark and summary workflow |
 | `a2c.py`, `dqn.py`, `ppo.py`, `sac.py`, `trpo.py` | Algorithm configurations and training functions |
-| `sb3_experiments.py` | Shared training, evaluation, and plotting helpers |
+| `common/sb3_experiments.py` | Shared training, evaluation, and plotting helpers |
 | `evaluate_policy.py` | Evaluate saved policies and collect research metrics |
 | `compare_policy_quality.py` | Inspect saved A2C/SAC policy-quality metrics |
 | `simulate.py` | Run saved policies and export trajectories |
@@ -15,7 +19,7 @@ Run these commands from the repository root after installing `.[research]`.
 | `plot_learning_curves.py` | Generate multi-seed learning curves |
 | `plot_comparison.py` | Generate algorithm comparison figures |
 | `tabular_experiment.py` | Existing tabular-method experiment workflow |
-| `record_video.py` | Record random-policy rollouts with Gymnasium RecordVideo |
+| `record_video.py` | Record random or saved-policy rollouts; export MP4/GIF |
 | `check_distribution.py` | Validate wheel/sdist contents before uploading |
 | `check_installation.py` | Check the installed environment and optional video |
 

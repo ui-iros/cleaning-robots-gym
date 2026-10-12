@@ -6,7 +6,7 @@ from typing import Dict, Optional
 
 from stable_baselines3 import DQN as SB3DQN
 
-from sb3_experiments import generate_sb3_plots, run_sb3_experiment
+from common.sb3_experiments import generate_sb3_plots, run_sb3_experiment
 
 DEFAULT_DQN_OUTPUT_DIR = Path(__file__).resolve().parents[1] / "logs" / "dqn_v2"
 

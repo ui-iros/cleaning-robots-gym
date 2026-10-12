@@ -6,16 +6,15 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import gymnasium as gym
 import numpy as np
-import yaml
 from gymnasium import error, spaces
 from gymnasium.envs.registration import register, registry
+from cleaning_robots_gym.utils.config import load_env_config
 
 Coord = Tuple[int, int]
 ConfigDict = Dict[str, Any]
 
-CONFIG_DIR = Path(__file__).resolve().parents[1] / "config"
 ENV_CONFIG_MAP = {
-    "CleaningRobots-v0": "cleaning_robots_v0.yaml",
+    "CleaningRobots-v0": "cleaning_robots_v0",
 }
 
 
@@ -28,14 +27,6 @@ class State:
     is_failure: bool = False
 
 
-def _load_yaml_file(path: Path) -> ConfigDict:
-    with path.open("r", encoding="utf-8") as file:
-        data = yaml.safe_load(file) or {}
-    if not isinstance(data, dict):
-        raise ValueError(f"Config file must contain a mapping: {path}")
-    return data
-
-
 def _deep_merge(base: ConfigDict, override: Optional[ConfigDict]) -> ConfigDict:
     merged = dict(base)
     for key, value in (override or {}).items():
@@ -44,19 +35,6 @@ def _deep_merge(base: ConfigDict, override: Optional[ConfigDict]) -> ConfigDict:
         else:
             merged[key] = value
     return merged
-
-
-def load_env_config(config_name: Optional[str] = None, config_path: Optional[str | Path] = None) -> ConfigDict:
-    if config_path is not None:
-        path = Path(config_path)
-    else:
-        selected_name = config_name or "cleaning_robots_v0.yaml"
-        path = Path(selected_name)
-        if not path.is_absolute():
-            path = CONFIG_DIR / path
-    if not path.exists():
-        raise FileNotFoundError(f"Environment config not found: {path}")
-    return _load_yaml_file(path)
 
 
 def register_env_variant(env_id: str, config_name: str) -> None:
@@ -100,8 +78,8 @@ class CleaningRobotEnv(gym.Env):
             )
         self.render_mode = render_mode
 
-        yaml_config = load_env_config(config_name=config_name, config_path=config_path)
-        self.config = _deep_merge(yaml_config, config)
+        base_config = load_env_config(config_name=config_name, config_path=config_path)
+        self.config = _deep_merge(base_config, config)
 
         self.grid_rows = int(self.config["grid_rows"])
         self.grid_cols = int(self.config["grid_cols"])
@@ -989,8 +967,9 @@ class CleaningRobotEnv(gym.Env):
 
         draw_text("CleaningRobots-v0", (margin, 11), colors["text"], self._title_font)
         draw_text("Policy rollout viewer", (margin, 43), colors["muted"], self._small_font)
-        mode_rect = pygame.Rect(margin + 168, 39, 82, 24)
-        draw_pill(mode_rect, "STATIC DIRT", colors["accent_soft"], colors["accent"])
+        dirt_mode = "DYNAMIC DIRT" if np.any(self.rho[:3] > 0) else "STATIC DIRT"
+        mode_rect = pygame.Rect(margin + 168, 39, 118, 24)
+        draw_pill(mode_rect, dirt_mode, colors["accent_soft"], colors["accent"])
 
         grid_bg = pygame.Rect(grid_left - 2, grid_top - 2, grid_width + 4, grid_height + 4)
         draw_shadow(grid_bg, radius=16, alpha=24)
@@ -1178,7 +1157,7 @@ class CleaningRobotEnv(gym.Env):
 
             draw_text("Vacuum Cleaner Simulation", (home.left + 170, home.top + 62), colors["text"], self._title_font)
             draw_text("Loading policy rollout...", (home.left + 172, home.top + 96), colors["muted"], self._font)
-            draw_pill(pygame.Rect(home.left + 172, home.top + 130, 118, 26), "STATIC DIRT", colors["accent_soft"], colors["accent"])
+            draw_pill(pygame.Rect(home.left + 172, home.top + 130, 118, 26), dirt_mode, colors["accent_soft"], colors["accent"])
 
             bar = pygame.Rect(home.left + 170, home.top + 182, 300, 16)
             pygame.draw.rect(surface, (226, 232, 240), bar, border_radius=8)

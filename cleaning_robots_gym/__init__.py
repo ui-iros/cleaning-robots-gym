@@ -11,7 +11,7 @@ def register_envs() -> None:
     register(
         id=ENV_ID,
         entry_point="cleaning_robots_gym.envs.cleaning_robot_env:CleaningRobotEnv",
-        kwargs={"config_name": "cleaning_robots_v0.yaml"},
+        kwargs={"config_name": "cleaning_robots_v0"},
         max_episode_steps=500,
         order_enforce=False,
         disable_env_checker=True,

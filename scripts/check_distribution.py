@@ -11,7 +11,7 @@ def check_distribution(dist: Path) -> None:
     wheels = list(dist.glob("*.whl"))
     sources = list(dist.glob("*.tar.gz"))
     assert len(wheels) == len(sources) == 1, "Build into a fresh directory with one release"
-    config = "cleaning_robots_gym/config/cleaning_robots_v0.yaml"
+    config = "cleaning_robots_gym/envs/common/defaults.py"
     with zipfile.ZipFile(wheels[0]) as archive:
         names = archive.namelist()
         assert config in names, "Wheel is missing the environment configuration"

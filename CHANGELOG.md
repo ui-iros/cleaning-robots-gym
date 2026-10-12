@@ -4,6 +4,10 @@
 
 ### 0.1.0a2 (planned)
 
+- Match BlueSky-Gym's envs/common, utils, wrappers, and scripts/common layout.
+- Define unchanged benchmark defaults in Python instead of a config directory.
+- Add seeded RecordVideo rollouts and MP4-to-GIF previews.
+- Remove obsolete manuscript artifacts selected by the maintainers.
 - Constrain Gymnasium to the range supported by Stable-Baselines3 2.7.
 - Require Gymnasium 1.2.x and MoviePy 2 for video/research extras.
 - Document PyPI installation, isolated environments, and Kaggle version conflicts.

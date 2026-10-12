@@ -7,7 +7,7 @@ from typing import Dict, Optional
 
 from stable_baselines3 import PPO as SB3PPO
 
-from sb3_experiments import generate_sb3_plots, run_sb3_experiment
+from common.sb3_experiments import generate_sb3_plots, run_sb3_experiment
 
 DEFAULT_PPO_OUTPUT_DIR = Path(__file__).resolve().parents[1] / "logs" / "ppo_v2"
 

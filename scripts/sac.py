@@ -7,7 +7,7 @@ from typing import Any, Dict, Optional
 
 from stable_baselines3 import SAC as SB3SAC
 
-from sb3_experiments import generate_sb3_plots, run_sb3_experiment
+from common.sb3_experiments import generate_sb3_plots, run_sb3_experiment
 
 DEFAULT_SAC_OUTPUT_DIR = Path(__file__).resolve().parents[1] / "logs" / "sac_v2"
 

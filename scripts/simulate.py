@@ -23,7 +23,7 @@ from stable_baselines3 import DQN as SB3DQN
 from stable_baselines3 import PPO as SB3PPO
 from stable_baselines3 import SAC as SB3SAC
 
-from sb3_experiments import make_v0_env
+from common.sb3_experiments import make_v0_env
 
 
 SCRIPT_DIR = Path(__file__).resolve().parents[1]

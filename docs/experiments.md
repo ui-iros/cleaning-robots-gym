@@ -1,7 +1,7 @@
 # Journal Environment and Experiment Outputs
 
 The public Gymnasium identifier is `CleaningRobots-v0`. Its canonical
-configuration is `cleaning_robots_gym/config/cleaning_robots_v0.yaml`.
+parameters are defined in `cleaning_robots_gym/envs/common/defaults.py`.
 This is the former configuration 2. Configuration 1 is no longer included.
 
 Environment code belongs in `cleaning_robots_gym/envs/`. Training algorithms,

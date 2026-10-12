@@ -7,7 +7,7 @@ from typing import Dict, Optional
 
 from stable_baselines3 import A2C as SB3A2C
 
-from sb3_experiments import generate_sb3_plots, run_sb3_experiment
+from common.sb3_experiments import generate_sb3_plots, run_sb3_experiment
 
 DEFAULT_A2C_OUTPUT_DIR = Path(__file__).resolve().parents[1] / "logs" / "a2c_v2"
 

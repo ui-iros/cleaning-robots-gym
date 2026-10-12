@@ -23,7 +23,7 @@ from sb3_contrib import TRPO as SB3TRPO
 
 import _bootstrap  # noqa: F401 - enables direct execution from the checkout
 import cleaning_robots_gym  # noqa: F401 - registers CleaningRobots-v0
-from sb3_experiments import make_v0_env
+from common.sb3_experiments import make_v0_env
 
 
 CODE_DIR = Path(__file__).resolve().parents[1]

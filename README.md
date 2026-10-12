@@ -6,6 +6,10 @@ MDP described in the paper preprint.
 Developed by the IROS Lab team, Faculty of Computer Science (Fasilkom),
 Universitas Indonesia. The project is currently in alpha development.
 
+![CleaningRobots-v0 random-policy rollout](https://raw.githubusercontent.com/ui-iros/cleaning-robots-gym/main/docs/media/cleaning-robots-v0.gif)
+
+A seeded random-policy rollout recorded with Gymnasium `RecordVideo`.
+
 ## Installation
 
 Install the latest alpha release from PyPI:
@@ -81,10 +85,12 @@ cleaning-robots-gym/
 |-- cleaning_robots_gym/       # Installable environment package
 |   |-- __init__.py           # Gymnasium registration and public imports
 |   |-- envs/
-|   |   `-- cleaning_robot_env.py
-|   `-- config/
-|       `-- cleaning_robots_v0.yaml
+|   |   |-- cleaning_robot_env.py
+|   |   `-- common/defaults.py
+|   |-- utils/                # Configuration loading helpers
+|   `-- wrappers/             # Observation, reward, action adapters
 |-- scripts/                  # Training, evaluation, plotting, video
+|   `-- common/               # Shared training helpers
 |-- docs/                     # Experiment documentation and figures
 |   `-- media/
 |-- logs/                     # Historical results; new outputs are ignored
@@ -130,8 +136,10 @@ while not (terminated or truncated):
 env.close()
 ```
 
-`CleaningRobots-v0` loads `cleaning_robots_gym/config/cleaning_robots_v0.yaml`,
-which is the single 7x7 journal configuration previously kept as `config_2.yaml`.
+`CleaningRobots-v0` uses parameters in `cleaning_robots_gym/envs/common/defaults.py`,
+the single 7x7 journal configuration previously kept as `config_2.yaml`.
+Like BlueSky-Gym, benchmark defaults live in environment source code. External
+YAML configurations can still be passed explicitly using `config_path`.
 
 With the `[research]` extra, train directly using Stable-Baselines3:
 
@@ -180,6 +188,19 @@ For a ready-to-run example, use:
 
 ```bash
 python scripts/record_video.py --episodes 1 --steps_per_episode 500
+```
+
+To export MP4 episodes plus a GIF preview:
+
+```bash
+python scripts/record_video.py --episodes 2 --steps_per_episode 120 --gif docs/media/cleaning-robots-v0.gif
+```
+
+To record a trained policy with the same observation normalization used during
+training, install `[research]` and provide a saved model:
+
+```bash
+python scripts/record_video.py --algorithm ppo --model_path logs/multiseed_v2/ppo/seed_12345/ppo_v2_policy.zip --output_dir logs/videos/ppo --gif docs/media/ppo-v0.gif
 ```
 
 ## License and Releases
