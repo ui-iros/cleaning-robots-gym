@@ -8,8 +8,8 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parent.parent
-SUMMARY_FILE = ROOT / "code" / "logs" / "multiseed_v2" / "multiseed_summary.json"
-FIGS_DIR = ROOT / "tex" / "figs"
+SUMMARY_FILE = ROOT / "logs" / "multiseed_v2" / "multiseed_summary.json"
+FIGS_DIR = ROOT / "docs" / "media"
 
 
 def _load_summary(path: Path) -> dict:
@@ -65,7 +65,7 @@ def build_deep_rl_comparison_figure() -> Path:
         edgecolor="black",
         alpha=0.85,
     )
-    ax.set_title("Test Reward Comparison on VacuumCleaner-v2", fontsize=12, fontweight="bold")
+    ax.set_title("Test Reward Comparison on CleaningRobots-v0", fontsize=12, fontweight="bold")
     ax.set_ylabel("Mean test reward", fontsize=10)
     ax.set_xticks(x)
     ax.set_xticklabels(labels, fontsize=9)
@@ -94,7 +94,7 @@ def build_deep_rl_comparison_figure() -> Path:
         edgecolor="black",
         alpha=0.85,
     )
-    ax.set_title("Runtime Comparison on VacuumCleaner-v2", fontsize=12, fontweight="bold")
+    ax.set_title("Runtime Comparison on CleaningRobots-v0", fontsize=12, fontweight="bold")
     ax.set_ylabel("Total runtime (s)", fontsize=10)
     ax.set_xticks(x)
     ax.set_xticklabels(labels, fontsize=9)

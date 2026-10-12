@@ -23,10 +23,10 @@ from stable_baselines3 import DQN as SB3DQN
 from stable_baselines3 import PPO as SB3PPO
 from stable_baselines3 import SAC as SB3SAC
 
-from sb3_experiments import make_v2_env
+from sb3_experiments import make_v0_env
 
 
-SCRIPT_DIR = Path(__file__).resolve().parent
+SCRIPT_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_SIMULATION_DIR = SCRIPT_DIR / "logs" / "simulations"
 
 
@@ -82,7 +82,7 @@ def simulate_trained_policy(
     }
 
     continuous_actions = algorithm == "sac"
-    env = make_v2_env(
+    env = make_v0_env(
         seed=12345,
         reward_clip=None,
         continuous_actions=continuous_actions,
@@ -303,7 +303,7 @@ if __name__ == "__main__":
         "--output_dir",
         type=str,
         default=str(DEFAULT_SIMULATION_DIR),
-        help="Output directory for results (default: code/logs/simulations)",
+        help="Output directory for results (default: logs/simulations)",
     )
     
     args = parser.parse_args()

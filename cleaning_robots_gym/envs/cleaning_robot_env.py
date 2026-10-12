@@ -13,10 +13,9 @@ from gymnasium.envs.registration import register, registry
 Coord = Tuple[int, int]
 ConfigDict = Dict[str, Any]
 
-CONFIG_DIR = Path(__file__).resolve().parent / "config"
+CONFIG_DIR = Path(__file__).resolve().parents[1] / "config"
 ENV_CONFIG_MAP = {
-    "VacuumCleaner-v1": "config_1.yaml",
-    "VacuumCleaner-v2": "config_2.yaml",
+    "CleaningRobots-v0": "cleaning_robots_v0.yaml",
 }
 
 
@@ -51,7 +50,7 @@ def load_env_config(config_name: Optional[str] = None, config_path: Optional[str
     if config_path is not None:
         path = Path(config_path)
     else:
-        selected_name = config_name or "config_1.yaml"
+        selected_name = config_name or "cleaning_robots_v0.yaml"
         path = Path(selected_name)
         if not path.is_absolute():
             path = CONFIG_DIR / path
@@ -65,8 +64,9 @@ def register_env_variant(env_id: str, config_name: str) -> None:
         return
     register(
         id=env_id,
-        entry_point="env:VacuumCleaningEnv",
+        entry_point="cleaning_robots_gym.envs.cleaning_robot_env:CleaningRobotEnv",
         kwargs={"config_name": config_name},
+        max_episode_steps=500,
         order_enforce=False,
         disable_env_checker=True,
     )
@@ -77,7 +77,7 @@ def ensure_env_registered() -> None:
         register_env_variant(env_id, config_name)
 
 
-class VacuumCleaningEnv(gym.Env):
+class CleaningRobotEnv(gym.Env):
     metadata = {"render_modes": ["human", "rgb_array", "ansi"], "render_fps": 8}
 
     ACTIONS = ["N", "S", "E", "W", "Stay", "Clean", "Charge"]
@@ -987,7 +987,7 @@ class VacuumCleaningEnv(gym.Env):
                 cell_size,
             )
 
-        draw_text("VacuumCleaner-v2", (margin, 11), colors["text"], self._title_font)
+        draw_text("CleaningRobots-v0", (margin, 11), colors["text"], self._title_font)
         draw_text("Policy rollout viewer", (margin, 43), colors["muted"], self._small_font)
         mode_rect = pygame.Rect(margin + 168, 39, 82, 24)
         draw_pill(mode_rect, "STATIC DIRT", colors["accent_soft"], colors["accent"])
@@ -1212,7 +1212,7 @@ class VacuumCleaningEnv(gym.Env):
             )
             if self._window is None:
                 self._window = pygame.display.set_mode((final_frame.shape[1], final_frame.shape[0]))
-                pygame.display.set_caption("VacuumCleaner")
+                pygame.display.set_caption("CleaningRobots")
             if self._clock is None:
                 self._clock = pygame.time.Clock()
 
@@ -1278,5 +1278,7 @@ class VacuumCleaningEnv(gym.Env):
         self._mono_font = None
         self._pygame = None
 
+
+VacuumCleaningEnv = CleaningRobotEnv
 
 ensure_env_registered()

@@ -9,7 +9,8 @@ from typing import Dict, List, Tuple
 import gymnasium as gym
 import matplotlib.pyplot as plt
 import numpy as np
-from env import VacuumCleaningEnv
+import _bootstrap  # noqa: F401 - enables direct execution from the checkout
+from cleaning_robots_gym import VacuumCleaningEnv
 
 
 def _build_policy_transition_and_reward(
@@ -1243,29 +1244,29 @@ def _run_version(version_label: str, env_id: str, output_dir: Path,
 
 
 def main():
-    output_dir = Path("logs")
+    output_dir = Path(__file__).resolve().parents[1] / "logs"
     output_dir.mkdir(exist_ok=True)
     comparison_results = {}
 
-    comparison_results["v1"] = _run_version("v1", "VacuumCleaner-v1", output_dir)
+    comparison_results["v0"] = _run_version("v0", "CleaningRobots-v0", output_dir)
 
     print("=" * 60)
     print(f"Results saved to {output_dir}")
     print("=" * 60)
 
     print("\n[Generating visualizations...]")
-    generate_learning_curves(comparison_results["v1"], output_dir, "v1", "VacuumCleaner-v1")
+    generate_learning_curves(comparison_results["v0"], output_dir, "v0", "CleaningRobots-v0")
 
     report_file = Path("report.md")
     print("\n" + "="*60)
     print("ALL EXPERIMENTS COMPLETE!")
     print("="*60)
     print(f"\nOutput files:")
-    print(f"  - {output_dir / 'v1_experiment_results.json'}")
-    print(f"  - {output_dir / 'v1_q_learning_results.json'}")
-    print(f"  - {output_dir / 'v1_value_iteration_results.json'}")
-    print(f"  - {output_dir / 'v1_policy_iteration_results.json'}")
-    print(f"  - {output_dir / 'v1_learning_curves.png'}")
+    print(f"  - {output_dir / 'v0_experiment_results.json'}")
+    print(f"  - {output_dir / 'v0_q_learning_results.json'}")
+    print(f"  - {output_dir / 'v0_value_iteration_results.json'}")
+    print(f"  - {output_dir / 'v0_policy_iteration_results.json'}")
+    print(f"  - {output_dir / 'v0_learning_curves.png'}")
     print(f"  - {report_file} (manual edits)")
 
     return comparison_results

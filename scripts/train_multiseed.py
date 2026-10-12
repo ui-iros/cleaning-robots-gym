@@ -18,7 +18,7 @@ from sac import SACConfig, run_sac_experiment
 from trpo import TRPOConfig, run_trpo_experiment
 
 
-DEFAULT_MULTI_SEED_DIR = Path(__file__).resolve().parent / "logs" / "multiseed_v2"
+DEFAULT_MULTI_SEED_DIR = Path(__file__).resolve().parents[1] / "logs" / "multiseed_v2"
 
 
 def _seed_dir(base_dir: Path, run_name: str, seed: int) -> Path:
@@ -213,7 +213,7 @@ def run_multiseed_experiment(
 
 def _parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Run multi-seed deep RL experiments on VacuumCleaner-v2."
+        description="Run multi-seed deep RL experiments on CleaningRobots-v0."
     )
     parser.add_argument(
         "--seeds",

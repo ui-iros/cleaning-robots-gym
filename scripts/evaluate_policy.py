@@ -21,11 +21,12 @@ from stable_baselines3 import PPO as SB3PPO
 from stable_baselines3 import SAC as SB3SAC
 from sb3_contrib import TRPO as SB3TRPO
 
-import env  # noqa: F401 - registers VacuumCleaner-v1 and VacuumCleaner-v2
-from sb3_experiments import make_v2_env
+import _bootstrap  # noqa: F401 - enables direct execution from the checkout
+import cleaning_robots_gym  # noqa: F401 - registers CleaningRobots-v0
+from sb3_experiments import make_v0_env
 
 
-CODE_DIR = Path(__file__).resolve().parent
+CODE_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_MODEL_ROOT = CODE_DIR / "logs" / "multiseed_v2"
 DEFAULT_OUTPUT_DIR = CODE_DIR / "logs" / "policy_quality_v2"
 DEFAULT_SEEDS = (12345, 12346, 12347)
@@ -358,7 +359,7 @@ def evaluate_seed_run(
 
     # Use continuous_actions wrapper for algorithms that were trained with continuous action wrappers (SAC)
     continuous = spec.key.lower() == "sac"
-    rollout_env = make_v2_env(seed=seed + eval_seed_offset, reward_clip=None, continuous_actions=continuous)
+    rollout_env = make_v0_env(seed=seed + eval_seed_offset, reward_clip=None, continuous_actions=continuous)
     episode_metrics: List[Dict[str, Any]] = []
     start_time = time.perf_counter()
     try:

@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-DEFAULT_MULTI_SEED_DIR = Path(__file__).resolve().parent / "logs" / "multiseed_v2"
+DEFAULT_MULTI_SEED_DIR = Path(__file__).resolve().parents[1] / "logs" / "multiseed_v2"
 
 ALGORITHMS = {
     "DQN": ("dqn", "dqn_v2_results.json", "DQN"),

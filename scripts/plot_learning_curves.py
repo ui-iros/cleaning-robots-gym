@@ -11,9 +11,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 MULTISEED_DIR = ROOT / "logs" / "multiseed_v2"
-OUTPUT_FIG = ROOT.parent / "tex" / "figs" / "deep_rl_v2_multiseed_learning_curves.png"
+OUTPUT_FIG = ROOT / "docs" / "media" / "deep_rl_v2_multiseed_learning_curves.png"
 
 
 ALGORITHMS: Dict[str, Dict[str, str]] = {

@@ -8,7 +8,7 @@ from stable_baselines3 import DQN as SB3DQN
 
 from sb3_experiments import generate_sb3_plots, run_sb3_experiment
 
-DEFAULT_DQN_OUTPUT_DIR = Path(__file__).resolve().parent / "logs" / "dqn_v2"
+DEFAULT_DQN_OUTPUT_DIR = Path(__file__).resolve().parents[1] / "logs" / "dqn_v2"
 
 
 @dataclass

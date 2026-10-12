@@ -16,7 +16,10 @@ import torch
 from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.monitor import Monitor
 
-import env  # noqa: F401 - registers VacuumCleaner-v1 and VacuumCleaner-v2
+import _bootstrap  # noqa: F401 - enables direct execution from the checkout
+import cleaning_robots_gym  # noqa: F401 - registers CleaningRobots-v0
+
+ENV_ID = "CleaningRobots-v0"
 
 
 def moving_average(data: List[float], window: int = 20) -> np.ndarray:
@@ -121,13 +124,13 @@ class EpisodeRewardCallback(BaseCallback):
         return True
 
 
-def make_v2_env(
+def make_v0_env(
     seed: Optional[int] = None,
     reward_clip: Optional[float] = None,
     continuous_actions: bool = False,
     render_mode: Optional[str] = None,
 ) -> gym.Env:
-    base_env = gym.make("VacuumCleaner-v2", render_mode=render_mode)
+    base_env = gym.make(ENV_ID, render_mode=render_mode)
     wrapped: gym.Env = NormalizedBoxObservation(base_env)
     if reward_clip is not None:
         wrapped = ClippedReward(wrapped, reward_clip)
@@ -139,6 +142,20 @@ def make_v2_env(
     return wrapped
 
 
+def make_v2_env(
+    seed: Optional[int] = None,
+    reward_clip: Optional[float] = None,
+    continuous_actions: bool = False,
+    render_mode: Optional[str] = None,
+) -> gym.Env:
+    return make_v0_env(
+        seed=seed,
+        reward_clip=reward_clip,
+        continuous_actions=continuous_actions,
+        render_mode=render_mode,
+    )
+
+
 def evaluate_model(
     model: Any,
     num_episodes: int,
@@ -146,7 +163,7 @@ def evaluate_model(
     seed: int,
     continuous_actions: bool = False,
 ) -> Dict[str, Any]:
-    eval_env = make_v2_env(seed=seed, reward_clip=None, continuous_actions=continuous_actions)
+    eval_env = make_v0_env(seed=seed, reward_clip=None, continuous_actions=continuous_actions)
     rewards: List[float] = []
     steps: List[int] = []
 
@@ -241,7 +258,7 @@ def run_sb3_experiment(
 
     seed = int(getattr(config, "seed", 12345))
     reward_clip = getattr(config, "reward_clip", None)
-    train_env = make_v2_env(seed=seed, reward_clip=reward_clip, continuous_actions=continuous_actions)
+    train_env = make_v0_env(seed=seed, reward_clip=reward_clip, continuous_actions=continuous_actions)
     total_timesteps = int(num_episodes * steps_per_episode)
     callback = EpisodeRewardCallback(
         algorithm_name=algorithm_name,

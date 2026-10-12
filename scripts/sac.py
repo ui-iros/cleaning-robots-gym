@@ -9,7 +9,7 @@ from stable_baselines3 import SAC as SB3SAC
 
 from sb3_experiments import generate_sb3_plots, run_sb3_experiment
 
-DEFAULT_SAC_OUTPUT_DIR = Path(__file__).resolve().parent / "logs" / "sac_v2"
+DEFAULT_SAC_OUTPUT_DIR = Path(__file__).resolve().parents[1] / "logs" / "sac_v2"
 
 
 @dataclass
@@ -71,7 +71,7 @@ def run_sac_experiment(
 
 
 def _parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Train Stable-Baselines3 SAC on VacuumCleaner-v2.")
+    parser = argparse.ArgumentParser(description="Train Stable-Baselines3 SAC on CleaningRobots-v0.")
     parser.add_argument("--num_episodes", "--episodes", type=int, default=5000)
     parser.add_argument("--steps_per_episode", type=int, default=500)
     parser.add_argument("--eval_episodes", type=int, default=50)

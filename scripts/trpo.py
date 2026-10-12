@@ -8,7 +8,7 @@ from sb3_contrib import TRPO as SB3TRPO
 
 from sb3_experiments import generate_sb3_plots, run_sb3_experiment
 
-DEFAULT_TRPO_OUTPUT_DIR = Path(__file__).resolve().parent / "logs" / "trpo_v2"
+DEFAULT_TRPO_OUTPUT_DIR = Path(__file__).resolve().parents[1] / "logs" / "trpo_v2"
 
 
 @dataclass
