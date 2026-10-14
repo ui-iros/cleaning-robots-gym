@@ -4,6 +4,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+import os
+
 import gymnasium as gym
 import numpy as np
 from gymnasium import error, spaces
@@ -153,6 +155,7 @@ class CleaningRobotEnv(gym.Env):
         self._step_count = 0
         self._transition_cache: Dict[Tuple[State, str], List[Tuple[float, State, float]]] = {}
         self._window = None
+        self._window_size = None
         self._clock = None
         self._font = None
         self._small_font = None
@@ -682,13 +685,18 @@ class CleaningRobotEnv(gym.Env):
             self._mono_font = pygame.font.SysFont("consolas", 14, bold=True)
 
         cell_size = 76
+        # Cell contents are drawn inside rect.inflate(-9, -9); icon geometry is
+        # defined at this size and scaled so the legend reuses the same drawers.
+        icon_ref_size = cell_size - 9
         margin = 24
         header_height = 72
         side_panel_width = 328
         grid_width = self.grid_cols * cell_size
         grid_height = self.grid_rows * cell_size
         width = margin * 3 + grid_width + side_panel_width
-        height = margin * 2 + header_height + grid_height + 280
+        # Run Status, Battery & Progress, Rewards and the four-row legend.
+        panel_height = 692
+        height = margin * 2 + header_height + max(grid_height, panel_height)
         surface = pygame.Surface((width, height), pygame.SRCALPHA)
         surface.fill((235, 239, 245))
 
@@ -768,49 +776,85 @@ class CleaningRobotEnv(gym.Env):
             pygame.draw.rect(surface, fill, rect, border_radius=rect.height // 2)
             draw_centered_text(text, rect, color, self._small_font)
 
-        def draw_dock(rect):
-            pygame.draw.rect(surface, colors["dock"], rect, border_radius=9)
-            pygame.draw.rect(surface, colors["dock_line"], rect, width=2, border_radius=9)
-            body_width = max(12, int(rect.width * 0.40))
-            body_height = max(16, int(rect.height * 0.50))
+        def offset(value, rect):
+            return int(round(value * rect.width / icon_ref_size))
+
+        def scaled(value, rect, minimum=1):
+            return max(minimum, offset(value, rect))
+
+        def draw_battery(center, body_width, outline=None, fill=None):
+            outline = outline or colors["dock_line"]
+            fill = fill or colors["battery"]
+            body_width = max(10, int(body_width))
+            body_height = max(6, int(body_width * 0.58))
+            nub_width = max(2, int(body_width * 0.12))
+            nub_height = max(3, int(body_height * 0.44))
+            line = max(1, int(round(body_width / 16)))
             body = pygame.Rect(0, 0, body_width, body_height)
-            body.center = (rect.centerx, rect.centery + 2)
-            pygame.draw.rect(surface, (255, 255, 255), body, border_radius=4)
-            pygame.draw.rect(surface, colors["dock_line"], body, width=2, border_radius=4)
+            body.center = (center[0] - nub_width // 2, center[1])
+            nub = pygame.Rect(body.right - 1, 0, nub_width + 1, nub_height)
+            nub.centery = body.centery
+            corner = max(2, body_height // 5)
+            pygame.draw.rect(
+                surface,
+                outline,
+                nub,
+                border_top_right_radius=max(1, nub_width // 2),
+                border_bottom_right_radius=max(1, nub_width // 2),
+            )
+            pygame.draw.rect(surface, (255, 255, 255), body, border_radius=corner)
+            pygame.draw.rect(surface, outline, body, width=line, border_radius=corner)
+            charge = body.inflate(-4 * line, -4 * line)
+            pygame.draw.rect(surface, fill, charge, border_radius=max(1, corner - line))
+            bolt_box = pygame.Rect(0, 0, int(charge.height * 0.72), charge.height)
+            bolt_box.center = charge.center
+            bolt = [(0.62, 0.0), (0.12, 0.58), (0.46, 0.58), (0.36, 1.0), (0.88, 0.40), (0.54, 0.40)]
             pygame.draw.polygon(
                 surface,
-                colors["battery"],
-                [
-                    (body.centerx + 2, body.top + 5),
-                    (body.centerx - 6, body.centery + 2),
-                    (body.centerx, body.centery + 2),
-                    (body.centerx - 4, body.bottom - 5),
-                    (body.centerx + 7, body.centery - 2),
-                    (body.centerx + 1, body.centery - 2),
-                ],
+                (255, 255, 255),
+                [(bolt_box.left + fx * bolt_box.width, bolt_box.top + fy * bolt_box.height) for fx, fy in bolt],
             )
 
-        def draw_obstacle(rect):
-            pygame.draw.rect(surface, colors["obstacle"], rect, border_radius=9)
-            for dx, dy, radius in [(-14, -10, 5), (7, -12, 4), (12, 9, 7), (-6, 10, 4)]:
-                pygame.draw.circle(surface, colors["obstacle_dot"], (rect.centerx + dx, rect.centery + dy), radius)
+        def draw_dock(rect):
+            radius = scaled(9, rect, 3)
+            pygame.draw.rect(surface, colors["dock"], rect, border_radius=radius)
+            pygame.draw.rect(surface, colors["dock_line"], rect, width=scaled(2, rect), border_radius=radius)
+            draw_battery(rect.center, rect.width * 0.58)
 
-        def draw_robot(rect, shadow=True, center_override=None):
+        def draw_dock_badge(rect):
+            # Keeps the charging station recognisable while the robot covers it.
+            badge = pygame.Rect(0, 0, int(rect.width * 0.52), int(rect.height * 0.34))
+            badge.topright = (rect.right + 3, rect.top - 3)
+            pygame.draw.rect(surface, (255, 255, 255), badge, border_radius=badge.height // 2)
+            pygame.draw.rect(surface, colors["dock_line"], badge, width=1, border_radius=badge.height // 2)
+            draw_battery(badge.center, badge.width * 0.64)
+
+        def draw_obstacle(rect):
+            pygame.draw.rect(surface, colors["obstacle"], rect, border_radius=scaled(9, rect, 3))
+            for dx, dy, radius in [(-14, -10, 5), (7, -12, 4), (12, 9, 7), (-6, 10, 4)]:
+                pygame.draw.circle(
+                    surface,
+                    colors["obstacle_dot"],
+                    (rect.centerx + offset(dx, rect), rect.centery + offset(dy, rect)),
+                    scaled(radius, rect),
+                )
+
+        def draw_robot(rect, shadow=True, center_override=None, show_heading=True):
             center = center_override or rect.center
-            radius = max(14, rect.width // 4)
+            radius = scaled(16, rect, 4)
             if shadow:
                 pygame.draw.circle(surface, (145, 158, 178), (center[0] + 2, center[1] + 4), radius + 3)
-            pygame.draw.circle(surface, (219, 234, 254), center, radius + 6)
+            pygame.draw.circle(surface, (219, 234, 254), center, radius + scaled(6, rect))
             pygame.draw.circle(surface, colors["robot"], center, radius)
-            pygame.draw.circle(surface, (255, 255, 255), center, max(5, radius // 3))
-            pygame.draw.circle(surface, colors["robot_dark"], center, radius, width=3)
-            pygame.draw.circle(surface, (255, 255, 255), (center[0], center[1] - radius + 5), max(2, radius // 7))
-            if self._previous_robot_pos:
+            pygame.draw.circle(surface, (255, 255, 255), center, max(2, radius // 3))
+            pygame.draw.circle(surface, colors["robot_dark"], center, radius, width=scaled(3, rect))
+            pygame.draw.circle(surface, (255, 255, 255), (center[0], center[1] - radius + scaled(5, rect)), max(1, radius // 7))
+            if show_heading and self._previous_robot_pos:
                 px, py = self._previous_robot_pos
                 cx, cy = state.robot_pos
                 direction = (cy - py, cx - px)
-                tip = (center[0] + direction[0] * 9, center[1] + direction[1] * 9)
-                pygame.draw.circle(surface, (255, 255, 255), tip, 3)
+                tip = (center[0] + direction[0] * scaled(9, rect), center[1] + direction[1] * scaled(9, rect))
+                pygame.draw.circle(surface, (255, 255, 255), tip, scaled(3, rect))
 
         def draw_boom(rect, phase=1.0):
             center = rect.center
@@ -867,64 +911,44 @@ class CleaningRobotEnv(gym.Env):
             draw_centered_text("BUMP", badge, colors["danger"], self._mono_font)
 
         def draw_legend_marker(rect, kind):
-            pygame.draw.rect(surface, colors["panel_soft"], rect, border_radius=7)
-            pygame.draw.rect(surface, colors["panel_line"], rect, width=1, border_radius=7)
-            center = rect.center
+            # Reuse the grid drawers at legend size so each icon matches the board exactly.
             if kind == "dock":
-                pygame.draw.rect(surface, colors["dock"], rect.inflate(-4, -4), border_radius=5)
-                pygame.draw.rect(surface, colors["dock_line"], rect.inflate(-4, -4), width=1, border_radius=5)
+                draw_dock(rect)
             elif kind == "robot":
-                pygame.draw.circle(surface, colors["robot"], center, 8)
-                pygame.draw.circle(surface, (255, 255, 255), center, 3)
-            elif kind == "dry":
-                pygame.draw.circle(surface, colors["dry"], (center[0] - 5, center[1] - 2), 4)
-                pygame.draw.circle(surface, colors["dry"], (center[0] + 5, center[1] + 3), 3)
-            elif kind == "wet":
-                pygame.draw.circle(surface, colors["wet"], center, 8)
-                pygame.draw.polygon(surface, colors["wet"], [(center[0], rect.top + 5), (center[0] - 7, center[1]), (center[0] + 7, center[1])])
-            elif kind == "sticky":
-                pygame.draw.circle(surface, colors["sticky"], center, 8)
-                pygame.draw.circle(surface, colors["sticky"], (center[0] - 5, center[1] + 4), 5)
+                draw_dirt(rect, 0)
+                draw_robot(rect, shadow=False, show_heading=False)
             elif kind == "obstacle":
-                pygame.draw.rect(surface, colors["obstacle"], rect.inflate(-5, -5), border_radius=5)
+                draw_obstacle(rect)
             else:
-                pygame.draw.rect(surface, colors["clean"], rect.inflate(-4, -4), border_radius=5)
+                draw_dirt(rect, {"clean": 0, "dry": 1, "wet": 2, "sticky": 3}[kind])
+            if kind != "dock":
+                pygame.draw.rect(surface, colors["grid"], rect, width=1, border_radius=scaled(10, rect, 3))
 
         def draw_dirt(rect, level):
-            dirt_palettes = {
-                1: (colors["dry"], colors["dry_bg"], [(0.30, 0.38, 6), (0.55, 0.30, 4), (0.67, 0.55, 5), (0.43, 0.66, 3)]),
-                2: (colors["wet"], colors["wet_bg"], [(0.45, 0.48, 9), (0.58, 0.58, 7), (0.38, 0.61, 5)]),
-                3: (colors["sticky"], colors["sticky_bg"], [(0.45, 0.43, 10), (0.58, 0.53, 9), (0.37, 0.60, 7)]),
-            }
+            radius = scaled(10, rect, 3)
+            cx, cy = rect.center
             if level == 1:
-                pygame.draw.rect(surface, colors["dry_bg"], rect, border_radius=10)
-                for px, py, radius in dirt_palettes[1][2]:
-                    pygame.draw.circle(surface, colors["dry"], (rect.left + int(rect.width * px), rect.top + int(rect.height * py)), radius)
+                pygame.draw.rect(surface, colors["dry_bg"], rect, border_radius=radius)
+                for px, py, dot in [(0.30, 0.38, 6), (0.55, 0.30, 4), (0.67, 0.55, 5), (0.43, 0.66, 3)]:
+                    pygame.draw.circle(
+                        surface,
+                        colors["dry"],
+                        (rect.left + int(rect.width * px), rect.top + int(rect.height * py)),
+                        scaled(dot, rect),
+                    )
             elif level == 2:
-                pygame.draw.rect(surface, colors["wet_bg"], rect, border_radius=10)
-                drop = [
-                    (rect.centerx, rect.centery - 15),
-                    (rect.centerx - 12, rect.centery + 4),
-                    (rect.centerx, rect.centery + 17),
-                    (rect.centerx + 12, rect.centery + 4),
-                ]
-                pygame.draw.polygon(surface, colors["wet"], drop)
-                pygame.draw.circle(surface, colors["wet"], (rect.centerx, rect.centery + 5), 12)
-                pygame.draw.circle(surface, (255, 255, 255), (rect.centerx - 4, rect.centery + 1), 3)
+                pygame.draw.rect(surface, colors["wet_bg"], rect, border_radius=radius)
+                drop = [(0, -15), (-12, 4), (0, 17), (12, 4)]
+                pygame.draw.polygon(surface, colors["wet"], [(cx + offset(dx, rect), cy + offset(dy, rect)) for dx, dy in drop])
+                pygame.draw.circle(surface, colors["wet"], (cx, cy + offset(5, rect)), scaled(12, rect))
+                pygame.draw.circle(surface, (255, 255, 255), (cx - offset(4, rect), cy + offset(1, rect)), scaled(3, rect))
             elif level == 3:
-                pygame.draw.rect(surface, colors["sticky_bg"], rect, border_radius=10)
-                blob = [
-                    (rect.centerx - 15, rect.centery - 5),
-                    (rect.centerx - 6, rect.centery - 17),
-                    (rect.centerx + 12, rect.centery - 12),
-                    (rect.centerx + 17, rect.centery + 4),
-                    (rect.centerx + 5, rect.centery + 16),
-                    (rect.centerx - 14, rect.centery + 11),
-                ]
-                pygame.draw.polygon(surface, colors["sticky"], blob)
-                pygame.draw.circle(surface, (255, 255, 255), (rect.centerx + 4, rect.centery - 4), 3)
+                pygame.draw.rect(surface, colors["sticky_bg"], rect, border_radius=radius)
+                blob = [(-15, -5), (-6, -17), (12, -12), (17, 4), (5, 16), (-14, 11)]
+                pygame.draw.polygon(surface, colors["sticky"], [(cx + offset(dx, rect), cy + offset(dy, rect)) for dx, dy in blob])
+                pygame.draw.circle(surface, (255, 255, 255), (cx + offset(4, rect), cy - offset(4, rect)), scaled(3, rect))
             else:
-                pygame.draw.rect(surface, colors["tile"], rect, border_radius=10)
+                pygame.draw.rect(surface, colors["tile"], rect, border_radius=radius)
 
         def draw_tile(pos, rect):
             pygame.draw.rect(surface, (214, 223, 235), rect.move(1, 2), border_radius=11)
@@ -951,6 +975,8 @@ class CleaningRobotEnv(gym.Env):
                 pygame.draw.rect(surface, colors["accent"], rect.inflate(-4, -4), width=3, border_radius=12)
                 if not robot_is_interpolating:
                     draw_robot(inner)
+                    if pos == self.dock_pos:
+                        draw_dock_badge(inner)
 
         grid_left = margin
         grid_top = margin + header_height
@@ -1084,28 +1110,19 @@ class CleaningRobotEnv(gym.Env):
         pygame.draw.rect(surface, battery_color, fill_rect, border_radius=8)
         if battery_ratio <= 0.25:
             draw_text("Low battery - return to dock", (panel.left + 18, y + 44), colors["danger"])
-            y += 64
-        else:
-            y += 54
+        y += 64
 
         draw_section_label("Rewards", y)
         y += 42
 
+        draw_card(pygame.Rect(panel.left + 18, y, card_width, 56), "Last Reward", f"{self._last_reward:.1f}", reward_color)
         draw_card(
-            pygame.Rect(panel.left + 18, y, side_panel_width - 54, 50),
-            "Last Reward",
-            f"{self._last_reward:.1f}",
-            reward_color,
-            value_y_offset=28,
-        )
-        y += 58
-        draw_card(
-            pygame.Rect(panel.left + 18, y, side_panel_width - 54, 50),
+            pygame.Rect(panel.left + 40 + card_width, y, card_width, 56),
             "Episode Return",
             f"{self._episode_return:.1f}",
             colors["accent"],
         )
-        y += 58
+        y += 66
         draw_section_label("Legend", y)
         y += 42
 
@@ -1123,10 +1140,10 @@ class CleaningRobotEnv(gym.Env):
             col = index % 2
             row = index // 2
             item_x = panel.left + 18 + col * legend_col_width
-            item_y = y + row * 34
-            icon_rect = pygame.Rect(item_x, item_y - 3, 26, 26)
+            item_y = y + row * 46
+            icon_rect = pygame.Rect(item_x, item_y - 9, 38, 38)
             draw_legend_marker(icon_rect, kind)
-            draw_text(label, (item_x + 36, item_y + 2), colors["muted"])
+            draw_text(label, (item_x + 50, item_y + 1), colors["muted"])
 
         if show_home:
             ticks = pygame.time.get_ticks()
@@ -1190,7 +1207,16 @@ class CleaningRobotEnv(gym.Env):
                 show_home=show_home,
             )
             if self._window is None:
-                self._window = pygame.display.set_mode((final_frame.shape[1], final_frame.shape[0]))
+                frame_width, frame_height = final_frame.shape[1], final_frame.shape[0]
+                pygame.display.init()
+                desktop_width, desktop_height = pygame.display.get_desktop_sizes()[0]
+                # Shrink to fit the screen, leaving room for the title bar and taskbar.
+                scale = min(1.0, (desktop_width - 40) / frame_width, (desktop_height - 110) / frame_height)
+                self._window_size = (int(frame_width * scale), int(frame_height * scale))
+                os.environ.setdefault(
+                    "SDL_VIDEO_WINDOW_POS", f"{max(0, (desktop_width - self._window_size[0]) // 2)},40"
+                )
+                self._window = pygame.display.set_mode(self._window_size)
                 pygame.display.set_caption("CleaningRobots")
             if self._clock is None:
                 self._clock = pygame.time.Clock()
@@ -1236,6 +1262,8 @@ class CleaningRobotEnv(gym.Env):
                         show_home=False,
                     )
                 surface = pygame.surfarray.make_surface(np.transpose(frame, axes=(1, 0, 2)))
+                if surface.get_size() != self._window_size:
+                    surface = pygame.transform.smoothscale(surface, self._window_size)
                 self._window.blit(surface, (0, 0))
                 pygame.display.flip()
                 self._clock.tick(30 if show_home or self._last_manual_reset or self._last_move_case == "bump" else max(24, self.metadata["render_fps"]))
@@ -1250,6 +1278,7 @@ class CleaningRobotEnv(gym.Env):
                 self._pygame.display.quit()
             self._pygame.quit()
         self._window = None
+        self._window_size = None
         self._clock = None
         self._font = None
         self._small_font = None
