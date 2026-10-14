@@ -88,6 +88,7 @@ def simulate_trained_policy(
         continuous_actions=continuous_actions,
         render_mode=render_mode,
     )
+    env.unwrapped.render_source = f"{algo_name} policy"
 
     algo_name, model_class = sb3_models[algorithm]
     model = model_class.load(model_path, env=env)

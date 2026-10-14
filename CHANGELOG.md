@@ -4,6 +4,15 @@
 
 ### 0.1.0a2 (planned)
 
+- Add a runnable package demo and fix direct-file imports against an older global install.
+- Use a clear obstacle cross consistently in the grid and legend.
+- Add a Tkinter rollout viewer with playback controls and PNG export.
+- Ship the viewer inside the wheel with a `cleaning-robots-viewer` command.
+- Add journal/random/custom layout controls, a dock/obstacle editor, and JSON configuration export/import.
+- Generate seeded connected layouts without enumerating combinations; validate grid dimensions and reachability.
+- Mark the local 3x3 cell-status observation with a red dashed boundary.
+- Improve dock, robot, dirt symbols, legend contrast, and rollout metrics.
+- Add grid coordinates, full action names, explicit controller labels, and separate dirty-cell/count-level metrics.
 - Match BlueSky-Gym's envs/common, utils, wrappers, and scripts/common layout.
 - Define unchanged benchmark defaults in Python instead of a config directory.
 - Add seeded RecordVideo rollouts and MP4-to-GIF previews.

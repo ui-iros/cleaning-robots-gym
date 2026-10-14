@@ -27,6 +27,7 @@ def record_rollouts(
     output_dir = Path(output_dir).resolve()
     cleaning_robots_gym.register_envs()
     env = gym.make("CleaningRobots-v0", render_mode="rgb_array")
+    env.unwrapped.render_source = f"{algorithm.upper()} policy" if model_path is not None else "Random policy"
     model = None
     if model_path is not None:
         from stable_baselines3 import A2C, DQN, PPO, SAC

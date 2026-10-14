@@ -1,6 +1,8 @@
 """Check the installed environment; run with python -I to avoid checkout imports."""
 
 import argparse
+import subprocess
+import sys
 from importlib.metadata import version
 from pathlib import Path
 import tempfile
@@ -39,6 +41,27 @@ def check_installation(video: bool = False) -> None:
         first.close()
         second.close()
 
+    # Battery depletion relocates within the continuing task; it does not reset it.
+    env = gym.make(cleaning_robots_gym.ENV_ID)
+    try:
+        env.reset(seed=12345)
+        base = env.unwrapped
+        initial = base._current_state
+        away = next(cell for cell in base.traversable_cells if cell != base.dock_pos)
+        base._current_state = base._make_state(away, 1, initial.dirt, initial.obstacles)
+        _, _, terminated, truncated, info = env.step(4)
+        assert info["battery_depleted"] and info["manual_reset"]
+        assert info["at_dock"] and info["battery"] == 0
+        assert not terminated and not truncated and base._step_count == 1
+
+        env.reset(seed=12345)
+        for step in range(500):
+            _, _, terminated, truncated, _ = env.step(6)
+            assert not terminated
+            assert truncated == (step == 499)
+    finally:
+        env.close()
+
     if video:
         from gymnasium.wrappers import RecordVideo
 
@@ -61,6 +84,10 @@ def check_installation(video: bool = False) -> None:
 
     print(f"Installed cleaning-robots-gym {version('cleaning-robots-gym')} checks passed")
     print(f"Imported from {cleaning_robots_gym.__file__}")
+    subprocess.run(
+        [sys.executable, "-I", "-m", "cleaning_robots_gym", "--render-mode", "none", "--steps", "1"],
+        check=True,
+    )
 
 
 if __name__ == "__main__":

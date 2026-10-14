@@ -44,6 +44,7 @@ jobs:
           .release-venv/bin/python -m pip install --upgrade pip
           .release-venv/bin/python -m pip install "$(find dist -name '*.whl')[video]"
           .release-venv/bin/python -I scripts/check_installation.py --video
+          .release-venv/bin/python -I -m unittest discover -s tests -v
       - uses: actions/upload-artifact@v4
         with:
           name: distributions

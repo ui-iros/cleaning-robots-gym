@@ -1,7 +1,8 @@
 # Cleaning Robots Gym
 
-Gymnasium-compatible reinforcement-learning environment for the cleaning-robot
-MDP described in the paper preprint.
+A reinforcement-learning environment built on The Farama Foundation's
+[Gymnasium](https://github.com/Farama-Foundation/Gymnasium) for cleaning-robot
+research.
 
 Developed by the IROS Lab team, Faculty of Computer Science (Fasilkom),
 Universitas Indonesia. The project is currently in alpha development.
@@ -33,7 +34,7 @@ python -m pip install --pre "cleaning-robots-gym[research]"
 ### Isolated Environment
 
 Use a virtual environment to keep this project's dependencies separate from
-other tools such as Kaggle Environments. On Windows PowerShell:
+other applications. On Windows PowerShell:
 
 ```powershell
 py -3.10 -m venv .venv
@@ -59,24 +60,16 @@ cd cleaning-robots-gym
 python -m pip install -e ".[research]"
 ```
 
-The next release, `0.1.0a2`, limits Gymnasium to `>=0.29.1,<1.3.0`, matching the
-supported range of Stable-Baselines3 2.7. Video and research extras require
-Gymnasium 1.2.x and MoviePy 2.1.1 or newer. Until that release is uploaded, PyPI
-continues to provide `0.1.0a1`; install from source to use these dependency fixes.
+For the viewer and video tools only, `python -m pip install -e ".[video]"`
+is sufficient. Use the same interpreter for installation and execution:
 
-### Existing Kaggle Installation
-
-`kaggle-environments==1.25.9` requires `gymnasium==1.2.0`. When intentionally
-sharing its Python environment, request both constraints together:
-
-```bash
-python -m pip install --pre cleaning-robots-gym "gymnasium==1.2.0"
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[video]"
+.\.venv\Scripts\python.exe -m cleaning_robots_gym --render-mode human
 ```
 
-This addresses the Gymnasium version conflict. Missing dependencies reported for
-`kaggle-environments` belong to that installation and are not dependencies of
-Cleaning Robots Gym. A separate virtual environment avoids inheriting those
-missing-dependency warnings.
+Use `python -m cleaning_robots_gym` to launch the environment viewer.
+Source checkouts may include changes not yet available in the PyPI release.
 
 ## Repository Structure
 
@@ -103,6 +96,7 @@ cleaning-robots-gym/
 The layout follows the package/scripts/docs separation used by BlueSky-Gym.
 Only the environment package is installed into the wheel. Research scripts and
 generated experiment outputs are maintained separately.
+The package includes the interactive viewer; trained checkpoints are not bundled.
 Historical results already tracked in Git are retained under `logs/`; new,
 untracked experiment outputs are ignored.
 
@@ -118,6 +112,17 @@ python scripts/plot_comparison.py
 See [scripts/README.md](scripts/README.md) and [docs/experiments.md](docs/experiments.md).
 
 ## Usage
+
+| Property | Value |
+| --- | --- |
+| Action Space | `Discrete(7)` |
+| Observation Space | `Box(low, high, (14,), float32)` |
+| Create | `gymnasium.make("CleaningRobots-v0")` |
+
+For the default benchmark, `low = [0] * 12 + [-3, -3]` and
+`high = [7, 7, 100] + [5] * 9 + [3, 3]`. These bounds describe the
+observation container, not a claim that every component varies continuously.
+Import `cleaning_robots_gym` before creating the environment to register its ID.
 
 The package follows the same usage pattern as third-party Gymnasium libraries:
 
@@ -136,10 +141,99 @@ while not (terminated or truncated):
 env.close()
 ```
 
-`CleaningRobots-v0` uses parameters in `cleaning_robots_gym/envs/common/defaults.py`,
-the single 7x7 journal configuration previously kept as `config_2.yaml`.
+Rendering is optional. Leave `render_mode=None` (the default) for training
+without visualization. Use `render_mode="human"` for an interactive viewer,
+`render_mode="rgb_array"` for image/video export, or `render_mode="ansi"`
+for text output. Graphical rendering requires the corresponding optional
+dependencies; training without visualization does not require a display.
+
+### Interactive Viewer
+
+The packaged viewer is included starting with `0.1.0a2` (not yet published).
+After that release is available, no clone is needed:
+
+```bash
+python -m pip install --upgrade --pre "cleaning-robots-gym[render]"
+python -m cleaning_robots_gym
+```
+
+For this source checkout, run `python -m pip install -e ".[render]"` first.
+The equivalent commands `cleaning-robots-viewer` and
+`python -m cleaning_robots_gym --viewer` also launch the viewer.
+`python scripts/viewer.py` remains a source-checkout compatibility entry point.
+
+The viewer includes Play/Pause, single-step execution, seeded Reset, action
+selection, playback speed, and PNG export. The red dashed boundary marks the
+robot's local 3x3 cell-status observation, including its own cell. At grid edges,
+only the in-grid portion is outlined; out-of-grid neighbors are encoded as
+blocked. The full map remains visible for analysis, not as additional policy
+input. All renderers use the same cell symbols and legend.
+
+Row numbers appear on the left and column numbers above the map.
+`Dirty cells` counts cells whose dirt level is greater than zero;
+`Total dirt level` sums their dirt levels. The controller label distinguishes
+random actions, a loaded policy, and manual control. Directions are displayed
+as North, South, East, and West rather than single-letter abbreviations.
+
+To inspect a saved policy, install `.[research]` and supply its checkpoint:
+
+```bash
+python -m cleaning_robots_gym --viewer --algorithm ppo --model_path path/to/ppo_policy.zip
+```
+
+Without a checkpoint, Policy mode samples random actions; it is not a trained
+policy. The Tkinter controls display the shared Pygame RGB renderer, so PNGs
+and `RecordVideo` exports retain the same visual definitions. Tkinter must be
+available in the Python installation (`python -m tkinter` checks availability).
+
+### Grid and Layout Configuration
+
+The viewer provides Journal benchmark, Random layout, and Custom layout.
+The interactive size range is 2x2 to 20x20. Set dimensions, obstacle count
+(random mode), and seed, then use Apply & reset. In Custom layout, Edit layout
+opens a cell editor with obstacle, dock, and erase tools. Layouts with unreachable
+free cells, invalid coordinates, or obstacles on the dock are rejected.
+Save config and Load config exchange JSON files containing the full environment
+configuration and seed. Selecting a draft mode or editing cells does not mutate
+the active simulation until applied. Applying a layout starts a new rollout.
+
+Random layouts use seeded sampling with a connected-region fallback for dense
+maps, not uniform sampling over all connected layouts. Reset with the same seed
+reproduces the layout; change the seed and apply for another layout. Obstacles
+remain fixed during each rollout. For library use:
+
+```python
+env = gym.make("CleaningRobots-v0", config={
+    "grid_rows": 10,
+    "grid_cols": 12,
+    "obstacle": {"mode": "random", "count": 15},
+})
+obs, info = env.reset(seed=42)
+env.close()
+```
+
+For a fixed custom map, use `mode="fixed"`, a matching `count`, and a
+`positions` list of `[row, column]` pairs; `dock_position` is configurable too.
+Explicit candidate maps remain supported via `mode="sampled"` and `layouts`.
+Random maps are generated directly rather than enumerating every combination.
+
+The default journal configuration is unchanged. Custom dimensions/layouts are
+different task instances, not replacements for the paper's frozen benchmark.
+A checkpoint trained on the benchmark is not guaranteed to generalize to them:
+coordinate normalization, navigation distances, and battery requirements change.
+Grid layout belongs to the simulator state; the local observation is not a full
+map. Describe any randomized-layout distribution explicitly in research reports.
+
+`CleaningRobots-v0` uses the 7x7 benchmark parameters defined in
+`cleaning_robots_gym/envs/common/defaults.py`.
 Like BlueSky-Gym, benchmark defaults live in environment source code. External
 YAML configurations can still be passed explicitly using `config_path`.
+
+The Gymnasium interface provides an entry point for reinforcement-learning
+frameworks such as [Stable-Baselines3](https://stable-baselines3.readthedocs.io/en/master/)
+and [RLlib](https://docs.ray.io/en/latest/rllib/index.html).
+The included training scripts use Stable-Baselines3; an RLlib training pipeline
+is not included.
 
 With the `[research]` extra, train directly using Stable-Baselines3:
 
@@ -203,11 +297,16 @@ training, install `[research]` and provide a saved model:
 python scripts/record_video.py --algorithm ppo --model_path logs/multiseed_v2/ppo/seed_12345/ppo_v2_policy.zip --output_dir logs/videos/ppo --gif docs/media/ppo-v0.gif
 ```
 
+## Web Simulation
+
+The companion web-simulation repository is available at
+[Cleaning Robots Web](https://github.com/ui-iros/cleaning-robots-web).
+The Python viewer and Gymnasium `RecordVideo` examples above run directly
+from this environment package and do not require the web application.
+
 ## License and Releases
 
 The code is licensed under the [MIT License](https://github.com/ui-iros/cleaning-robots-gym/blob/main/LICENSE).
-Copyright is attributed to Cleaning Robots Gym contributors; the lab affiliation
-above does not establish institutional ownership of every contribution.
 
 See [the release guide](https://github.com/ui-iros/cleaning-robots-gym/blob/main/docs/releasing.md)
 for TestPyPI, Trusted Publishing, version updates, and the journal release checklist.

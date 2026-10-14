@@ -15,6 +15,10 @@ def check_distribution(dist: Path) -> None:
     with zipfile.ZipFile(wheels[0]) as archive:
         names = archive.namelist()
         assert config in names, "Wheel is missing the environment configuration"
+        assert "cleaning_robots_gym/viewer.py" in names, "Wheel is missing the interactive viewer"
+        assert "cleaning_robots_gym/utils/layouts.py" in names
+        entry_name = next(name for name in names if name.endswith(".dist-info/entry_points.txt"))
+        assert "cleaning-robots-viewer = cleaning_robots_gym.viewer:main" in archive.read(entry_name).decode()
         assert any(name.endswith("/licenses/LICENSE") for name in names)
         metadata_name = next(name for name in names if name.endswith(".dist-info/METADATA"))
         metadata = BytesParser().parsebytes(archive.read(metadata_name))
@@ -29,6 +33,7 @@ def check_distribution(dist: Path) -> None:
         assert f"{root}/LICENSE" in names
         assert f"{root}/scripts/train.py" in names
         assert not any("/logs/" in name or "/__pycache__/" in name for name in names)
+        assert not any("/docs/paper/" in name or "meeting_followup" in name for name in names)
     print(f"Release archives OK: {metadata['Name']} {metadata['Version']}")
 
 
