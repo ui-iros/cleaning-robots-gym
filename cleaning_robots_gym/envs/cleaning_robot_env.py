@@ -140,11 +140,7 @@ class CleaningRobotEnv(gym.Env):
         # self.rho = np.zeros_like(self.rho)
 
         reward_cfg = self.config.get("rewards", {})
-        self.step_cost = float(reward_cfg.get("step_cost", 1.0))
         self.move_cost = float(reward_cfg.get("move_cost", 1.0))
-        self.slip_penalty = float(reward_cfg.get("slip_penalty", 2.0))
-        self.bump_penalty = float(reward_cfg.get("bump_penalty", 5.0))
-        self.idle_penalty = float(reward_cfg.get("idle_penalty", 2.0))
         self.clean_cost = float(reward_cfg.get("clean_cost", 2.0))
         self.waste_penalty = float(reward_cfg.get("waste_penalty", 4.0))
         self.dock_clean_penalty = float(reward_cfg.get("dock_clean_penalty", 8.0))
@@ -157,9 +153,9 @@ class CleaningRobotEnv(gym.Env):
             3: float(reward_cfg.get("alpha_3", 16.0)),
         }
         self.charge_reward_scale = float(reward_cfg.get("alpha_charge", 0.8))
-        self.return_weight = float(reward_cfg.get("lambda_return", 2.0))
         self.low_battery_threshold = int(reward_cfg.get("low_battery_threshold", 25))
-        self.reset_penalty = float(reward_cfg.get("reset_penalty", 300.0))
+        self.reloc_penalty = float(reward_cfg.get("reloc_penalty", reward_cfg.get("reset_penalty", 300.0)))
+        self.terminate_on_clean = bool(self.config.get("terminate_on_clean", False))
 
         q_cfg = self.config.get("initial_dirt_probs")
         if q_cfg:
@@ -357,7 +353,10 @@ class CleaningRobotEnv(gym.Env):
             obstacles = self.possible_obstacle_sets[int(self.np_random.integers(0, len(self.possible_obstacle_sets)))]
         self._set_episode_obstacles(obstacles)
 
-        battery = int(self.np_random.integers(0, self.battery_capacity + 1))
+        if "initial_battery" in self.config:
+            battery = int(np.clip(self.config["initial_battery"], 0, self.battery_capacity))
+        else:
+            battery = int(self.np_random.integers(0, self.battery_capacity + 1))
         dirt = [0] * len(self.cells)
         for cell in self.variable_cells:
             dirt[self.cell_to_idx[cell]] = int(self.np_random.choice([0, 1, 2, 3], p=self.initial_dirt_probs))
@@ -404,7 +403,11 @@ class CleaningRobotEnv(gym.Env):
         self._last_move_case = move_case
         self._last_collision_pos = collision_pos
 
-        terminated = next_state.is_failure
+        terminated = next_state.is_failure or (
+            self.terminate_on_clean
+            and not next_state.is_failure
+            and sum(next_state.dirt) == 0
+        )
         truncated = self._step_count >= self._max_steps
         info = {
             "requested_action": action_name,
@@ -600,16 +603,12 @@ class CleaningRobotEnv(gym.Env):
         old_distance: int,
         manual_reset: bool = False,
     ) -> float:
-        reward = -self.step_cost
+        reward = 0.0
 
         if action in self.MOVE_ACTIONS:
             reward -= self.move_cost
-            if move_case == "slip":
-                reward -= self.slip_penalty
-            elif move_case == "bump":
-                reward -= self.bump_penalty
         elif action == "Stay":
-            reward -= self.idle_penalty
+            pass
         elif action == "Clean":
             current_status = self._cell_status(state.robot_pos, state)
             if current_status == self.STATUS_DOCK:
@@ -631,9 +630,7 @@ class CleaningRobotEnv(gym.Env):
                 reward -= self.charge_cost + self.away_charge_penalty
 
         if manual_reset or next_state.is_failure:
-            reward -= self.reset_penalty
-        elif state.battery <= self.low_battery_threshold:
-            reward += self.return_weight * (old_distance - self._dock_distance_score(next_state.robot_pos))
+            reward -= self.reloc_penalty
 
         return float(reward)
 
@@ -738,12 +735,15 @@ class CleaningRobotEnv(gym.Env):
             "dock_line": (34, 113, 74),
             "robot": (38, 46, 56),
             "robot_dark": (12, 18, 25),
-            "dry": (147, 101, 10),
-            "dry_bg": (252, 226, 147),
-            "wet": (25, 112, 174),
-            "wet_bg": (197, 228, 249),
-            "sticky": (166, 77, 35),
-            "sticky_bg": (248, 210, 183),
+            # Reversed magma samples: low dirt is yellow and the highest level is
+            # purple.  A soft matching cell tint preserves the map's colour at a
+            # glance, while dot density conveys the discrete level.
+            "dirt_1": (220, 166, 26),
+            "dirt_1_bg": (253, 239, 177),
+            "dirt_2": (190, 64, 105),
+            "dirt_2_bg": (247, 209, 224),
+            "dirt_3": (81, 18, 124),
+            "dirt_3_bg": (224, 204, 239),
             "clean": (255, 255, 255),
             "obstacle": (67, 73, 80),
             "obstacle_dot": (71, 85, 105),
@@ -755,7 +755,9 @@ class CleaningRobotEnv(gym.Env):
             "danger": (220, 38, 38),
             "accent": (43, 100, 179),
             "accent_soft": (228, 239, 253),
-            "observation": (201, 49, 63),
+            # Blue denotes an information boundary rather than map state, so it
+            # does not compete with the yellow-to-purple dirt scale.
+            "observation": (45, 105, 170),
         }
 
         def draw_shadow(rect, radius=14, offset=(0, 4), alpha=30):
@@ -939,35 +941,68 @@ class CleaningRobotEnv(gym.Env):
             elif kind == "obstacle":
                 draw_obstacle(rect)
             else:
-                draw_dirt(rect, {"clean": 0, "dry": 1, "wet": 2, "sticky": 3}[kind])
+                draw_dirt(rect, {"clean": 0, "dirt_1": 1, "dirt_2": 2, "dirt_3": 3}[kind])
             if kind != "dock":
                 pygame.draw.rect(surface, colors["grid"], rect, width=1, border_radius=scaled(10, rect, 3))
 
+        def draw_dirt_tint(rect, end_color, radius):
+            """Subtle white-to-Magma tint, clipped to the rounded grid cell."""
+            gradient = pygame.Surface(rect.size, pygame.SRCALPHA)
+            start_color = (255, 255, 255)
+            for y in range(rect.height):
+                amount = y / max(rect.height - 1, 1)
+                color = tuple(round(a + (b - a) * amount) for a, b in zip(start_color, end_color))
+                pygame.draw.line(gradient, color, (0, y), (rect.width, y))
+            mask = pygame.Surface(rect.size, pygame.SRCALPHA)
+            pygame.draw.rect(mask, (255, 255, 255, 255), mask.get_rect(), border_radius=radius)
+            gradient.blit(mask, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
+            surface.blit(gradient, rect.topleft)
+
         def draw_dirt(rect, level):
             radius = scaled(10, rect, 3)
-            cx, cy = rect.center
-            if level == 1:
-                pygame.draw.rect(surface, colors["dry_bg"], rect, border_radius=radius)
-                for px, py, dot in [(0.30, 0.38, 6), (0.55, 0.30, 4), (0.67, 0.55, 5), (0.43, 0.66, 3)]:
-                    pygame.draw.circle(
-                        surface,
-                        colors["dry"],
-                        (rect.left + int(rect.width * px), rect.top + int(rect.height * py)),
-                        scaled(dot, rect),
-                    )
-            elif level == 2:
-                pygame.draw.rect(surface, colors["wet_bg"], rect, border_radius=radius)
-                drop = [(0, -15), (-12, 4), (0, 17), (12, 4)]
-                pygame.draw.polygon(surface, colors["wet"], [(cx + offset(dx, rect), cy + offset(dy, rect)) for dx, dy in drop])
-                pygame.draw.circle(surface, colors["wet"], (cx, cy + offset(5, rect)), scaled(12, rect))
-                pygame.draw.circle(surface, (255, 255, 255), (cx - offset(4, rect), cy + offset(1, rect)), scaled(3, rect))
-            elif level == 3:
-                pygame.draw.rect(surface, colors["sticky_bg"], rect, border_radius=radius)
-                blob = [(-15, -5), (-6, -17), (12, -12), (17, 4), (5, 16), (-14, 11)]
-                pygame.draw.polygon(surface, colors["sticky"], [(cx + offset(dx, rect), cy + offset(dy, rect)) for dx, dy in blob])
-                pygame.draw.circle(surface, (255, 255, 255), (cx + offset(4, rect), cy - offset(4, rect)), scaled(3, rect))
-            else:
+            if level == 0:
                 pygame.draw.rect(surface, colors["tile"], rect, border_radius=radius)
+            else:
+                draw_dirt_tint(rect, colors[f"dirt_{level}_bg"], radius)
+            if level == 0:
+                return
+
+            # Central dot clusters keep the board quiet while making the amount of
+            # dirt immediately comparable between cells.  The pattern is fixed so
+            # screenshots and recorded videos are reproducible.
+            dots = (
+                [(-12, -8), (10, -12), (-3, 9)],
+                [
+                    (-14, -13), (5, -15), (15, -4), (-8, -2), (-16, 10),
+                    (7, 13),
+                ],
+                [
+                    (-16, -15), (-3, -17), (11, -13), (-11, -6), (4, -3),
+                    (18, 1), (-18, 8), (-5, 10), (9, 12), (1, 19),
+                ],
+            )[level - 1]
+            dot_color = colors[f"dirt_{level}"]
+            dot_radius = scaled(3 if level == 1 else 4, rect, 2)
+            cx, cy = rect.center
+            for dx, dy in dots:
+                pygame.draw.circle(
+                    surface,
+                    dot_color,
+                    (cx + offset(dx, rect), cy + offset(dy, rect)),
+                    dot_radius,
+                )
+
+        def draw_dirt_scale(rect):
+            """Draw the clean-to-dirty key used by the map and its legend."""
+            stops = [(255, 255, 255), colors["dirt_1"], colors["dirt_2"], colors["dirt_3"]]
+            for x in range(rect.width):
+                position = x / max(rect.width - 1, 1) * (len(stops) - 1)
+                left_index = min(int(position), len(stops) - 2)
+                blend = position - left_index
+                left, right = stops[left_index], stops[left_index + 1]
+                color = tuple(round(a + (b - a) * blend) for a, b in zip(left, right))
+                pygame.draw.line(surface, color, (rect.left + x, rect.top), (rect.left + x, rect.bottom - 1))
+            pygame.draw.rect(surface, colors["grid"], rect, width=1, border_radius=4)
 
         def draw_tile(pos, rect):
             pygame.draw.rect(surface, (214, 223, 235), rect.move(1, 2), border_radius=11)
@@ -984,8 +1019,10 @@ class CleaningRobotEnv(gym.Env):
                 level = int(state.dirt[self.cell_to_idx[pos]])
                 draw_dirt(inner, level)
             if (pos[0] - state.robot_pos[0], pos[1] - state.robot_pos[1]) in self.LOCAL_OFFSETS:
+                # A light information tint keeps the 3x3 field visible without
+                # obscuring the dirt-scale colours underneath it.
                 tint = pygame.Surface(inner.size, pygame.SRCALPHA)
-                tint.fill((*colors["observation"], 16))
+                tint.fill((*colors["observation"], 14))
                 surface.blit(tint, inner.topleft)
             pygame.draw.rect(surface, colors["grid"], rect, width=1, border_radius=11)
             robot_is_interpolating = (
@@ -1089,7 +1126,7 @@ class CleaningRobotEnv(gym.Env):
         view_rect = cell_rect(visible[0]).copy()
         for pos in visible[1:]:
             view_rect.union_ip(cell_rect(pos))
-        draw_dashed_rect(view_rect.inflate(-4, -4), colors["observation"])
+        draw_dashed_rect(view_rect.inflate(-4, -4), colors["observation"], dash=9, gap=5)
         footer_y = grid_top + grid_height + 22
         draw_dashed_rect(pygame.Rect(grid_left, footer_y, 30, 20), colors["observation"], 6, 4)
         draw_text("Local observation (3 x 3)", (grid_left + 42, footer_y + 1), colors["observation"], self._font)
@@ -1168,11 +1205,7 @@ class CleaningRobotEnv(gym.Env):
         legend_items = [
             ("Charging dock", "dock"),
             ("Robot", "robot"),
-            ("Dry dirt (1)", "dry"),
-            ("Clean", "clean"),
-            ("Wet dirt (2)", "wet"),
             ("Obstacle", "obstacle"),
-            ("Sticky dirt (3)", "sticky"),
         ]
         legend_col_width = (side_panel_width - 54) // 2
         for index, (label, kind) in enumerate(legend_items):
@@ -1183,6 +1216,32 @@ class CleaningRobotEnv(gym.Env):
             icon_rect = pygame.Rect(item_x, item_y - 9, 38, 38)
             draw_legend_marker(icon_rect, kind)
             draw_text(label, (item_x + 44, item_y + 1), colors["text"], max_width=legend_col_width - 48)
+
+        dirt_key_y = y + 100
+        key_left = panel.left + 18
+        key_width = side_panel_width - 36
+        draw_text("Dirt level increases", (key_left, dirt_key_y), colors["muted"])
+        arrow_start = key_left
+        arrow_end = key_left + key_width
+        arrow_y = dirt_key_y + 22
+        pygame.draw.line(surface, colors["muted"], (arrow_start, arrow_y), (arrow_end, arrow_y), width=2)
+        pygame.draw.polygon(
+            surface,
+            colors["muted"],
+            [(arrow_end, arrow_y), (arrow_end - 7, arrow_y - 5), (arrow_end - 7, arrow_y + 5)],
+        )
+        dirt_scale_rect = pygame.Rect(key_left, dirt_key_y + 32, key_width, 16)
+        draw_dirt_scale(dirt_scale_rect)
+        dirt_labels = ["Clean", "Dirt level 1", "2", "3"]
+        label_width = key_width / len(dirt_labels)
+        for index, label in enumerate(dirt_labels):
+            label_rect = pygame.Rect(
+                key_left + round(index * label_width),
+                dirt_scale_rect.bottom + 5,
+                round((index + 1) * label_width) - round(index * label_width),
+                18,
+            )
+            draw_centered_text(label, label_rect, colors["muted"], self._small_font)
 
         status_y = panel.bottom - 76
         draw_text("Controller", (panel.left + 18, status_y), colors["muted"])

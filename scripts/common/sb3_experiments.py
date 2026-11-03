@@ -86,8 +86,9 @@ def make_v0_env(
     reward_clip: Optional[float] = None,
     continuous_actions: bool = False,
     render_mode: Optional[str] = None,
+    env_config: Optional[Dict[str, Any]] = None,
 ) -> gym.Env:
-    base_env = gym.make(ENV_ID, render_mode=render_mode)
+    base_env = gym.make(ENV_ID, render_mode=render_mode, config=env_config)
     wrapped: gym.Env = NormalizedBoxObservation(base_env)
     if reward_clip is not None:
         wrapped = ClippedReward(wrapped, reward_clip)
@@ -104,12 +105,14 @@ def make_v2_env(
     reward_clip: Optional[float] = None,
     continuous_actions: bool = False,
     render_mode: Optional[str] = None,
+    env_config: Optional[Dict[str, Any]] = None,
 ) -> gym.Env:
     return make_v0_env(
         seed=seed,
         reward_clip=reward_clip,
         continuous_actions=continuous_actions,
         render_mode=render_mode,
+        env_config=env_config,
     )
 
 
@@ -119,8 +122,9 @@ def evaluate_model(
     steps_per_episode: int,
     seed: int,
     continuous_actions: bool = False,
+    env_config: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    eval_env = make_v0_env(seed=seed, reward_clip=None, continuous_actions=continuous_actions)
+    eval_env = make_v0_env(seed=seed, reward_clip=None, continuous_actions=continuous_actions, env_config=env_config)
     rewards: List[float] = []
     steps: List[int] = []
 
@@ -215,7 +219,8 @@ def run_sb3_experiment(
 
     seed = int(getattr(config, "seed", 12345))
     reward_clip = getattr(config, "reward_clip", None)
-    train_env = make_v0_env(seed=seed, reward_clip=reward_clip, continuous_actions=continuous_actions)
+    env_config = getattr(config, "env_config", None)
+    train_env = make_v0_env(seed=seed, reward_clip=reward_clip, continuous_actions=continuous_actions, env_config=env_config)
     total_timesteps = int(num_episodes * steps_per_episode)
     callback = EpisodeRewardCallback(
         algorithm_name=algorithm_name,
@@ -249,6 +254,7 @@ def run_sb3_experiment(
         steps_per_episode=steps_per_episode,
         seed=seed + 10_000,
         continuous_actions=continuous_actions,
+        env_config=env_config,
     )
     eval_time_seconds = time.perf_counter() - eval_start_time
     total_time_seconds = time.perf_counter() - total_start_time

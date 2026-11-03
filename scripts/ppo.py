@@ -29,6 +29,7 @@ class PPOConfig:
     gradient_clip_norm: float = 1.0
     reward_clip: Optional[float] = 10.0
     seed: int = 12345
+    env_config: Optional[Dict] = None
 
 
 def generate_ppo_plots(results: Dict, output_dir: str | Path = DEFAULT_PPO_OUTPUT_DIR, show: bool = False) -> Path:

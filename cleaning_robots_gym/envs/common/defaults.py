@@ -17,11 +17,7 @@ JOURNAL_CONFIG = {
     "random_seed": 12345,
     "initial_dirt_probs": {"q0": 0.70, "q1": 0.20, "q2": 0.08, "q3": 0.02},
     "rewards": {
-        "step_cost": 1.0,
         "move_cost": 1.0,
-        "slip_penalty": 2.0,
-        "bump_penalty": 5.0,
-        "idle_penalty": 2.0,
         "clean_cost": 2.0,
         "waste_penalty": 4.0,
         "dock_clean_penalty": 8.0,
@@ -32,8 +28,7 @@ JOURNAL_CONFIG = {
         "alpha_2": 40.0,
         "alpha_3": 50.0,
         "alpha_charge": 0.8,
-        "lambda_return": 2.0,
         "low_battery_threshold": 25,
-        "reset_penalty": 600.0,
+        "reloc_penalty": 600.0,
     },
 }
