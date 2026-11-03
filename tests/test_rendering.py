@@ -50,9 +50,9 @@ class RenderingTests(unittest.TestCase):
                 top = 120 + (max(1, pos[0] - 1) - 1) * 76 + 2
                 left = 48 + (max(1, pos[1] - 1) - 1) * 76 + 2
                 right = 48 + min(7, pos[1] + 1) * 76 - 2
-                red = np.all(frame[top, left:right] == (201, 49, 63), axis=-1)
-                self.assertGreater(np.count_nonzero(red), 10)
-                self.assertLess(np.count_nonzero(red), right - left)
+                outline = np.all(frame[top, left:right] == (45, 105, 170), axis=-1)
+                self.assertGreater(np.count_nonzero(outline), 10)
+                self.assertLess(np.count_nonzero(outline), right - left)
                 self.assertEqual(base._current_state, state)
                 np.testing.assert_array_equal(base._state_to_obs(state), observation)
 

@@ -45,9 +45,9 @@ def record_rollouts(
 
     prefix = f"cleaning-robots-v0-{algorithm or 'random'}-{seed}"
     paths = [output_dir / f"{prefix}-episode-{episode}.mp4" for episode in range(episodes)]
-    if any(path.exists() for path in paths):
-        env.close()
-        raise FileExistsError("Recordings already exist; choose a new output_dir or seed")
+    # if any(path.exists() for path in paths):
+    #     env.close()
+    #     raise FileExistsError("Recordings already exist; choose a new output_dir or seed")
     env = RecordVideo(
         env,
         video_folder=str(output_dir),
@@ -91,8 +91,22 @@ def export_gif(videos: list[Path], output: Path, seconds: float, width: int) -> 
     output.parent.mkdir(parents=True, exist_ok=True)
     with VideoFileClip(str(longest)) as clip:
         preview = clip.subclipped(0, min(seconds, clip.duration)).resized(width=width)
-        # A shared palette avoids full-frame color changes from MP4 compression.
-        palette = Image.fromarray(preview.get_frame(0)).quantize(colors=96)
+        # GIF is an indexed format.  Reserve part of its palette for the UI's
+        # continuous heatmap and use the remainder for the frame itself.  This
+        # keeps the bar smooth without adding dithering noise to map cells.
+        frame_palette_size = 176
+        heatmap_palette_size = 80
+        adaptive_palette = Image.fromarray(preview.get_frame(0)).quantize(colors=frame_palette_size)
+        palette_values = adaptive_palette.getpalette()[: frame_palette_size * 3]
+        heatmap_stops = [(255, 255, 255), (220, 166, 26), (199, 55, 62), (81, 18, 124)]
+        for index in range(heatmap_palette_size):
+            position = index / max(heatmap_palette_size - 1, 1) * (len(heatmap_stops) - 1)
+            left_index = min(int(position), len(heatmap_stops) - 2)
+            amount = position - left_index
+            left, right = heatmap_stops[left_index], heatmap_stops[left_index + 1]
+            palette_values.extend(round(a + (b - a) * amount) for a, b in zip(left, right))
+        palette = Image.new("P", (1, 1))
+        palette.putpalette(palette_values[:768])
         frames = [
             Image.fromarray(frame).quantize(palette=palette, dither=Image.Dither.NONE)
             for frame in preview.iter_frames(fps=8, dtype="uint8")

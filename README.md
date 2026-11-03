@@ -7,7 +7,7 @@ research.
 Developed by the IROS Lab team, Faculty of Computer Science (Fasilkom),
 Universitas Indonesia. The project is currently in alpha development.
 
-![CleaningRobots-v0 random-policy rollout](https://raw.githubusercontent.com/ui-iros/cleaning-robots-gym/main/docs/media/cleaning-robots-v0.gif)
+![CleaningRobots-v0 random-policy rollout](docs/media/cleaning-robots-v0.gif)
 
 A seeded random-policy rollout recorded with Gymnasium `RecordVideo`.
 
@@ -160,7 +160,6 @@ python -m cleaning_robots_gym
 For this source checkout, run `python -m pip install -e ".[render]"` first.
 The equivalent commands `cleaning-robots-viewer` and
 `python -m cleaning_robots_gym --viewer` also launch the viewer.
-`python scripts/viewer.py` remains a source-checkout compatibility entry point.
 
 The viewer includes Play/Pause, single-step execution, seeded Reset, action
 selection, playback speed, and PNG export. The red dashed boundary marks the

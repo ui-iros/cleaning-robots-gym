@@ -710,8 +710,9 @@ class CleaningRobotEnv(gym.Env):
         map_width = max(440, grid_width)
         grid_height = self.grid_rows * cell_size
         width = margin * 3 + axis_gutter + map_width + side_panel_width
-        # Reserve space for the map footer and the four-row legend.
-        panel_height = 680
+        # Keep clear breathing room between the two-line dirt scale labels and
+        # the controller status at the bottom of the side panel.
+        panel_height = 720
         height = margin * 2 + header_height + axis_gutter + max(grid_height + 102, panel_height)
         surface = pygame.Surface((width, height), pygame.SRCALPHA)
         surface.fill((246, 247, 249))
@@ -739,11 +740,11 @@ class CleaningRobotEnv(gym.Env):
             # purple.  A soft matching cell tint preserves the map's colour at a
             # glance, while dot density conveys the discrete level.
             "dirt_1": (220, 166, 26),
-            "dirt_1_bg": (253, 239, 177),
-            "dirt_2": (190, 64, 105),
-            "dirt_2_bg": (247, 209, 224),
+            "dirt_1_bg": (247, 205, 69),
+            "dirt_2": (199, 55, 62),
+            "dirt_2_bg": (222, 78, 79),
             "dirt_3": (81, 18, 124),
-            "dirt_3_bg": (224, 204, 239),
+            "dirt_3_bg": (112, 49, 150),
             "clean": (255, 255, 255),
             "obstacle": (67, 73, 80),
             "obstacle_dot": (71, 85, 105),
@@ -946,11 +947,15 @@ class CleaningRobotEnv(gym.Env):
                 pygame.draw.rect(surface, colors["grid"], rect, width=1, border_radius=scaled(10, rect, 3))
 
         def draw_dirt_tint(rect, end_color, radius):
-            """Subtle white-to-Magma tint, clipped to the rounded grid cell."""
+            """A saturated Magma-inspired cell fill, clipped to rounded corners."""
             gradient = pygame.Surface(rect.size, pygame.SRCALPHA)
-            start_color = (255, 255, 255)
+            # Preserve enough contrast for the dots while making level differences
+            # clear from the full-map view.  The lower edge carries the true level
+            # colour, echoed again by the legend swatches.
+            start_color = tuple(round(255 - (255 - channel) * 0.42) for channel in end_color)
             for y in range(rect.height):
                 amount = y / max(rect.height - 1, 1)
+                amount = amount ** 0.85
                 color = tuple(round(a + (b - a) * amount) for a, b in zip(start_color, end_color))
                 pygame.draw.line(gradient, color, (0, y), (rect.width, y))
             mask = pygame.Surface(rect.size, pygame.SRCALPHA)
@@ -993,16 +998,20 @@ class CleaningRobotEnv(gym.Env):
                 )
 
         def draw_dirt_scale(rect):
-            """Draw the clean-to-dirty key used by the map and its legend."""
+            """Continuous heatmap with ticks at the discrete environment levels."""
             stops = [(255, 255, 255), colors["dirt_1"], colors["dirt_2"], colors["dirt_3"]]
             for x in range(rect.width):
                 position = x / max(rect.width - 1, 1) * (len(stops) - 1)
                 left_index = min(int(position), len(stops) - 2)
-                blend = position - left_index
+                amount = position - left_index
                 left, right = stops[left_index], stops[left_index + 1]
-                color = tuple(round(a + (b - a) * blend) for a, b in zip(left, right))
+                color = tuple(round(a + (b - a) * amount) for a, b in zip(left, right))
                 pygame.draw.line(surface, color, (rect.left + x, rect.top), (rect.left + x, rect.bottom - 1))
-            pygame.draw.rect(surface, colors["grid"], rect, width=1, border_radius=4)
+            pygame.draw.rect(surface, colors["grid"], rect, width=1, border_radius=5)
+            for index in range(4):
+                x = rect.left + round(index * (rect.width - 1) / 3)
+                tick_color = (255, 255, 255) if index >= 2 else colors["muted"]
+                pygame.draw.line(surface, tick_color, (x, rect.bottom - 4), (x, rect.bottom + 4), width=2)
 
         def draw_tile(pos, rect):
             pygame.draw.rect(surface, (214, 223, 235), rect.move(1, 2), border_radius=11)
@@ -1217,31 +1226,27 @@ class CleaningRobotEnv(gym.Env):
             draw_legend_marker(icon_rect, kind)
             draw_text(label, (item_x + 44, item_y + 1), colors["text"], max_width=legend_col_width - 48)
 
-        dirt_key_y = y + 100
+        dirt_key_y = y + 96
         key_left = panel.left + 18
         key_width = side_panel_width - 36
-        draw_text("Dirt level increases", (key_left, dirt_key_y), colors["muted"])
-        arrow_start = key_left
-        arrow_end = key_left + key_width
-        arrow_y = dirt_key_y + 22
-        pygame.draw.line(surface, colors["muted"], (arrow_start, arrow_y), (arrow_end, arrow_y), width=2)
-        pygame.draw.polygon(
-            surface,
-            colors["muted"],
-            [(arrow_end, arrow_y), (arrow_end - 7, arrow_y - 5), (arrow_end - 7, arrow_y + 5)],
-        )
-        dirt_scale_rect = pygame.Rect(key_left, dirt_key_y + 32, key_width, 16)
+        draw_text("Dirt intensity", (key_left, dirt_key_y), colors["text"], self._font)
+        draw_text("Darker colour + more dots = higher level", (key_left, dirt_key_y + 23), colors["muted"], max_width=key_width)
+        # Inset the heatmap so endpoint labels can be centred on their tick.
+        dirt_scale_rect = pygame.Rect(key_left + 32, dirt_key_y + 45, key_width - 64, 28)
         draw_dirt_scale(dirt_scale_rect)
-        dirt_labels = ["Clean", "Dirt level 1", "2", "3"]
-        label_width = key_width / len(dirt_labels)
-        for index, label in enumerate(dirt_labels):
+        dirt_labels = [("Clean", ""), ("Dirt level", "1"), ("Dirt level", "2"), ("Dirt level", "3")]
+        label_width = 82
+        for index, (label, level) in enumerate(dirt_labels):
+            label_center = dirt_scale_rect.left + round(index * (dirt_scale_rect.width - 1) / 3)
             label_rect = pygame.Rect(
-                key_left + round(index * label_width),
-                dirt_scale_rect.bottom + 5,
-                round((index + 1) * label_width) - round(index * label_width),
-                18,
+                label_center - label_width // 2,
+                dirt_scale_rect.bottom + 8,
+                label_width,
+                32,
             )
-            draw_centered_text(label, label_rect, colors["muted"], self._small_font)
+            if label:
+                draw_centered_text(label, pygame.Rect(label_rect.left, label_rect.top, label_rect.width, 16), colors["muted"], self._small_font)
+            draw_centered_text(level, pygame.Rect(label_rect.left, label_rect.top + 15, label_rect.width, 17), colors["text"] if label else colors["muted"], self._small_font)
 
         status_y = panel.bottom - 76
         draw_text("Controller", (panel.left + 18, status_y), colors["muted"])
