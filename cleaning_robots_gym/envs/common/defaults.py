@@ -28,6 +28,8 @@ JOURNAL_CONFIG = {
         "alpha_2": 40.0,
         "alpha_3": 50.0,
         "alpha_charge": 0.8,
+        "lambda_return": 2.0,
+        "alpha_global": 10.0,
         "low_battery_threshold": 25,
         "reloc_penalty": 600.0,
     },

@@ -100,7 +100,7 @@ def make_v0_env(
     return wrapped
 
 
-def make_v2_env(
+def make_env(
     seed: Optional[int] = None,
     reward_clip: Optional[float] = None,
     continuous_actions: bool = False,

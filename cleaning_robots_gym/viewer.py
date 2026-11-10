@@ -102,11 +102,18 @@ class LayoutEditor:
 
 
 class PolicyViewer:
-    def __init__(self, root, seed=12345, algorithm=None, model_path=None):
+    def __init__(self, root, seed=12345, algorithm=None, model_path=None, initial_config=None):
         self.root = root
         self.seed = seed
         self.algorithm = algorithm
-        self.env = gym.make("CleaningRobots-v0", render_mode="rgb_array")
+        # Preserve the checkpoint's experiment configuration when the user
+        # changes only the seed or reapplies the journal layout.
+        self.policy_config = deepcopy(initial_config) if initial_config is not None else None
+        self.env = gym.make(
+            "CleaningRobots-v0",
+            render_mode="rgb_array",
+            config=deepcopy(initial_config) if initial_config is not None else None,
+        )
         self.model = None
         self.policy_label = f"{algorithm.upper()} policy" if model_path is not None else "Random policy"
         self.sac_adapter = None
@@ -246,7 +253,7 @@ class PolicyViewer:
             mode = self.layout_mode.get()
             seed = self.seed_value.get()
             if mode == "Journal benchmark":
-                self.replace_environment(None, mode, seed)
+                self.replace_environment(deepcopy(self.policy_config), mode, seed)
                 self.rows.set(7)
                 self.cols.set(7)
                 self.obstacle_count.set(5)
@@ -264,7 +271,14 @@ class PolicyViewer:
     def replace_environment(self, config, mode, seed):
         if isinstance(seed, bool) or not isinstance(seed, Integral) or seed < 0:
             raise ValueError("Seed must be a nonnegative integer.")
-        candidate = gym.make("CleaningRobots-v0", render_mode="rgb_array", config=config)
+        # Preserve the loaded experiment dynamics when only the layout changes.
+        # Otherwise gym.make() would fill omitted fields from the default
+        # benchmark, which could silently re-enable stochastic dirt.
+        current_config = deepcopy(self.env.unwrapped.config)
+        effective_config = current_config if config is None else deepcopy(current_config)
+        if config is not None:
+            effective_config.update(deepcopy(config))
+        candidate = gym.make("CleaningRobots-v0", render_mode="rgb_array", config=effective_config)
         try:
             if self.model is not None:
                 from cleaning_robots_gym.wrappers import NormalizedBoxObservation
@@ -283,7 +297,7 @@ class PolicyViewer:
             from cleaning_robots_gym.wrappers import ContinuousToDiscreteAction
 
             self.sac_adapter = ContinuousToDiscreteAction(self.env)
-        self.config_override = deepcopy(config)
+        self.config_override = deepcopy(effective_config)
         self.applied_mode = mode
         self.env.unwrapped.render_layout = mode
         self.finished = False
@@ -434,9 +448,19 @@ def main(argv=None):
         parser.error(f"Model not found: {args.model_path}")
     if args.seed < 0:
         parser.error("--seed must be nonnegative")
+    initial_config = None
+    if args.model_path is not None:
+        result_file = args.model_path.with_name("results.json")
+        if result_file.is_file():
+            try:
+                result_data = json.loads(result_file.read_text(encoding="utf-8"))
+                if isinstance(result_data.get("config"), dict):
+                    initial_config = result_data["config"]
+            except (OSError, json.JSONDecodeError, TypeError):
+                initial_config = None
     root = tk.Tk()
     try:
-        PolicyViewer(root, args.seed, args.algorithm, args.model_path)
+        PolicyViewer(root, args.seed, args.algorithm, args.model_path, initial_config)
     except Exception:
         root.destroy()
         raise

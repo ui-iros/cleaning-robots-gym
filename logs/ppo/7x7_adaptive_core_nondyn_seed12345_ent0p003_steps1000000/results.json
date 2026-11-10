@@ -1,0 +1,368 @@
+{
+  "environment": "7x7_adaptive_core_nondyn",
+  "grid_rows": 7,
+  "grid_cols": 7,
+  "mode": "adaptive_core_nondyn",
+  "seed": 12345,
+  "timesteps": 1000000,
+  "horizon": 500,
+  "ppo_rollout_length": 1024,
+  "training_episodes_recorded": 2000,
+  "entropy_coefficient": 0.003,
+  "device": "cpu",
+  "config": {
+    "grid_rows": 7,
+    "grid_cols": 7,
+    "dirt_mode": "discrete",
+    "battery_capacity": 100,
+    "charge_amount": 5,
+    "max_steps": 500,
+    "dock_position": [
+      1,
+      1
+    ],
+    "obstacle": {
+      "mode": "fixed",
+      "count": 5,
+      "positions": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          3
+        ]
+      ]
+    },
+    "p_move": 1.0,
+    "dirt_dynamics": {
+      "rho0": 0.0,
+      "rho1": 0.0,
+      "rho2": 0.0,
+      "rho3": 0.0
+    },
+    "initial_dirt_probs": {
+      "q0": 0.7,
+      "q1": 0.2,
+      "q2": 0.08,
+      "q3": 0.02
+    },
+    "terminate_on_clean": false,
+    "rewards": {
+      "move_cost": 0.0,
+      "clean_cost": 2.0,
+      "waste_penalty": 4.0,
+      "dock_clean_penalty": 8.0,
+      "charge_cost": 1.0,
+      "full_charge_penalty": 20.0,
+      "away_charge_penalty": 50.0,
+      "alpha_1": 90.0,
+      "alpha_2": 120.0,
+      "alpha_3": 150.0,
+      "alpha_charge": 0.8,
+      "lambda_return": 10.0,
+      "alpha_global": 300.0,
+      "low_battery_threshold": 55,
+      "reloc_penalty": 600.0,
+      "unfinished_dirt_penalty": 2.0,
+      "battery_return_margin": 10.0,
+      "emergency_return_penalty": 15.0
+    },
+    "initial_battery": 100
+  },
+  "mean_reward": -283.2449612403104,
+  "mean_time_to_all_clean": 294.96666666666664,
+  "mean_clean_cell_ratio": 0.9956018518518518,
+  "success_rate": 0.6,
+  "mean_relocations": 4.0,
+  "mean_final_dirt": 0.6333333333333333,
+  "mean_clean_actions": 18.7,
+  "runtime_seconds": 958.0873401999997,
+  "episodes": [
+    {
+      "reward": -911.7674418604652,
+      "time_to_all_clean": 500,
+      "success": false,
+      "clean_cell_ratio": 0.9861111111111112,
+      "relocations": 4,
+      "clean_actions": 13,
+      "final_dirt": 2.0
+    },
+    {
+      "reward": 245.81395348837123,
+      "time_to_all_clean": 114,
+      "success": true,
+      "clean_cell_ratio": 1.0,
+      "relocations": 4,
+      "clean_actions": 24,
+      "final_dirt": 0.0
+    },
+    {
+      "reward": -687.4418604651163,
+      "time_to_all_clean": 111,
+      "success": true,
+      "clean_cell_ratio": 1.0,
+      "relocations": 4,
+      "clean_actions": 14,
+      "final_dirt": 0.0
+    },
+    {
+      "reward": -606.7906976744189,
+      "time_to_all_clean": 119,
+      "success": true,
+      "clean_cell_ratio": 1.0,
+      "relocations": 4,
+      "clean_actions": 16,
+      "final_dirt": 0.0
+    },
+    {
+      "reward": 135.48837209302246,
+      "time_to_all_clean": 125,
+      "success": true,
+      "clean_cell_ratio": 1.0,
+      "relocations": 4,
+      "clean_actions": 23,
+      "final_dirt": 0.0
+    },
+    {
+      "reward": 80.83720930232494,
+      "time_to_all_clean": 500,
+      "success": false,
+      "clean_cell_ratio": 0.9861111111111112,
+      "relocations": 4,
+      "clean_actions": 21,
+      "final_dirt": 2.0
+    },
+    {
+      "reward": -115.48837209302383,
+      "time_to_all_clean": 128,
+      "success": true,
+      "clean_cell_ratio": 1.0,
+      "relocations": 4,
+      "clean_actions": 20,
+      "final_dirt": 0.0
+    },
+    {
+      "reward": 305.8139534883712,
+      "time_to_all_clean": 217,
+      "success": true,
+      "clean_cell_ratio": 1.0,
+      "relocations": 4,
+      "clean_actions": 24,
+      "final_dirt": 0.0
+    },
+    {
+      "reward": -199.48837209302337,
+      "time_to_all_clean": 500,
+      "success": false,
+      "clean_cell_ratio": 0.9861111111111112,
+      "relocations": 4,
+      "clean_actions": 20,
+      "final_dirt": 2.0
+    },
+    {
+      "reward": -209.4883720930236,
+      "time_to_all_clean": 500,
+      "success": false,
+      "clean_cell_ratio": 0.9861111111111112,
+      "relocations": 4,
+      "clean_actions": 20,
+      "final_dirt": 2.0
+    },
+    {
+      "reward": -64.83720930232585,
+      "time_to_all_clean": 230,
+      "success": true,
+      "clean_cell_ratio": 1.0,
+      "relocations": 4,
+      "clean_actions": 22,
+      "final_dirt": 0.0
+    },
+    {
+      "reward": 736.7906976744175,
+      "time_to_all_clean": 130,
+      "success": true,
+      "clean_cell_ratio": 1.0,
+      "relocations": 4,
+      "clean_actions": 27,
+      "final_dirt": 0.0
+    },
+    {
+      "reward": -1050.4186046511627,
+      "time_to_all_clean": 500,
+      "success": false,
+      "clean_cell_ratio": 0.9930555555555556,
+      "relocations": 4,
+      "clean_actions": 11,
+      "final_dirt": 1.0
+    },
+    {
+      "reward": 315.8139534883712,
+      "time_to_all_clean": 126,
+      "success": true,
+      "clean_cell_ratio": 1.0,
+      "relocations": 4,
+      "clean_actions": 24,
+      "final_dirt": 0.0
+    },
+    {
+      "reward": -1060.093023255814,
+      "time_to_all_clean": 500,
+      "success": false,
+      "clean_cell_ratio": 0.9930555555555556,
+      "relocations": 4,
+      "clean_actions": 12,
+      "final_dirt": 1.0
+    },
+    {
+      "reward": -346.1395348837211,
+      "time_to_all_clean": 117,
+      "success": true,
+      "clean_cell_ratio": 1.0,
+      "relocations": 4,
+      "clean_actions": 18,
+      "final_dirt": 0.0
+    },
+    {
+      "reward": 23.1627906976737,
+      "time_to_all_clean": 500,
+      "success": false,
+      "clean_cell_ratio": 0.9930555555555556,
+      "relocations": 4,
+      "clean_actions": 22,
+      "final_dirt": 1.0
+    },
+    {
+      "reward": -24.162790697675064,
+      "time_to_all_clean": 500,
+      "success": false,
+      "clean_cell_ratio": 0.9861111111111112,
+      "relocations": 4,
+      "clean_actions": 21,
+      "final_dirt": 2.0
+    },
+    {
+      "reward": -1042.093023255814,
+      "time_to_all_clean": 500,
+      "success": false,
+      "clean_cell_ratio": 0.9861111111111112,
+      "relocations": 4,
+      "clean_actions": 12,
+      "final_dirt": 2.0
+    },
+    {
+      "reward": -37.162790697675064,
+      "time_to_all_clean": 500,
+      "success": false,
+      "clean_cell_ratio": 0.9930555555555556,
+      "relocations": 4,
+      "clean_actions": 21,
+      "final_dirt": 1.0
+    },
+    {
+      "reward": -970.0930232558135,
+      "time_to_all_clean": 500,
+      "success": false,
+      "clean_cell_ratio": 0.9930555555555556,
+      "relocations": 4,
+      "clean_actions": 12,
+      "final_dirt": 1.0
+    },
+    {
+      "reward": -245.81395348837202,
+      "time_to_all_clean": 222,
+      "success": true,
+      "clean_cell_ratio": 1.0,
+      "relocations": 4,
+      "clean_actions": 19,
+      "final_dirt": 0.0
+    },
+    {
+      "reward": -15.4883720930236,
+      "time_to_all_clean": 114,
+      "success": true,
+      "clean_cell_ratio": 1.0,
+      "relocations": 4,
+      "clean_actions": 20,
+      "final_dirt": 0.0
+    },
+    {
+      "reward": -315.81395348837236,
+      "time_to_all_clean": 138,
+      "success": true,
+      "clean_cell_ratio": 1.0,
+      "relocations": 4,
+      "clean_actions": 19,
+      "final_dirt": 0.0
+    },
+    {
+      "reward": 101.16279069767438,
+      "time_to_all_clean": 500,
+      "success": false,
+      "clean_cell_ratio": 0.9861111111111112,
+      "relocations": 4,
+      "clean_actions": 22,
+      "final_dirt": 2.0
+    },
+    {
+      "reward": -205.4883720930236,
+      "time_to_all_clean": 130,
+      "success": true,
+      "clean_cell_ratio": 1.0,
+      "relocations": 4,
+      "clean_actions": 20,
+      "final_dirt": 0.0
+    },
+    {
+      "reward": -777.441860465116,
+      "time_to_all_clean": 128,
+      "success": true,
+      "clean_cell_ratio": 1.0,
+      "relocations": 4,
+      "clean_actions": 14,
+      "final_dirt": 0.0
+    },
+    {
+      "reward": -543.7906976744184,
+      "time_to_all_clean": 230,
+      "success": true,
+      "clean_cell_ratio": 1.0,
+      "relocations": 4,
+      "clean_actions": 16,
+      "final_dirt": 0.0
+    },
+    {
+      "reward": -175.16279069767393,
+      "time_to_all_clean": 240,
+      "success": true,
+      "clean_cell_ratio": 1.0,
+      "relocations": 4,
+      "clean_actions": 21,
+      "final_dirt": 0.0
+    },
+    {
+      "reward": -837.7674418604649,
+      "time_to_all_clean": 230,
+      "success": true,
+      "clean_cell_ratio": 1.0,
+      "relocations": 4,
+      "clean_actions": 13,
+      "final_dirt": 0.0
+    }
+  ],
+  "training_history": "D:\\InterN\\research\\cleaning-robots-gym\\logs\\ppo\\7x7_adaptive_core_nondyn_seed12345_ent0p003_steps1000000\\training_history.json",
+  "plot": "D:\\InterN\\research\\cleaning-robots-gym\\logs\\ppo\\7x7_adaptive_core_nondyn_seed12345_ent0p003_steps1000000\\training_and_evaluation.png"
+}

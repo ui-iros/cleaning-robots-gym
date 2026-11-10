@@ -103,10 +103,10 @@ untracked experiment outputs are ignored.
 ## Experiments
 
 ```bash
-python scripts/train.py --algorithms ppo a2c --seeds 12345
-python scripts/simulate.py --algorithm ppo --num_episodes 3
-python scripts/aggregate_results.py --help
-python scripts/plot_comparison.py
+python scripts/algorithms/train.py --algorithms ppo a2c --seeds 12345
+python scripts/experiments/simulate.py --algorithm ppo --num_episodes 3
+python scripts/analysis/aggregate_results.py --help
+python scripts/analysis/plot_comparison.py
 ```
 
 See [scripts/README.md](scripts/README.md) and [docs/experiments.md](docs/experiments.md).
@@ -280,20 +280,20 @@ env.close()
 For a ready-to-run example, use:
 
 ```bash
-python scripts/record_video.py --episodes 1 --steps_per_episode 500
+python scripts/tools/record_video.py --episodes 1 --steps_per_episode 500
 ```
 
 To export MP4 episodes plus a GIF preview:
 
 ```bash
-python scripts/record_video.py --episodes 2 --steps_per_episode 120 --gif docs/media/cleaning-robots-v0.gif
+python scripts/tools/record_video.py --episodes 2 --steps_per_episode 120 --gif docs/media/cleaning-robots-v0.gif
 ```
 
 To record a trained policy with the same observation normalization used during
 training, install `[research]` and provide a saved model:
 
 ```bash
-python scripts/record_video.py --algorithm ppo --model_path logs/multiseed_v2/ppo/seed_12345/ppo_v2_policy.zip --output_dir logs/videos/ppo --gif docs/media/ppo-v0.gif
+python scripts/tools/record_video.py --algorithm ppo --model_path logs/multiseed/ppo/seed_12345/ppo_policy.zip --output_dir logs/videos/ppo --gif docs/media/ppo-v0.gif
 ```
 
 ## Web Simulation
