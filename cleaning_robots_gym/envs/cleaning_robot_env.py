@@ -248,11 +248,10 @@ class CleaningRobotEnv(gym.Env):
         local_view_size = 9
         local_low = [-2] * local_view_size if self.dirt_mode == "continuous" else [0] * local_view_size
         local_high = [self.dmax] * local_view_size if self.dirt_mode == "continuous" else [5] * local_view_size
-        # One fixed-size normalized dock-distance feature is appended below.
-        low = [0, 0, 0] + local_low + [0] + [-3, -3]
+        low = [0, 0, 0] + local_low + [-3, -3]
         # Position is represented relative to the grid dimensions so a policy
         # trained on one grid size sees the same [0, 1] range at deployment.
-        high = [1, 1, self.battery_capacity] + local_high + [1] + [3, 3]
+        high = [1, 1, self.battery_capacity] + local_high + [3, 3]
         return spaces.Box(
             low=np.array(low, dtype=np.float32),
             high=np.array(high, dtype=np.float32),
@@ -329,17 +328,11 @@ class CleaningRobotEnv(gym.Env):
 
         x, y = state.robot_pos
         z = self._adjacent_status_vector(state)
-        dock_distance = self._shortest_path_distance(state.robot_pos)
-        distance_fraction = min(
-            1.0,
-            dock_distance / max((self.grid_rows - 1) + (self.grid_cols - 1), 1),
-        )
         rd_x, rd_y = self._scaled_relative_dock_distance(state.robot_pos)
         row = (x - 1) / max(self.grid_rows - 1, 1)
         col = (y - 1) / max(self.grid_cols - 1, 1)
         return np.array(
-            [row, col, state.battery, *z,
-             distance_fraction, rd_x, rd_y],
+            [row, col, state.battery, *z, rd_x, rd_y],
             dtype=np.float32,
         )
 

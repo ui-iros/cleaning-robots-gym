@@ -32,9 +32,10 @@ The run uses PPO on a fixed 7x7 grid with dynamic dirt, entropy coefficient
 - Away-from-dock charging is penalized with `away_charge_penalty=10`.
 - Position coordinates are normalized to `[0,1]` so the observation scale does
   not depend on grid dimensions.
-- The current observation includes normalized shortest-path distance to the
-  dock. The battery-margin feature was removed to keep battery reasoning in
-  the policy rather than providing a derived shortcut.
+- The current observation follows the original 14-feature paper-style layout:
+  normalized position, battery, local 3x3 status values, and relative dock
+  direction. Derived battery-margin and shortest-path-distance features are
+  not included.
 
 ## Main results
 
