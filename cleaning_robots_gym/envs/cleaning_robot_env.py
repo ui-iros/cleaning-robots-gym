@@ -251,10 +251,10 @@ class CleaningRobotEnv(gym.Env):
         # Nine fixed-size coarse dirt-sector and two transfer-safety features
         # are appended below.
         # They summarize global dirt without exposing a grid-sized map.
-        low = [0, 0, 0] + local_low + [0] * 9 + [0, 0] + [0, -1] + [-3, -3]
+        low = [0, 0, 0] + local_low + [0] * 9 + [0, -1] + [-3, -3]
         # Position is represented relative to the grid dimensions so a policy
         # trained on one grid size sees the same [0, 1] range at deployment.
-        high = [1, 1, self.battery_capacity] + local_high + [1] * 9 + [1, 1] + [1, 1] + [3, 3]
+        high = [1, 1, self.battery_capacity] + local_high + [1] * 9 + [1, 1] + [3, 3]
         return spaces.Box(
             low=np.array(low, dtype=np.float32),
             high=np.array(high, dtype=np.float32),
@@ -332,7 +332,6 @@ class CleaningRobotEnv(gym.Env):
         x, y = state.robot_pos
         z = self._adjacent_status_vector(state)
         sectors = self._coarse_dirt_summary(state)
-        dirt_centroid = self._dirt_centroid(state)
         dock_distance = self._shortest_path_distance(state.robot_pos)
         distance_fraction = min(
             1.0,
@@ -345,7 +344,7 @@ class CleaningRobotEnv(gym.Env):
         row = (x - 1) / max(self.grid_rows - 1, 1)
         col = (y - 1) / max(self.grid_cols - 1, 1)
         return np.array(
-            [row, col, state.battery, *z, *sectors, *dirt_centroid,
+            [row, col, state.battery, *z, *sectors,
              distance_fraction, battery_margin, rd_x, rd_y],
             dtype=np.float32,
         )
@@ -371,21 +370,6 @@ class CleaningRobotEnv(gym.Env):
             level = float(state.dirt[self.cell_to_idx[(row, col)]]) / denominator
             maxima[sector_row, sector_col] = max(maxima[sector_row, sector_col], level)
         return maxima.reshape(-1).tolist()
-
-    def _dirt_centroid(self, state: State) -> List[float]:
-        """Return normalized row/column centroid of remaining dirt."""
-        weighted = np.zeros(2, dtype=np.float32)
-        total = 0.0
-        for row, col in self.variable_cells:
-            amount = max(0.0, float(state.dirt[self.cell_to_idx[(row, col)]]))
-            weighted += amount * np.array(
-                [(row - 1) / max(self.grid_rows - 1, 1),
-                 (col - 1) / max(self.grid_cols - 1, 1)], dtype=np.float32
-            )
-            total += amount
-        if total <= 0.0:
-            return [0.0, 0.0]
-        return (weighted / total).tolist()
 
     def _adjacent_status_vector(self, state: State) -> List[int]:
         x, y = state.robot_pos

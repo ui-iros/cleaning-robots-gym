@@ -33,9 +33,9 @@ The run uses PPO on a fixed 7x7 grid with dynamic dirt, entropy coefficient
 - Position coordinates are normalized to `[0,1]` so the observation scale does
   not depend on grid dimensions.
 - The observation includes a fixed 3x3 coarse dirt summary, normalized
-  shortest-path distance to the dock, battery margin relative to the return
-  distance, and a normalized dirt centroid. These features keep the vector
-  length independent of the grid size.
+  shortest-path distance to the dock and battery margin relative to the return
+  distance. These features keep the vector length independent of the grid
+  size.
 
 ## Main results
 
