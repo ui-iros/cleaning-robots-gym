@@ -32,10 +32,9 @@ The run uses PPO on a fixed 7x7 grid with dynamic dirt, entropy coefficient
 - Away-from-dock charging is penalized with `away_charge_penalty=10`.
 - Position coordinates are normalized to `[0,1]` so the observation scale does
   not depend on grid dimensions.
-- The observation includes a fixed 3x3 coarse dirt summary, normalized
-  shortest-path distance to the dock and battery margin relative to the return
-  distance. These features keep the vector length independent of the grid
-  size.
+- The current observation includes normalized shortest-path distance to the
+  dock. The battery-margin feature was removed to keep battery reasoning in
+  the policy rather than providing a derived shortcut.
 
 ## Main results
 
@@ -60,10 +59,11 @@ return paths of a 14x14 grid.
 
 The experiments showed that normalized coordinates and adaptive reward help,
 but reward tuning alone cannot guarantee zero-shot coverage of far-away cells.
-The coarse dirt and battery-distance features improved 10x10 behavior only
-partially. A future improvement should compare fixed-size global summaries,
-curriculum training, or a formally specified coverage memory rather than
-adding more ad-hoc reward bonuses.
+The coarse global dirt summary improved 10x10 behavior only partially and was
+removed from the current baseline to keep the observation aligned with the
+local-state formulation. A future improvement should compare curriculum
+training or a formally specified coverage memory rather than adding ad-hoc
+reward bonuses.
 
 ## How to continue training
 

@@ -248,13 +248,11 @@ class CleaningRobotEnv(gym.Env):
         local_view_size = 9
         local_low = [-2] * local_view_size if self.dirt_mode == "continuous" else [0] * local_view_size
         local_high = [self.dmax] * local_view_size if self.dirt_mode == "continuous" else [5] * local_view_size
-        # Nine fixed-size coarse dirt-sector and two transfer-safety features
-        # are appended below.
-        # They summarize global dirt without exposing a grid-sized map.
-        low = [0, 0, 0] + local_low + [0] * 9 + [0, -1] + [-3, -3]
+        # One fixed-size normalized dock-distance feature is appended below.
+        low = [0, 0, 0] + local_low + [0] + [-3, -3]
         # Position is represented relative to the grid dimensions so a policy
         # trained on one grid size sees the same [0, 1] range at deployment.
-        high = [1, 1, self.battery_capacity] + local_high + [1] * 9 + [1, 1] + [3, 3]
+        high = [1, 1, self.battery_capacity] + local_high + [1] + [3, 3]
         return spaces.Box(
             low=np.array(low, dtype=np.float32),
             high=np.array(high, dtype=np.float32),
@@ -331,45 +329,19 @@ class CleaningRobotEnv(gym.Env):
 
         x, y = state.robot_pos
         z = self._adjacent_status_vector(state)
-        sectors = self._coarse_dirt_summary(state)
         dock_distance = self._shortest_path_distance(state.robot_pos)
         distance_fraction = min(
             1.0,
             dock_distance / max((self.grid_rows - 1) + (self.grid_cols - 1), 1),
         )
-        battery_margin = float(
-            np.clip((state.battery - dock_distance) / max(self.battery_capacity, 1), -1.0, 1.0)
-        )
         rd_x, rd_y = self._scaled_relative_dock_distance(state.robot_pos)
         row = (x - 1) / max(self.grid_rows - 1, 1)
         col = (y - 1) / max(self.grid_cols - 1, 1)
         return np.array(
-            [row, col, state.battery, *z, *sectors,
-             distance_fraction, battery_margin, rd_x, rd_y],
+            [row, col, state.battery, *z,
+             distance_fraction, rd_x, rd_y],
             dtype=np.float32,
         )
-
-    def _coarse_dirt_summary(self, state: State) -> List[float]:
-        """Return a fixed 3x3 global dirt summary for size-agnostic transfer.
-
-        Each feature is the mean normalized dirt level in a spatial sector.
-        The feature count is independent of the grid dimensions, so a policy
-        trained on 7x7 can consume observations from larger grids without a
-        grid-sized map or an auxiliary reward term.
-        """
-        # Max dirt is more useful than an average for exploration: one dirty
-        # cell must remain visible even when its sector is mostly clean.
-        maxima = np.zeros((3, 3), dtype=np.float32)
-        denominator = max(self.dmax if self.dirt_mode == "continuous" else 3.0, 1e-9)
-        obstacle_set = set(state.obstacles)
-        for row, col in self.variable_cells:
-            if (row, col) in obstacle_set:
-                continue
-            sector_row = min(2, int((row - 1) * 3 / max(self.grid_rows, 1)))
-            sector_col = min(2, int((col - 1) * 3 / max(self.grid_cols, 1)))
-            level = float(state.dirt[self.cell_to_idx[(row, col)]]) / denominator
-            maxima[sector_row, sector_col] = max(maxima[sector_row, sector_col], level)
-        return maxima.reshape(-1).tolist()
 
     def _adjacent_status_vector(self, state: State) -> List[int]:
         x, y = state.robot_pos
