@@ -420,8 +420,14 @@ class CleaningRobotEnv(gym.Env):
             for cell in self.variable_cells:
                 dirt[self.cell_to_idx[cell]] = int(self.np_random.choice([0, 1, 2, 3], p=self.initial_dirt_probs))
 
-        self._current_state = self._make_state(self.dock_pos, battery, tuple(dirt), self.obstacles)
-        self._visited_cells = {self.dock_pos}
+        initial_pos = self.dock_pos
+        if self.config.get("initial_position") == "random":
+            start_cells = [cell for cell in self.traversable_cells if cell != self.dock_pos]
+            if not start_cells:
+                raise ValueError("Random initial position requires at least one free non-dock cell.")
+            initial_pos = start_cells[int(self.np_random.integers(0, len(start_cells)))]
+        self._current_state = self._make_state(initial_pos, battery, tuple(dirt), self.obstacles)
+        self._visited_cells = {initial_pos}
         self._step_count = 0
         self._previous_robot_pos = None
         self._previous_battery = None

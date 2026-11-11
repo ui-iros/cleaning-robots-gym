@@ -27,8 +27,11 @@ class KaggleObservationAdapter(gym.ObservationWrapper):
 
     def observation(self, observation):
         value = np.asarray(observation, dtype=np.float32).copy()
-        value[0] = 2.0 * value[0] / self.unwrapped.grid_rows - 1.0
-        value[1] = 2.0 * value[1] / self.unwrapped.grid_cols - 1.0
+        # CleaningRobotEnv already stores row/column as [0, 1].  Do not
+        # divide by grid size again; that would shift every position toward
+        # -1 and make a Kaggle policy appear to behave incorrectly.
+        value[0] = 2.0 * value[0] - 1.0
+        value[1] = 2.0 * value[1] - 1.0
         value[2] = 2.0 * value[2] / self.unwrapped.battery_capacity - 1.0
         value[3:12] = np.clip(value[3:12], -1.0, 1.0)
         value[12:14] = np.clip(value[12:14], -1.0, 1.0)
@@ -209,7 +212,12 @@ class PolicyViewer:
         bar = ttk.Frame(root, padding=(18, 12))
         bar.pack(fill="x")
         ttk.Label(bar, textvariable=self.source, width=14).pack(side="left", padx=(0, 12))
-        self.action_choices = {label: name for name, label in self.env.unwrapped.ACTION_LABELS.items()}
+        # The legacy environment retains Stay for backward-compatible old
+        # checkpoints, but it is not part of the current six-action policy.
+        self.action_choices = {
+            label: name for name, label in self.env.unwrapped.ACTION_LABELS.items()
+            if name != "Stay"
+        }
         self.selector = ttk.Combobox(bar, textvariable=self.action, state="readonly", width=10,
                                      values=["Policy", *self.action_choices])
         self.selector.pack(side="left", padx=(0, 12))
@@ -407,6 +415,10 @@ class PolicyViewer:
             else:
                 action, _ = self.model.predict(self.obs, deterministic=True)
                 action = self.sac_adapter.action(action) if self.sac_adapter else int(np.asarray(action).item())
+                if self.standalone_model:
+                    # Kaggle model: N,S,E,W,Clean,Charge -> legacy env indices
+                    # N,S,E,W,Stay,Clean,Charge.
+                    action = (0, 1, 2, 3, 5, 6)[action]
             self.obs, _, terminated, truncated, _ = self.env.step(action)
             self.finished = terminated or truncated
             if self.finished:

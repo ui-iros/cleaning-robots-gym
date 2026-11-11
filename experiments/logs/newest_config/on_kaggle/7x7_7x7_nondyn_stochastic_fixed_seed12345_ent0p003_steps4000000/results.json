@@ -1,0 +1,246 @@
+{
+  "experiment": "7x7_nondyn_stochastic_fixed",
+  "runner": "standalone_kaggle",
+  "config": {
+    "environment": {
+      "id": "CleaningRobots-v0",
+      "dirt_mode": "continuous",
+      "dirt_dynamic": false,
+      "stochastic_transition": true,
+      "grid_rows": 7,
+      "grid_cols": 7,
+      "battery_capacity": 100,
+      "charge_amount": 5,
+      "max_steps": 2000,
+      "dock": {
+        "mode": "fixed",
+        "positions": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "dock_position": [
+        1,
+        1
+      ],
+      "obstacle": {
+        "mode": "fixed",
+        "count": 5,
+        "positions": [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            3
+          ]
+        ]
+      },
+      "p_move": 0.9,
+      "dirt_dynamics": {
+        "rho0": 0.0,
+        "rho1": 0.0,
+        "rho2": 0.0,
+        "rho3": 0.0
+      },
+      "random_seed": 12345,
+      "initial_battery": 100,
+      "dmax": 1.0,
+      "clean_amount": 0.25,
+      "clean_threshold": 0.0,
+      "initial_dirt_min": 0.35,
+      "initial_dirt_max": 0.6,
+      "initial_position": "random",
+      "move_consumption": 1.0,
+      "stay_consumption": 1.0,
+      "clean_consumption": 2.0,
+      "dirt_increment_mean": 0.0,
+      "terminate_on_clean": false,
+      "rewards": {
+        "alpha_clean": 60.0,
+        "move_cost": 1.0,
+        "clean_cost": 2.0,
+        "waste_penalty": 4.0,
+        "dock_clean_penalty": 8.0,
+        "charge_cost": 1.0,
+        "full_charge_penalty": 5.0,
+        "away_charge_penalty": 10.0,
+        "alpha_global": 10.0,
+        "reloc_penalty": 600.0
+      },
+      "reward_objective": "discounted"
+    },
+    "ppo": {
+      "total_timesteps": 4000000,
+      "seed": 12345,
+      "device": "cpu",
+      "policy": "MlpPolicy",
+      "n_steps": 1024,
+      "batch_size": 256,
+      "n_epochs": 10,
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "ent_coef": 0.003,
+      "vf_coef": 0.5,
+      "max_grad_norm": 1.0,
+      "net_arch": [
+        128,
+        128
+      ]
+    },
+    "evaluation": {
+      "episodes": 5,
+      "seed": 50000
+    }
+  },
+  "environment_config": {
+    "dirt_mode": "continuous",
+    "dirt_dynamic": false,
+    "stochastic_transition": true,
+    "grid_rows": 7,
+    "grid_cols": 7,
+    "battery_capacity": 100,
+    "charge_amount": 5,
+    "max_steps": 2000,
+    "dock": {
+      "mode": "fixed",
+      "positions": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "dock_position": [
+      1,
+      1
+    ],
+    "obstacle": {
+      "mode": "fixed",
+      "count": 5,
+      "positions": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          3
+        ]
+      ]
+    },
+    "p_move": 0.9,
+    "dirt_dynamics": {
+      "rho0": 0.0,
+      "rho1": 0.0,
+      "rho2": 0.0,
+      "rho3": 0.0
+    },
+    "random_seed": 12345,
+    "initial_battery": 100,
+    "dmax": 1.0,
+    "clean_amount": 0.25,
+    "clean_threshold": 0.0,
+    "initial_dirt_min": 0.35,
+    "initial_dirt_max": 0.6,
+    "initial_position": "random",
+    "move_consumption": 1.0,
+    "stay_consumption": 1.0,
+    "clean_consumption": 2.0,
+    "dirt_increment_mean": 0.0,
+    "terminate_on_clean": false,
+    "rewards": {
+      "alpha_clean": 60.0,
+      "move_cost": 1.0,
+      "clean_cost": 2.0,
+      "waste_penalty": 4.0,
+      "dock_clean_penalty": 8.0,
+      "charge_cost": 1.0,
+      "full_charge_penalty": 5.0,
+      "away_charge_penalty": 10.0,
+      "alpha_global": 10.0,
+      "reloc_penalty": 600.0
+    },
+    "reward_objective": "discounted"
+  },
+  "seed": 12345,
+  "total_timesteps": 4000000,
+  "runtime_seconds": 4869.666569907001,
+  "model": "/kaggle/working/logs/newest_config/7x7_7x7_nondyn_stochastic_fixed_seed12345_ent0p003_steps4000000/ppo_model.zip",
+  "plot": "/kaggle/working/logs/newest_config/7x7_7x7_nondyn_stochastic_fixed_seed12345_ent0p003_steps4000000/training_and_evaluation.png",
+  "evaluation_metrics": {
+    "episodes": 5,
+    "mean_reward": -1670.47876059337,
+    "std_reward": 261.1578709583606,
+    "success_rate": 0.0,
+    "mean_final_dirt": 12.596411860392594,
+    "mean_relocations": 0.2,
+    "mean_episode_length": 2000.0,
+    "episode_rewards": [
+      -2120.21102334326,
+      -1568.035678935694,
+      -1649.9165345387369,
+      -1314.1574923981277,
+      -1700.073073751031
+    ],
+    "episode_final_dirt": [
+      11.891080987172474,
+      12.524075959358463,
+      14.27378160834147,
+      8.699575735293873,
+      15.593545011796683
+    ],
+    "episode_relocations": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "action_counts": {
+      "N": 33,
+      "S": 18,
+      "E": 57,
+      "W": 9700,
+      "Clean": 180,
+      "Charge": 12
+    },
+    "action_fractions": {
+      "N": 0.0033,
+      "S": 0.0018,
+      "E": 0.0057,
+      "W": 0.97,
+      "Clean": 0.018,
+      "Charge": 0.0012
+    }
+  }
+}
