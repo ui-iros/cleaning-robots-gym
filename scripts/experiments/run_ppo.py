@@ -28,6 +28,7 @@ from scripts.common.reward_tuning import (
     adaptive_core_tuned_profile,
     adaptive_core_explore_profile,
     adaptive_core_dynamic_profile,
+    core_dynamic_profile,
     dynamic_7x7_profile,
     nondyn_clean_priority_profile,
     nondyn_movement_cost_profile,
@@ -122,6 +123,14 @@ def build_config(grid_size: int, mode: str, dirt_rate_scale: float) -> dict:
                                    dirt_rate_scale=dirt_rate_scale,
                                    reward_overrides=adaptive_core_dynamic_profile(
                                        grid_size, dirt_rate_scale))
+        config["p_move"] = 1.0
+    elif mode == "core_dyn":
+        config = make_paper_config(grid_size, stochastic=True,
+                                   dirt_rate_scale=dirt_rate_scale,
+                                   reward_overrides=core_dynamic_profile())
+        for key in ("lambda_return", "low_battery_threshold",
+                    "battery_return_margin", "emergency_return_penalty"):
+            config["rewards"].pop(key, None)
         config["p_move"] = 1.0
     else:
         raise ValueError("unsupported experiment mode")

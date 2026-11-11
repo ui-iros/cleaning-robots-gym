@@ -19,6 +19,22 @@ from cleaning_robots_gym.envs.common.defaults import JOURNAL_CONFIG
 from cleaning_robots_gym.utils.layouts import validate_layout
 
 
+class KaggleObservationAdapter(gym.ObservationWrapper):
+    """Match the 14-value observation representation used by experiments/kaggle.py."""
+    def __init__(self, env):
+        super().__init__(env)
+        self.observation_space = gym.spaces.Box(-1.0, 1.0, shape=(14,), dtype=np.float32)
+
+    def observation(self, observation):
+        value = np.asarray(observation, dtype=np.float32).copy()
+        value[0] = 2.0 * value[0] / self.unwrapped.grid_rows - 1.0
+        value[1] = 2.0 * value[1] / self.unwrapped.grid_cols - 1.0
+        value[2] = 2.0 * value[2] / self.unwrapped.battery_capacity - 1.0
+        value[3:12] = np.clip(value[3:12], -1.0, 1.0)
+        value[12:14] = np.clip(value[12:14], -1.0, 1.0)
+        return np.clip(value, -1.0, 1.0).astype(np.float32)
+
+
 class LayoutEditor:
     def __init__(self, parent, rows, cols, dock, obstacles, on_apply):
         self.rows, self.cols = rows, cols
@@ -102,13 +118,14 @@ class LayoutEditor:
 
 
 class PolicyViewer:
-    def __init__(self, root, seed=12345, algorithm=None, model_path=None, initial_config=None):
+    def __init__(self, root, seed=12345, algorithm=None, model_path=None, initial_config=None, standalone_model=False):
         self.root = root
         self.seed = seed
         self.algorithm = algorithm
         # Preserve the checkpoint's experiment configuration when the user
         # changes only the seed or reapplies the journal layout.
         self.policy_config = deepcopy(initial_config) if initial_config is not None else None
+        self.standalone_model = standalone_model
         self.env = gym.make(
             "CleaningRobots-v0",
             render_mode="rgb_array",
@@ -127,7 +144,7 @@ class PolicyViewer:
                     from sb3_contrib import TRPO
 
                     models["trpo"] = TRPO
-                self.env = NormalizedBoxObservation(self.env)
+                self.env = KaggleObservationAdapter(self.env) if standalone_model else NormalizedBoxObservation(self.env)
                 if algorithm == "sac":
                     self.sac_adapter = ContinuousToDiscreteAction(self.env)
                 self.model = models[algorithm].load(str(model_path), device="cpu")
@@ -283,7 +300,7 @@ class PolicyViewer:
             if self.model is not None:
                 from cleaning_robots_gym.wrappers import NormalizedBoxObservation
 
-                candidate = NormalizedBoxObservation(candidate)
+                candidate = KaggleObservationAdapter(candidate) if self.standalone_model else NormalizedBoxObservation(candidate)
             obs, _ = candidate.reset(seed=seed)
             candidate.action_space.seed(seed)
         except Exception:
@@ -449,18 +466,29 @@ def main(argv=None):
     if args.seed < 0:
         parser.error("--seed must be nonnegative")
     initial_config = None
+    standalone_model = False
     if args.model_path is not None:
-        result_file = args.model_path.with_name("results.json")
-        if result_file.is_file():
+        # Checkpoint folders may contain only the model while results.json is
+        # stored in the experiment directory (e.g. best_model/../results.json).
+        for result_file in (args.model_path.parent / "results.json",
+                            args.model_path.parent.parent / "results.json"):
+            if not result_file.is_file():
+                continue
             try:
                 result_data = json.loads(result_file.read_text(encoding="utf-8"))
-                if isinstance(result_data.get("config"), dict):
-                    initial_config = result_data["config"]
+                saved_config = result_data.get("environment_config", result_data.get("config"))
+                if isinstance(saved_config, dict):
+                    initial_config = saved_config
+                    standalone_model = (
+                        result_data.get("runner") == "standalone_kaggle"
+                        or ("experiment" in result_data and "environment_config" in result_data)
+                    )
+                    break
             except (OSError, json.JSONDecodeError, TypeError):
-                initial_config = None
+                continue
     root = tk.Tk()
     try:
-        PolicyViewer(root, args.seed, args.algorithm, args.model_path, initial_config)
+        PolicyViewer(root, args.seed, args.algorithm, args.model_path, initial_config, standalone_model)
     except Exception:
         root.destroy()
         raise

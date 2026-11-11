@@ -333,3 +333,30 @@ def adaptive_core_dynamic_profile(grid_size: int, dirt_rate_scale: float) -> Dic
     overrides["battery_return_margin"] = 10.0 * scale
     overrides["emergency_return_penalty"] = 15.0 * scale
     return overrides
+
+
+def core_dynamic_profile() -> Dict[str, Any]:
+    """Fixed-reward dynamic profile without adaptive or return shaping terms."""
+    overrides = deepcopy(PAPER_REWARDS)
+    overrides.update({
+        "move_cost": 0.25,
+        "alpha_1": 90.0,
+        "alpha_2": 120.0,
+        "alpha_3": 150.0,
+        "alpha_global": 300.0,
+    })
+    # Return-to-dock reward is intentionally removed.  The policy must learn
+    # battery behavior from battery, relative dock direction, and depletion.
+    for key in (
+        "lambda_return",
+        "low_battery_threshold",
+        "battery_return_margin",
+        "emergency_return_penalty",
+        "leave_dirty_penalty",
+        "visible_dirt_reward",
+        "nearby_dirt_reward",
+        "center_exploration_reward",
+        "unvisited_cell_reward",
+    ):
+        overrides.pop(key, None)
+    return overrides

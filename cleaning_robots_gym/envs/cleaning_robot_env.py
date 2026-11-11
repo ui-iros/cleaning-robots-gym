@@ -61,9 +61,9 @@ def ensure_env_registered() -> None:
 class CleaningRobotEnv(gym.Env):
     metadata = {"render_modes": ["human", "rgb_array", "ansi"], "render_fps": 8}
 
-    ACTIONS = ["N", "S", "E", "W", "Clean", "Charge"]
+    ACTIONS = ["N", "S", "E", "W", "Stay", "Clean", "Charge"]
     ACTION_LABELS = {"N": "North", "S": "South", "E": "East", "W": "West",
-                     "Clean": "Clean", "Charge": "Charge"}
+                     "Stay": "Stay", "Clean": "Clean", "Charge": "Charge"}
     MOVE_ACTIONS = {"N", "S", "E", "W"}
     LOCAL_OFFSETS = ((0, 0), (-1, 0), (0, 1), (1, 0), (0, -1),
                      (-1, -1), (-1, 1), (1, 1), (1, -1))
@@ -121,6 +121,8 @@ class CleaningRobotEnv(gym.Env):
         self._set_episode_obstacles(self.obstacles)
 
         self.p_move = float(self.config.get("p_move", 0.9))
+        if not bool(self.config.get("stochastic_transition", True)):
+            self.p_move = 1.0
         dirt_cfg = self.config.get("dirt_dynamics", {})
         self.rho = np.array(
             [
@@ -132,6 +134,8 @@ class CleaningRobotEnv(gym.Env):
             dtype=float,
         )
         self.rho = np.clip(self.rho, 0.0, 1.0)
+        if not bool(self.config.get("dirt_dynamic", True)):
+            self.rho[:] = 0.0
         # self.rho = np.zeros_like(self.rho)
 
         reward_cfg = self.config.get("rewards", {})
@@ -162,7 +166,10 @@ class CleaningRobotEnv(gym.Env):
         self.leave_dirty_penalty = float(reward_cfg.get("leave_dirty_penalty", 0.0))
         self.terminate_on_clean = bool(self.config.get("terminate_on_clean", False))
         self.clean_amount = float(self.config.get("clean_amount", 0.25 if self.dirt_mode == "continuous" else 1.0))
+        self.clean_threshold = float(self.config.get("clean_threshold", 0.0))
         self.dirt_increment_mean = float(self.config.get("dirt_increment_mean", 0.0))
+        if not bool(self.config.get("dirt_dynamic", True)):
+            self.dirt_increment_mean = 0.0
         self.dirt_weights = {
             "clean": float(self.config.get("dirt_weight_clean", 0.0)),
             "low": float(self.config.get("dirt_weight_low", 1.0)),
@@ -370,6 +377,19 @@ class CleaningRobotEnv(gym.Env):
         elif getattr(self, "np_random", None) is None:
             super().reset(seed=self.random_seed)
 
+        dock_cfg = self.config.get("dock", {})
+        if dock_cfg.get("mode") == "random":
+            candidates = dock_cfg.get("positions", [])
+            if candidates:
+                selected = candidates[int(self.np_random.integers(0, len(candidates)))]
+                self.dock_pos = coordinate(selected, self.grid_rows, self.grid_cols)
+            else:
+                self.dock_pos = (
+                    int(self.np_random.integers(1, self.grid_rows + 1)),
+                    int(self.np_random.integers(1, self.grid_cols + 1)),
+                )
+            self._transition_cache.clear()
+
         if self._random_obstacles:
             obstacles = random_layout(self.grid_rows, self.grid_cols, self.dock_pos,
                                       self._obstacle_count, self.np_random)
@@ -549,6 +569,9 @@ class CleaningRobotEnv(gym.Env):
             return state.battery
         if action == "Clean":
             return max(state.battery - clean_consumption, 0.0)
+        if action == "Stay":
+            stay_consumption = float(self.config.get("stay_consumption", move_consumption))
+            return max(state.battery - stay_consumption, 0.0)
         return max(state.battery - move_consumption, 0.0)
 
     def _movement_outcomes(
@@ -693,7 +716,7 @@ class CleaningRobotEnv(gym.Env):
             if self.dirt_mode == "continuous" and state.robot_pos != self.dock_pos:
                 dirt_before = float(state.dirt[self.cell_to_idx[state.robot_pos]])
                 dirt_after_clean = float((intermediate_dirt or state.dirt)[self.cell_to_idx[state.robot_pos]])
-                if dirt_before > 0.0:
+                if dirt_before > self.clean_threshold:
                     removed = max(0.0, dirt_before - dirt_after_clean)
                     alpha_clean = float(self.config.get("alpha_clean", self.clean_rewards.get(1, 30.0)))
                     reward += alpha_clean * (removed / max(self.dmax, 1e-9)) - self.clean_cost
@@ -712,39 +735,14 @@ class CleaningRobotEnv(gym.Env):
                 if state.battery >= self.battery_capacity:
                     reward -= self.charge_cost + self.full_charge_penalty
                 else:
-                    recovered = min(state.battery + self.charge_amount, self.battery_capacity) - state.battery
-                    reward += self.charge_reward_scale * recovered - self.charge_cost
+                    # Charging is an operational cost only in the paper;
+                    # battery recovery must not produce a positive reward.
+                    reward -= self.charge_cost
             else:
                 reward -= self.charge_cost + self.away_charge_penalty
 
         if manual_reset or next_state.is_failure:
             reward -= self.reloc_penalty
-
-        # Paper's return-to-dock shaping: when battery is low, reward movement
-        # that reduces the scaled dock distance and penalize movement away.
-        if not manual_reset and not next_state.is_failure and state.battery <= self.low_battery_threshold:
-            new_distance = self._dock_distance_score(next_state.robot_pos)
-            reward += self.return_weight * (old_distance - new_distance)
-
-        # Optional exploratory reserve rule: compare battery with the actual
-        # obstacle-aware shortest path back to the dock. This is disabled for
-        # the paper baseline when battery_return_margin is zero.
-        if (
-            not manual_reset
-            and not next_state.is_failure
-            and self.battery_return_margin > 0.0
-            and self.emergency_return_penalty > 0.0
-            and state.robot_pos != self.dock_pos
-        ):
-            distance_to_dock = self._shortest_path_distance(state.robot_pos)
-            reserve = distance_to_dock + self.battery_return_margin
-            if state.battery <= reserve:
-                if action == "Clean":
-                    reward -= self.emergency_return_penalty
-                elif action in self.MOVE_ACTIONS:
-                    next_distance = self._shortest_path_distance(next_state.robot_pos)
-                    if next_distance > distance_to_dock:
-                        reward -= self.emergency_return_penalty
 
         return float(reward)
 
@@ -1185,7 +1183,12 @@ class CleaningRobotEnv(gym.Env):
             elif pos in set(state.obstacles):
                 draw_obstacle(inner)
             else:
-                level = int(state.dirt[self.cell_to_idx[pos]])
+                dirt_value = float(state.dirt[self.cell_to_idx[pos]])
+                if self.dirt_mode == "continuous":
+                    level = (0 if dirt_value <= 0.0 else 1 if dirt_value < 0.4 * self.dmax
+                             else 2 if dirt_value < 0.8 * self.dmax else 3)
+                else:
+                    level = int(dirt_value)
                 draw_dirt(inner, level)
             if (pos[0] - state.robot_pos[0], pos[1] - state.robot_pos[1]) in self.LOCAL_OFFSETS:
                 # A light information tint keeps the 3x3 field visible without
@@ -1394,7 +1397,7 @@ class CleaningRobotEnv(gym.Env):
         # Inset the heatmap so endpoint labels can be centred on their tick.
         dirt_scale_rect = pygame.Rect(key_left + 32, dirt_key_y + 45, key_width - 64, 28)
         draw_dirt_scale(dirt_scale_rect)
-        dirt_labels = [("Clean", ""), ("Dirt level", "1"), ("Dirt level", "2"), ("Dirt level", "3")]
+        dirt_labels = [("Clean", ""), ("Low", ""), ("Medium", ""), ("High", "")]
         label_width = 82
         for index, (label, level) in enumerate(dirt_labels):
             label_center = dirt_scale_rect.left + round(index * (dirt_scale_rect.width - 1) / 3)

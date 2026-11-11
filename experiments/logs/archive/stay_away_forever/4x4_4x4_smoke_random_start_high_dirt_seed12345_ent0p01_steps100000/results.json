@@ -1,0 +1,224 @@
+{
+  "experiment": "4x4_smoke_random_start_high_dirt",
+  "runner": "standalone_kaggle",
+  "config": {
+    "environment": {
+      "id": "CleaningRobots-v0",
+      "dirt_mode": "continuous",
+      "dirt_dynamic": false,
+      "stochastic_transition": false,
+      "grid_rows": 4,
+      "grid_cols": 4,
+      "battery_capacity": 100,
+      "charge_amount": 5,
+      "max_steps": 500,
+      "dock": {
+        "mode": "fixed",
+        "positions": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "dock_position": [
+        1,
+        1
+      ],
+      "obstacle": {
+        "mode": "fixed",
+        "count": 2,
+        "positions": [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "p_move": 1.0,
+      "dirt_dynamics": {
+        "rho0": 0.0,
+        "rho1": 0.0,
+        "rho2": 0.0,
+        "rho3": 0.0
+      },
+      "random_seed": 12345,
+      "initial_battery": 100,
+      "dmax": 1.0,
+      "clean_amount": 0.25,
+      "clean_threshold": 0.0,
+      "initial_dirt_min": 0.35,
+      "initial_dirt_max": 0.6,
+      "move_consumption": 1.0,
+      "stay_consumption": 1.0,
+      "clean_consumption": 2.0,
+      "dirt_increment_mean": 0.0,
+      "terminate_on_clean": true,
+      "rewards": {
+        "alpha_clean": 30.0,
+        "move_cost": 1.0,
+        "clean_cost": 2.0,
+        "waste_penalty": 4.0,
+        "dock_clean_penalty": 8.0,
+        "charge_cost": 1.0,
+        "full_charge_penalty": 5.0,
+        "away_charge_penalty": 10.0,
+        "alpha_global": 10.0,
+        "reloc_penalty": 600.0
+      },
+      "reward_objective": "discounted",
+      "initial_position": "random"
+    },
+    "ppo": {
+      "total_timesteps": 100000,
+      "seed": 12345,
+      "device": "cpu",
+      "policy": "MlpPolicy",
+      "n_steps": 1024,
+      "batch_size": 256,
+      "n_epochs": 10,
+      "learning_rate": 0.0003,
+      "gamma": 0.95,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "ent_coef": 0.01,
+      "vf_coef": 0.5,
+      "max_grad_norm": 1.0,
+      "net_arch": [
+        128,
+        128
+      ]
+    },
+    "evaluation": {
+      "episodes": 5,
+      "seed": 50000
+    }
+  },
+  "environment_config": {
+    "dirt_mode": "continuous",
+    "dirt_dynamic": false,
+    "stochastic_transition": false,
+    "grid_rows": 4,
+    "grid_cols": 4,
+    "battery_capacity": 100,
+    "charge_amount": 5,
+    "max_steps": 500,
+    "dock": {
+      "mode": "fixed",
+      "positions": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "dock_position": [
+      1,
+      1
+    ],
+    "obstacle": {
+      "mode": "fixed",
+      "count": 2,
+      "positions": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    "p_move": 1.0,
+    "dirt_dynamics": {
+      "rho0": 0.0,
+      "rho1": 0.0,
+      "rho2": 0.0,
+      "rho3": 0.0
+    },
+    "random_seed": 12345,
+    "initial_battery": 100,
+    "dmax": 1.0,
+    "clean_amount": 0.25,
+    "clean_threshold": 0.0,
+    "initial_dirt_min": 0.35,
+    "initial_dirt_max": 0.6,
+    "move_consumption": 1.0,
+    "stay_consumption": 1.0,
+    "clean_consumption": 2.0,
+    "dirt_increment_mean": 0.0,
+    "terminate_on_clean": true,
+    "rewards": {
+      "alpha_clean": 30.0,
+      "move_cost": 1.0,
+      "clean_cost": 2.0,
+      "waste_penalty": 4.0,
+      "dock_clean_penalty": 8.0,
+      "charge_cost": 1.0,
+      "full_charge_penalty": 5.0,
+      "away_charge_penalty": 10.0,
+      "alpha_global": 10.0,
+      "reloc_penalty": 600.0
+    },
+    "reward_objective": "discounted",
+    "initial_position": "random"
+  },
+  "seed": 12345,
+  "total_timesteps": 100000,
+  "runtime_seconds": 71.99462510000012,
+  "model": "D:\\InterN\\research\\cleaning-robots-gym\\experiments\\logs\\newest_config\\4x4_4x4_smoke_random_start_high_dirt_seed12345_ent0p01_steps100000\\ppo_model.zip",
+  "plot": "D:\\InterN\\research\\cleaning-robots-gym\\experiments\\logs\\newest_config\\4x4_4x4_smoke_random_start_high_dirt_seed12345_ent0p01_steps100000\\training_and_evaluation.png",
+  "evaluation_metrics": {
+    "episodes": 5,
+    "mean_reward": 51.759480538917956,
+    "std_reward": 16.98587682331807,
+    "success_rate": 0.0,
+    "mean_final_dirt": 3.832233261966036,
+    "mean_relocations": 0.0,
+    "mean_episode_length": 500.0,
+    "episode_rewards": [
+      35.92559884893379,
+      56.4891748545363,
+      55.58159501509633,
+      31.6476709724624,
+      79.15336300356097
+    ],
+    "episode_final_dirt": [
+      4.639908184432745,
+      3.607673223439247,
+      3.492819472128646,
+      5.100900516596309,
+      2.3198649132332334
+    ],
+    "episode_relocations": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "action_counts": {
+      "N": 13,
+      "S": 5,
+      "E": 0,
+      "W": 10,
+      "Stay": 2417,
+      "Clean": 55,
+      "Charge": 0
+    },
+    "action_fractions": {
+      "N": 0.0052,
+      "S": 0.002,
+      "E": 0.0,
+      "W": 0.004,
+      "Stay": 0.9668,
+      "Clean": 0.022,
+      "Charge": 0.0
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "experiment": "7x7_nondyn_deterministic_random",
+  "runner": "standalone_kaggle",
+  "config": {
+    "environment": {
+      "id": "CleaningRobots-v0",
+      "dirt_mode": "continuous",
+      "dirt_dynamic": false,
+      "stochastic_transition": false,
+      "grid_rows": 7,
+      "grid_cols": 7,
+      "battery_capacity": 100,
+      "charge_amount": 5,
+      "max_steps": 1000,
+      "dock": {
+        "mode": "random",
+        "positions": []
+      },
+      "dock_position": [
+        1,
+        1
+      ],
+      "obstacle": {
+        "mode": "random",
+        "count": 5,
+        "positions": []
+      },
+      "p_move": 1.0,
+      "dirt_dynamics": {
+        "rho0": 0.0,
+        "rho1": 0.0,
+        "rho2": 0.0,
+        "rho3": 0.0
+      },
+      "random_seed": 12345,
+      "initial_battery": 100,
+      "dmax": 1.0,
+      "clean_amount": 0.25,
+      "clean_threshold": 0.0,
+      "initial_dirt_min": 0.35,
+      "initial_dirt_max": 0.6,
+      "move_consumption": 1.0,
+      "stay_consumption": 1.0,
+      "clean_consumption": 2.0,
+      "dirt_increment_mean": 0.0,
+      "terminate_on_clean": false,
+      "rewards": {
+        "alpha_clean": 30.0,
+        "move_cost": 1.0,
+        "clean_cost": 2.0,
+        "waste_penalty": 4.0,
+        "dock_clean_penalty": 8.0,
+        "charge_cost": 1.0,
+        "full_charge_penalty": 5.0,
+        "away_charge_penalty": 10.0,
+        "alpha_global": 10.0,
+        "reloc_penalty": 600.0
+      },
+      "reward_objective": "discounted"
+    },
+    "ppo": {
+      "total_timesteps": 3000000,
+      "seed": 12345,
+      "device": "cpu",
+      "policy": "MlpPolicy",
+      "n_steps": 1024,
+      "batch_size": 256,
+      "n_epochs": 10,
+      "learning_rate": 0.0003,
+      "gamma": 0.95,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "ent_coef": 0.003,
+      "vf_coef": 0.5,
+      "max_grad_norm": 1.0,
+      "net_arch": [
+        128,
+        128
+      ]
+    },
+    "evaluation": {
+      "episodes": 5,
+      "seed": 50000
+    }
+  },
+  "environment_config": {
+    "dirt_mode": "continuous",
+    "dirt_dynamic": false,
+    "stochastic_transition": false,
+    "grid_rows": 7,
+    "grid_cols": 7,
+    "battery_capacity": 100,
+    "charge_amount": 5,
+    "max_steps": 1000,
+    "dock": {
+      "mode": "random",
+      "positions": []
+    },
+    "dock_position": [
+      1,
+      1
+    ],
+    "obstacle": {
+      "mode": "random",
+      "count": 5,
+      "positions": []
+    },
+    "p_move": 1.0,
+    "dirt_dynamics": {
+      "rho0": 0.0,
+      "rho1": 0.0,
+      "rho2": 0.0,
+      "rho3": 0.0
+    },
+    "random_seed": 12345,
+    "initial_battery": 100,
+    "dmax": 1.0,
+    "clean_amount": 0.25,
+    "clean_threshold": 0.0,
+    "initial_dirt_min": 0.35,
+    "initial_dirt_max": 0.6,
+    "move_consumption": 1.0,
+    "stay_consumption": 1.0,
+    "clean_consumption": 2.0,
+    "dirt_increment_mean": 0.0,
+    "terminate_on_clean": false,
+    "rewards": {
+      "alpha_clean": 30.0,
+      "move_cost": 1.0,
+      "clean_cost": 2.0,
+      "waste_penalty": 4.0,
+      "dock_clean_penalty": 8.0,
+      "charge_cost": 1.0,
+      "full_charge_penalty": 5.0,
+      "away_charge_penalty": 10.0,
+      "alpha_global": 10.0,
+      "reloc_penalty": 600.0
+    },
+    "reward_objective": "discounted"
+  },
+  "seed": 12345,
+  "total_timesteps": 3000000,
+  "runtime_seconds": 3395.6831390469997,
+  "model": "/kaggle/working/logs/newest_config/7x7_7x7_nondyn_deterministic_random_seed12345_ent0p003_steps3000000/ppo_model.zip",
+  "plot": "/kaggle/working/logs/newest_config/7x7_7x7_nondyn_deterministic_random_seed12345_ent0p003_steps3000000/training_and_evaluation.png",
+  "evaluation_metrics": {
+    "episodes": 5,
+    "mean_reward": -6196.223596022763,
+    "std_reward": 4892.835098533849,
+    "success_rate": 0.0,
+    "mean_final_dirt": 14.36458406943114,
+    "mean_relocations": 0.2,
+    "mean_episode_length": 1000.0,
+    "episode_rewards": [
+      -10170.467411985182,
+      -10160.41612089756,
+      -509.3548705006174,
+      92.62548140162617,
+      -10233.50505813208
+    ],
+    "episode_final_dirt": [
+      14.792257557413325,
+      14.600093088099477,
+      12.990034358764133,
+      15.748650671005635,
+      13.69188467187314
+    ],
+    "episode_relocations": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ]
+  }
+}
