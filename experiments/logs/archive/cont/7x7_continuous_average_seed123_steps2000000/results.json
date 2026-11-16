@@ -1,0 +1,31 @@
+{
+  "config": {
+    "grid": "7x7",
+    "dirt_mode": "continuous",
+    "dmax": 1.0,
+    "clean_amount": 0.25,
+    "alpha_clean": 60.0,
+    "objective": "average",
+    "horizon": 2000,
+    "timesteps": 2000000,
+    "seed": 123
+  },
+  "runtime_seconds": 2061.8702849009996,
+  "evaluation": {
+    "episodes": 50,
+    "mean_reward": -4993.519291799543,
+    "success_rate": 0.0,
+    "mean_final_dirt": 5.184188582337982,
+    "mean_depletions": 1.92,
+    "action_fractions": {
+      "N": 0.18832,
+      "S": 0.38364,
+      "E": 0.11182,
+      "W": 0.10992,
+      "Clean": 0.03824,
+      "Charge": 0.16806,
+      "Stay": 0.0
+    }
+  },
+  "model": "/kaggle/working/logs/kaggle_dcont/7x7_continuous_average_seed123_steps2000000/ppo_model.zip"
+}

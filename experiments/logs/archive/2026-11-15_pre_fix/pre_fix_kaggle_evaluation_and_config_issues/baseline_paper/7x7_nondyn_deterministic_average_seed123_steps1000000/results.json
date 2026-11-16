@@ -1,0 +1,144 @@
+{
+  "config": {
+    "grid": "7x7",
+    "dirt_mode": "discrete",
+    "stochastic_transition": false,
+    "dirt_dynamic": false,
+    "dock": [
+      1,
+      1
+    ],
+    "obstacles": [
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        3
+      ]
+    ],
+    "horizon": 1000,
+    "reward_objective": "average",
+    "observation_grid": "discrete_status_scaled_features_with_odometry",
+    "initial_position": "dock",
+    "stay_action": true,
+    "stay_cost": 2.0,
+    "odometry": "reset_at_dock",
+    "timesteps": 1000000,
+    "seed": 123,
+    "initial_dirt_probs": [
+      0.45,
+      0.25,
+      0.2,
+      0.1
+    ],
+    "eval_checkpoint_freq": 25000,
+    "eval_checkpoint_episodes": 10
+  },
+  "runtime_seconds": 1296.7431954489998,
+  "training": {
+    "timesteps": 1000000,
+    "episodes": 1000
+  },
+  "evaluation": {
+    "episodes": 50,
+    "mean_reward": -1209.879534883715,
+    "std_reward": 429.42801822665865,
+    "all_clean_rate": 0.04,
+    "mean_final_dirt": 12.38,
+    "mean_episode_length": 1000.0,
+    "relocations": 1,
+    "mean_depletions": 0.02,
+    "total_depletions": 1,
+    "mean_dirt_exposure": 13329.12,
+    "mean_clean_time_fraction": 0.03538,
+    "mean_battery": 87.72529999999999,
+    "mean_coverage": 0.6068181818181818,
+    "episodes_with_depletion": 1,
+    "episode_depletions": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "action_fractions": {
+      "N": 0.0093,
+      "S": 0.00932,
+      "E": 0.00924,
+      "W": 0.00922,
+      "Clean": 0.02954,
+      "Charge": 0.01722,
+      "Stay": 0.91616
+    },
+    "action_counts": {
+      "N": 465,
+      "S": 466,
+      "E": 462,
+      "W": 461,
+      "Clean": 1477,
+      "Charge": 861,
+      "Stay": 45808
+    }
+  },
+  "model": "/kaggle/working/logs/kaggle/7x7_nondyn_deterministic_average_seed123_steps1000000/ppo_model.zip",
+  "plot": "/kaggle/working/logs/kaggle/7x7_nondyn_deterministic_average_seed123_steps1000000/training_and_evaluation.png"
+}

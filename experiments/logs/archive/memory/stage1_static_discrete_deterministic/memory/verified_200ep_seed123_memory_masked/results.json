@@ -1,0 +1,86 @@
+{
+  "actual_timesteps": 150000,
+  "training_seconds": 49.091459100000066,
+  "success_definition": "total remaining dirt == 0 by horizon; depletion reported separately",
+  "config": {
+    "grid_size": 4,
+    "max_steps": 500,
+    "dirt_profile": "heavy",
+    "observation": "memory",
+    "reward_mode": "progress",
+    "move_cost": 0.05,
+    "stay_cost": 1.0,
+    "collision_cost": 2.0,
+    "clean_reward_per_unit": 5.0,
+    "clean_cost": 0.1,
+    "invalid_cost": 2.0,
+    "charge_cost": 0.05,
+    "relocation_cost": 60.0,
+    "visit_bonus": 0.5,
+    "observe_bonus": 0.1,
+    "completion_bonus": 20.0
+  },
+  "evaluations": {
+    "best_sampled": {
+      "episodes": 200,
+      "successes": 200,
+      "success_rate": 1.0,
+      "mean_final_dirt": 0.0,
+      "mean_steps": 34.075,
+      "mean_reward": 84.64275000000002,
+      "mean_depletions": 0.02,
+      "depletion_free_success_rate": 0.995,
+      "mean_coverage": 0.9232142857142859,
+      "deterministic_policy": false,
+      "policy_seed": 4242,
+      "failed_seeds": []
+    },
+    "best_argmax": {
+      "episodes": 200,
+      "successes": 199,
+      "success_rate": 0.995,
+      "mean_final_dirt": 0.005,
+      "mean_steps": 28.14,
+      "mean_reward": 65.22199999999984,
+      "mean_depletions": 0.35,
+      "depletion_free_success_rate": 0.995,
+      "mean_coverage": 0.9142857142857143,
+      "deterministic_policy": true,
+      "policy_seed": 4242,
+      "failed_seeds": [
+        1000094
+      ]
+    },
+    "last_sampled": {
+      "episodes": 200,
+      "successes": 200,
+      "success_rate": 1.0,
+      "mean_final_dirt": 0.0,
+      "mean_steps": 34.075,
+      "mean_reward": 84.64275000000002,
+      "mean_depletions": 0.02,
+      "depletion_free_success_rate": 0.995,
+      "mean_coverage": 0.9232142857142859,
+      "deterministic_policy": false,
+      "policy_seed": 4242,
+      "failed_seeds": []
+    },
+    "last_argmax": {
+      "episodes": 200,
+      "successes": 199,
+      "success_rate": 0.995,
+      "mean_final_dirt": 0.005,
+      "mean_steps": 28.14,
+      "mean_reward": 65.22199999999984,
+      "mean_depletions": 0.35,
+      "depletion_free_success_rate": 0.995,
+      "mean_coverage": 0.9142857142857143,
+      "deterministic_policy": true,
+      "policy_seed": 4242,
+      "failed_seeds": [
+        1000094
+      ]
+    }
+  },
+  "test_status": "evaluated_once_after_training"
+}

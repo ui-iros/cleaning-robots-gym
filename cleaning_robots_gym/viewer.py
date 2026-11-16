@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from copy import deepcopy
 import json
 from numbers import Integral
@@ -14,6 +15,7 @@ import gymnasium as gym
 import numpy as np
 from PIL import Image, ImageTk
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import cleaning_robots_gym
 from cleaning_robots_gym.envs.common.defaults import JOURNAL_CONFIG
 from cleaning_robots_gym.utils.layouts import validate_layout
@@ -24,6 +26,13 @@ class KaggleObservationAdapter(gym.ObservationWrapper):
     def __init__(self, env):
         super().__init__(env)
         self.observation_space = gym.spaces.Box(-1.0, 1.0, shape=(14,), dtype=np.float32)
+        self._last_pos = None
+        self._odom = [0, 0]
+
+    def reset(self, **kwargs):
+        self._last_pos = None
+        self._odom = [0, 0]
+        return super().reset(**kwargs)
 
     def observation(self, observation):
         value = np.asarray(observation, dtype=np.float32).copy()
@@ -33,9 +42,86 @@ class KaggleObservationAdapter(gym.ObservationWrapper):
         value[0] = 2.0 * value[0] - 1.0
         value[1] = 2.0 * value[1] - 1.0
         value[2] = 2.0 * value[2] / self.unwrapped.battery_capacity - 1.0
-        value[3:12] = np.clip(value[3:12], -1.0, 1.0)
-        value[12:14] = np.clip(value[12:14], -1.0, 1.0)
+        # Standalone Kaggle uses status 0..5 then scales it to [-1, 1].
+        value[3:12] = 2.0 * (np.clip(value[3:12], 0.0, 5.0) / 5.0) - 1.0
+        # Current Kaggle checkpoints use the former RD slots for odometry
+        # since the last dock visit. Reconstruct it from the viewer env's
+        # exact position while preserving the model's 14-value input shape.
+        pos = tuple(self.unwrapped._current_state.robot_pos)
+        dock = tuple(self.unwrapped.dock_pos)
+        if self._last_pos is None:
+            self._last_pos = pos
+        elif pos == dock:
+            self._odom = [0, 0]
+            self._last_pos = pos
+        else:
+            self._odom[0] += pos[0] - self._last_pos[0]
+            self._odom[1] += pos[1] - self._last_pos[1]
+            self._last_pos = pos
+        # Kaggle's raw odometry range is [-3, 3], which maps to [-1, 1] as
+        # odom / 3 (zero odometry must remain zero, not -1).
+        value[12:14] = np.clip(np.asarray(self._odom, dtype=np.float32) / 3.0, -1.0, 1.0)
         return np.clip(value, -1.0, 1.0).astype(np.float32)
+
+
+class ObservedCellsAdapter(gym.Wrapper):
+    """Append one bit per valid cell observed through the local 3x3 view."""
+
+    def __init__(self, env):
+        super().__init__(env)
+        self.cells = [(r, c) for r in range(1, self.unwrapped.config["grid_rows"] + 1)
+                      for c in range(1, self.unwrapped.config["grid_cols"] + 1)]
+        self.index = {cell: i for i, cell in enumerate(self.cells)}
+        self.observed = set()
+        self.observed_age = {}
+        self.memory_status = {}
+        self.observed_ttl = int(self.unwrapped.config.get("observed_ttl", 100))
+        self.observation_space = gym.spaces.Box(
+            -1.0, 1.0, shape=(self.env.observation_space.shape[0] - 2 + len(self.cells),), dtype=np.float32
+        )
+
+    def _update(self):
+        pos = tuple(self.unwrapped._current_state.robot_pos)
+        obstacles = {tuple(x) for x in self.unwrapped.config.get("obstacle", {}).get("positions", [])}
+        dock = tuple(self.unwrapped.dock_pos)
+        for cell in list(self.observed_age):
+            if cell == dock:
+                continue
+            self.observed_age[cell] += 1
+            if self.observed_age[cell] > self.observed_ttl:
+                self.observed_age.pop(cell, None)
+                self.observed.discard(cell)
+                self.memory_status.pop(cell, None)
+        for dr, dc in KaggleObservationAdapter.__dict__.get("LOCAL_OFFSETS", ((0, 0), (-1, 0), (0, 1), (1, 0), (0, -1), (-1, -1), (-1, 1), (1, 1), (1, -1))):
+            cell = (pos[0] + dr, pos[1] + dc)
+            if cell in self.index and cell not in obstacles:
+                self.observed.add(cell)
+                if cell != dock:
+                    self.observed_age[cell] = 0
+                if cell == dock:
+                    self.memory_status[cell] = 1.0
+                else:
+                    state = self.unwrapped._current_state
+                    level = float(state.dirt[self.unwrapped.cell_to_idx[cell]])
+                    self.memory_status[cell] = float(np.clip(level / 3.0, 0.0, 1.0))
+
+    def reset(self, **kwargs):
+        self.observed.clear()
+        self.observed_age.clear()
+        self.memory_status.clear()
+        obs, info = self.env.reset(**kwargs)
+        return self.observation(obs), info
+
+    def observation(self, obs):
+        self._update()
+        memory = np.full(len(self.cells), -1.0, dtype=np.float32)
+        for cell, status in self.memory_status.items():
+            memory[self.index[cell]] = status
+        return np.concatenate([np.asarray(obs, dtype=np.float32)[:-2], memory]).astype(np.float32)
+
+    def step(self, action):
+        obs, reward, terminated, truncated, info = self.env.step(action)
+        return self.observation(obs), reward, terminated, truncated, info
 
 
 class LayoutEditor:
@@ -121,7 +207,7 @@ class LayoutEditor:
 
 
 class PolicyViewer:
-    def __init__(self, root, seed=12345, algorithm=None, model_path=None, initial_config=None, standalone_model=False):
+    def __init__(self, root, seed=12345, algorithm=None, model_path=None, initial_config=None, standalone_model=False, memory_model=False):
         self.root = root
         self.seed = seed
         self.algorithm = algorithm
@@ -129,6 +215,7 @@ class PolicyViewer:
         # changes only the seed or reapplies the journal layout.
         self.policy_config = deepcopy(initial_config) if initial_config is not None else None
         self.standalone_model = standalone_model
+        self.memory_model = memory_model
         self.env = gym.make(
             "CleaningRobots-v0",
             render_mode="rgb_array",
@@ -147,7 +234,10 @@ class PolicyViewer:
                     from sb3_contrib import TRPO
 
                     models["trpo"] = TRPO
-                self.env = KaggleObservationAdapter(self.env) if standalone_model else NormalizedBoxObservation(self.env)
+                if memory_model:
+                    self.env = ObservedCellsAdapter(KaggleObservationAdapter(self.env))
+                else:
+                    self.env = KaggleObservationAdapter(self.env) if standalone_model else NormalizedBoxObservation(self.env)
                 if algorithm == "sac":
                     self.sac_adapter = ContinuousToDiscreteAction(self.env)
                 self.model = models[algorithm].load(str(model_path), device="cpu")
@@ -214,10 +304,7 @@ class PolicyViewer:
         ttk.Label(bar, textvariable=self.source, width=14).pack(side="left", padx=(0, 12))
         # The legacy environment retains Stay for backward-compatible old
         # checkpoints, but it is not part of the current six-action policy.
-        self.action_choices = {
-            label: name for name, label in self.env.unwrapped.ACTION_LABELS.items()
-            if name != "Stay"
-        }
+        self.action_choices = {label: name for name, label in self.env.unwrapped.ACTION_LABELS.items()}
         self.selector = ttk.Combobox(bar, textvariable=self.action, state="readonly", width=10,
                                      values=["Policy", *self.action_choices])
         self.selector.pack(side="left", padx=(0, 12))
@@ -308,7 +395,10 @@ class PolicyViewer:
             if self.model is not None:
                 from cleaning_robots_gym.wrappers import NormalizedBoxObservation
 
-                candidate = KaggleObservationAdapter(candidate) if self.standalone_model else NormalizedBoxObservation(candidate)
+                if self.memory_model:
+                    candidate = ObservedCellsAdapter(KaggleObservationAdapter(candidate))
+                else:
+                    candidate = KaggleObservationAdapter(candidate) if self.standalone_model else NormalizedBoxObservation(candidate)
             obs, _ = candidate.reset(seed=seed)
             candidate.action_space.seed(seed)
         except Exception:
@@ -416,9 +506,9 @@ class PolicyViewer:
                 action, _ = self.model.predict(self.obs, deterministic=True)
                 action = self.sac_adapter.action(action) if self.sac_adapter else int(np.asarray(action).item())
                 if self.standalone_model:
-                    # Kaggle model: N,S,E,W,Clean,Charge -> legacy env indices
-                    # N,S,E,W,Stay,Clean,Charge.
-                    action = (0, 1, 2, 3, 5, 6)[action]
+                    # Kaggle model: N,S,E,W,Clean,Charge,Stay -> legacy
+                    # viewer env: N,S,E,W,Stay,Clean,Charge.
+                    action = (0, 1, 2, 3, 5, 6, 4)[action]
             self.obs, _, terminated, truncated, _ = self.env.step(action)
             self.finished = terminated or truncated
             if self.finished:
@@ -465,12 +555,98 @@ class PolicyViewer:
         self.root.destroy()
 
 
+class CheckpointViewer:
+    """Presentation controls; dynamics and policy come from the saved run."""
+    def __init__(self, root, model, seed, policy_seed, mode):
+        from experiments.stage1_debug import DebugSession
+        from cleaning_robots_gym.envs.cleaning_robot_env import CleaningRobotEnv
+        self.root = root
+        self.session = DebugSession(model, seed, policy_seed)
+        e = self.session.env
+        self.renderer = CleaningRobotEnv(config={
+            'grid_rows': e.rows, 'grid_cols': e.rows, 'dock_position': list(e.dock),
+            'dirt_mode': 'continuous', 'max_steps': e.max_steps,
+            'dmax': e.config.dmax,
+            'dirt_dynamic': max(e.config.dirt_increment) > 0,
+            'battery_capacity': e.config.capacity,
+            'obstacle': {'mode':'fixed','count':len(e.obstacles),'positions':[list(p) for p in e.obstacles]},
+        }, render_mode='rgb_array')
+        self.renderer.reset(seed=seed)
+        self.running = False
+        self.timer = None
+        self.mode = tk.StringVar(value=mode)
+        root.title(f'Cleaning robot | {self.session.path.parent.name} | {self.session.path.name}')
+        bar = ttk.Frame(root, padding=10); bar.pack(fill='x')
+        for label, callback in [('Play / Pause', self.toggle),('Step',self.step),('Reset',self.reset)]:
+            ttk.Button(bar,text=label,command=callback).pack(side='left',padx=4)
+        ttk.Combobox(bar,textvariable=self.mode,values=['sampled','argmax'],state='readonly',width=10).pack(side='left')
+        self.status = ttk.Label(root); self.status.pack()
+        self.picture = ttk.Label(root); self.picture.pack()
+        root.protocol('WM_DELETE_WINDOW',self.close)
+        self.draw()
+
+    def draw(self):
+        from cleaning_robots_gym.envs.cleaning_robot_env import State
+        e = self.session.env
+        last = self.session.trace[-1] if self.session.trace else {}
+        self.renderer._step_count = e.steps
+        self.renderer._last_action_name = last.get('action')
+        self.renderer._last_reward = last.get('reward',0.)
+        self.renderer._episode_return = self.session.total_reward
+        self.renderer._current_state = State(e.pos,e.battery,tuple(e.dirt.get(p,0.) for p in self.renderer.cells),tuple(e.obstacles),False)
+        frame = Image.fromarray(self.renderer.render())
+        frame.thumbnail((self.root.winfo_screenwidth()-80,self.root.winfo_screenheight()-180))
+        self.photo = ImageTk.PhotoImage(frame)
+        self.picture.configure(image=self.photo)
+        self.status.configure(text=f'Step {e.steps}/{e.max_steps} | Dirt {sum(e.dirt.values()):.3f} | Battery {e.battery:.1f} | Reward {self.session.total_reward:.2f}' + (' | Horizon / episode finished' if self.session.finished else ''))
+
+    def step(self):
+        if not self.session.finished:
+            self.session.advance(self.mode.get()); self.draw()
+
+    def tick(self):
+        self.timer = None
+        if self.running:
+            self.step()
+            if self.session.finished: self.running = False
+            else: self.timer = self.root.after(150,self.tick)
+
+    def toggle(self):
+        self.running = not self.running
+        if self.running and self.timer is None: self.tick()
+
+    def reset(self):
+        self.running = False
+        self.session.reset(); self.draw()
+
+    def close(self):
+        if self.timer is not None: self.root.after_cancel(self.timer)
+        self.renderer.close(); self.session.env.close(); self.root.destroy()
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--seed", type=int, default=12345)
+    parser.add_argument("--seed", type=int, default=1000000)
     parser.add_argument("--algorithm", choices=["a2c", "dqn", "ppo", "sac", "trpo"])
-    parser.add_argument("--model_path", type=Path)
+    parser.add_argument("--model_path", "--model", "--model-path", type=Path)
+    parser.add_argument("--policy-mode", choices=['sampled','argmax'], default='sampled')
+    parser.add_argument("--policy-seed", type=int, default=4242)
     args = parser.parse_args(argv)
+    if args.model_path is None and args.algorithm is None:
+        chooser = tk.Tk(); chooser.withdraw()
+        selected = filedialog.askopenfilename(parent=chooser,title='Choose best_model.zip or another checkpoint',
+            initialdir=str(Path(__file__).resolve().parents[1]/'experiments/logs'),filetypes=[('Model checkpoint','*.zip')])
+        chooser.destroy()
+        if not selected: return 0
+        args.model_path = Path(selected)
+    if args.model_path and (args.model_path.parent/'source_snapshot.py').exists():
+        root = tk.Tk()
+        try: CheckpointViewer(root,args.model_path,args.seed,args.policy_seed,args.policy_mode)
+        except Exception:
+            root.destroy(); raise
+        root.mainloop()
+        return 0
+    if args.model_path and args.algorithm is None: args.algorithm = 'ppo'
     if bool(args.algorithm) != bool(args.model_path):
         parser.error("--algorithm and --model_path must be provided together")
     if args.model_path is not None and not args.model_path.is_file():
@@ -479,6 +655,7 @@ def main(argv=None):
         parser.error("--seed must be nonnegative")
     initial_config = None
     standalone_model = False
+    memory_model = False
     if args.model_path is not None:
         # Checkpoint folders may contain only the model while results.json is
         # stored in the experiment directory (e.g. best_model/../results.json).
@@ -490,17 +667,51 @@ def main(argv=None):
                 result_data = json.loads(result_file.read_text(encoding="utf-8"))
                 saved_config = result_data.get("environment_config", result_data.get("config"))
                 if isinstance(saved_config, dict):
-                    initial_config = saved_config
+                    memory_model = (
+                        "observed valid cells" in str(saved_config.get("observation", ""))
+                        or "memory status" in str(saved_config.get("observation", ""))
+                        or "memory_source" in saved_config
+                        or "memory_status_encoding" in saved_config
+                    )
                     standalone_model = (
                         result_data.get("runner") == "standalone_kaggle"
                         or ("experiment" in result_data and "environment_config" in result_data)
+                        or "observation_grid" in saved_config
+                        or "observation" in saved_config
                     )
+                    if standalone_model and "grid" in saved_config:
+                        size = int(str(saved_config["grid"]).split("x")[0])
+                        probs = saved_config.get("initial_dirt_probs", [0.45, 0.25, 0.20, 0.10])
+                        if isinstance(probs, list):
+                            probs = {f"q{i}": value for i, value in enumerate(probs)}
+                        default_obstacles = ([[2, 3], [3, 2]] if size == 4 else [[2, 4], [3, 6], [4, 2], [5, 5], [6, 3]])
+                        initial_config = {
+                            "grid_rows": size,
+                            "grid_cols": size,
+                            "dock_position": saved_config.get("dock", [1, 1]),
+                            "dirt_mode": saved_config.get("dirt_mode", "discrete"),
+                            "stochastic_transition": saved_config.get("stochastic_transition", False),
+                            "dirt_dynamic": saved_config.get("dirt_dynamic", False),
+                            "battery_capacity": 100,
+                            "initial_battery": 100,
+                            "initial_dirt_probs": probs,
+                            "rewards": {"stay_cost": saved_config.get("stay_cost", 2.0)},
+                            "max_steps": saved_config.get("horizon", 500),
+                            "random_seed": saved_config.get("seed", args.seed),
+                            "obstacle": {
+                                "mode": "fixed",
+                                "count": len(saved_config.get("obstacles", [])),
+                                "positions": saved_config.get("obstacles", default_obstacles),
+                            },
+                        }
+                    else:
+                        initial_config = saved_config
                     break
             except (OSError, json.JSONDecodeError, TypeError):
                 continue
     root = tk.Tk()
     try:
-        PolicyViewer(root, args.seed, args.algorithm, args.model_path, initial_config, standalone_model)
+        PolicyViewer(root, args.seed, args.algorithm, args.model_path, initial_config, standalone_model, memory_model)
     except Exception:
         root.destroy()
         raise

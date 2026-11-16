@@ -1,0 +1,80 @@
+[
+  {
+    "grid": "4x4",
+    "run": "verified_200ep_seed123_memory_masked",
+    "actual_timesteps": 150000,
+    "primary": {
+      "episodes": 200,
+      "successes": 200,
+      "success_rate": 1.0,
+      "mean_final_dirt": 0.0,
+      "mean_steps": 34.075,
+      "mean_reward": 84.64275000000002,
+      "mean_depletions": 0.02,
+      "depletion_free_success_rate": 0.995,
+      "mean_coverage": 0.9232142857142859,
+      "deterministic_policy": false,
+      "policy_seed": 4242,
+      "failed_seeds": []
+    },
+    "argmax": {
+      "success_rate": 0.995
+    },
+    "hyperparameters": {
+      "n_steps": 256,
+      "batch_size": 256,
+      "n_epochs": 4,
+      "learning_rate": 0.0003,
+      "gamma": 0.995,
+      "gae_lambda": 0.95,
+      "ent_coef": 0.03,
+      "max_grad_norm": 0.5,
+      "target_kl": 0.03,
+      "policy_kwargs": {
+        "net_arch": [
+          128,
+          128
+        ]
+      }
+    }
+  },
+  {
+    "grid": "7x7",
+    "run": "verified_200ep_seed123_memory_masked",
+    "actual_timesteps": 400000,
+    "primary": {
+      "episodes": 200,
+      "successes": 200,
+      "success_rate": 1.0,
+      "mean_final_dirt": 0.0,
+      "mean_steps": 271.065,
+      "mean_reward": 231.34099999999827,
+      "mean_depletions": 0.06,
+      "depletion_free_success_rate": 0.945,
+      "mean_coverage": 0.9717045454545453,
+      "deterministic_policy": false,
+      "policy_seed": 4242,
+      "failed_seeds": []
+    },
+    "argmax": {
+      "success_rate": 0.41
+    },
+    "hyperparameters": {
+      "n_steps": 256,
+      "batch_size": 256,
+      "n_epochs": 4,
+      "learning_rate": 0.0003,
+      "gamma": 0.995,
+      "gae_lambda": 0.95,
+      "ent_coef": 0.03,
+      "max_grad_norm": 0.5,
+      "target_kl": 0.03,
+      "policy_kwargs": {
+        "net_arch": [
+          128,
+          128
+        ]
+      }
+    }
+  }
+]

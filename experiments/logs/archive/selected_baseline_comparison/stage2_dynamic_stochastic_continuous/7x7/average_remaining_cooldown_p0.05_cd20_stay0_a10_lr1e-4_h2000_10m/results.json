@@ -1,0 +1,122 @@
+{
+  "config": {
+    "grid_size": 7,
+    "max_steps": 2000,
+    "dmax": 3.0,
+    "capacity": 100.0,
+    "movement_success_probability": 0.9,
+    "move_energy": [
+      0.8,
+      1.2
+    ],
+    "clean_energy": [
+      1.6,
+      2.4
+    ],
+    "stay_energy": [
+      0.05,
+      0.15
+    ],
+    "charge_gain": [
+      4.0,
+      6.0
+    ],
+    "cleaning_amount": [
+      0.8,
+      1.2
+    ],
+    "dirt_increment": [
+      0.0,
+      0.1
+    ],
+    "dirt_spawn_probability": 0.05,
+    "dirt_cooldown_steps": 20,
+    "dirt_weights": [
+      1.0,
+      0.6,
+      0.3,
+      0.0
+    ],
+    "initial_battery": [
+      100.0,
+      100.0
+    ],
+    "initial_dirt_probs": [
+      0.45,
+      0.25,
+      0.2,
+      0.1
+    ],
+    "move_cost": 0.05,
+    "stay_cost": 0.0,
+    "clean_cost": 0.1,
+    "alpha_clean": 15.0,
+    "waste_penalty": 2.0,
+    "dock_clean_penalty": 2.0,
+    "charge_cost": 0.05,
+    "full_charge_penalty": 2.0,
+    "away_charge_penalty": 2.0,
+    "relocation_cost": 60.0,
+    "alpha_global": 10.0,
+    "reward_mode": "remaining",
+    "near_clean_fraction": 0.05
+  },
+  "actual_timesteps": 10000384,
+  "average_reward_estimate": -0.08023161066203782,
+  "training_seconds": 8878.314394944,
+  "evaluations": {
+    "best_sampled": {
+      "mean_normalized_dirt": 0.060395278423478686,
+      "mean_clean_cell_fraction": 0.19571011627907065,
+      "mean_near_clean_cell_fraction": 0.5642277906976731,
+      "all_clean_time_fraction": 0.0,
+      "episodes": 100,
+      "mean_reward": -610.6628836348689,
+      "mean_final_dirt": 6.852102483890196,
+      "mean_depletions": 0.12,
+      "final_all_clean_rate": 0.0,
+      "deterministic_policy": false,
+      "policy_seed": 4242
+    },
+    "best_argmax": {
+      "mean_normalized_dirt": 0.0661994947753394,
+      "mean_clean_cell_fraction": 0.20475581395348955,
+      "mean_near_clean_cell_fraction": 0.5969663953488358,
+      "all_clean_time_fraction": 0.0,
+      "episodes": 100,
+      "mean_reward": -704.2278245066306,
+      "mean_final_dirt": 8.047856751952233,
+      "mean_depletions": 0.03,
+      "final_all_clean_rate": 0.0,
+      "deterministic_policy": true,
+      "policy_seed": 4242
+    },
+    "last_sampled": {
+      "mean_normalized_dirt": 0.03856669728569216,
+      "mean_clean_cell_fraction": 0.2745174418604669,
+      "mean_near_clean_cell_fraction": 0.7396693023255752,
+      "all_clean_time_fraction": 0.0,
+      "episodes": 100,
+      "mean_reward": -205.24688021319335,
+      "mean_final_dirt": 4.2146727937547475,
+      "mean_depletions": 1.01,
+      "final_all_clean_rate": 0.0,
+      "deterministic_policy": false,
+      "policy_seed": 4242
+    },
+    "last_argmax": {
+      "mean_normalized_dirt": 0.04168992532784977,
+      "mean_clean_cell_fraction": 0.2764087209302344,
+      "mean_near_clean_cell_fraction": 0.7443240697674344,
+      "all_clean_time_fraction": 0.0,
+      "episodes": 100,
+      "mean_reward": -1305.016711164982,
+      "mean_final_dirt": 4.829937523082993,
+      "mean_depletions": 18.22,
+      "final_all_clean_rate": 0.0,
+      "deterministic_policy": true,
+      "policy_seed": 4242
+    }
+  },
+  "test_status": "evaluated_once_after_training"
+}

@@ -1,0 +1,109 @@
+{
+  "config": {
+    "grid": "7x7",
+    "dirt_mode": "discrete",
+    "stochastic_transition": false,
+    "dirt_dynamic": false,
+    "dock": [
+      1,
+      1
+    ],
+    "obstacles": [
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        3
+      ]
+    ],
+    "horizon": 2000,
+    "reward_objective": "average",
+    "observation_grid": "discrete_status_scaled_features_with_odometry",
+    "memory_version": false,
+    "initial_position": "dock",
+    "stay_action": true,
+    "stay_cost": 8.0,
+    "move_cost": 0.5,
+    "full_charge_penalty": 20.0,
+    "away_charge_penalty": 30.0,
+    "clean_reward_scale": 4.0,
+    "odometry": "reset_at_dock",
+    "timesteps": 100000,
+    "seed": 123,
+    "initial_dirt_probs": [
+      0.45,
+      0.25,
+      0.2,
+      0.1
+    ],
+    "eval_checkpoint_freq": 25000,
+    "eval_checkpoint_episodes": 10
+  },
+  "runtime_seconds": 129.73562909999987,
+  "training": {
+    "timesteps": 100000,
+    "episodes": 50
+  },
+  "evaluation": {
+    "episodes": 10,
+    "mean_reward": -333.7488372093399,
+    "std_reward": 1083.9537672971364,
+    "all_clean_rate": 0.0,
+    "mean_final_dirt": 29.1,
+    "mean_episode_length": 2000.0,
+    "relocations": 1,
+    "mean_depletions": 0.1,
+    "total_depletions": 1,
+    "mean_dirt_exposure": 58546.6,
+    "mean_clean_time_fraction": 0.0,
+    "mean_battery": 21.3207,
+    "mean_coverage": 0.34318181818181814,
+    "episodes_with_depletion": 1,
+    "episode_depletions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "action_fractions": {
+      "N": 0.82935,
+      "S": 0.00275,
+      "E": 0.00405,
+      "W": 0.00155,
+      "Clean": 0.01575,
+      "Charge": 0.14655,
+      "Stay": 0.0
+    },
+    "action_counts": {
+      "N": 16587,
+      "S": 55,
+      "E": 81,
+      "W": 31,
+      "Clean": 315,
+      "Charge": 2931,
+      "Stay": 0
+    }
+  },
+  "model": "D:\\InterN\\research\\cleaning-robots-gym\\experiments\\logs\\kaggle\\7x7_nondyn_deterministic_average_seed123_steps100000\\ppo_model.zip",
+  "plot": "D:\\InterN\\research\\cleaning-robots-gym\\experiments\\logs\\kaggle\\7x7_nondyn_deterministic_average_seed123_steps100000\\training_and_evaluation.png"
+}

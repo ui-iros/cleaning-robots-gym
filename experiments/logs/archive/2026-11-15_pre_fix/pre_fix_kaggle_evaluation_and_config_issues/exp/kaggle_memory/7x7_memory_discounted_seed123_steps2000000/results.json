@@ -1,0 +1,97 @@
+{
+  "config": {
+    "grid": "7x7",
+    "objective": "discounted",
+    "timesteps": 2000000,
+    "horizon": 2000,
+    "seed": 123,
+    "dirt_mode": "discrete",
+    "initial_dirt_probs": [
+      0.45,
+      0.25,
+      0.2,
+      0.1
+    ],
+    "observation": "local 3x3 + per-cell memory status",
+    "memory_status_encoding": {
+      "unknown": -1.0,
+      "clean": 0.0,
+      "dirt_q1": 0.3333333333333333,
+      "dirt_q2": 0.6666666666666666,
+      "dirt_q3": 1.0,
+      "dock": 1.0
+    },
+    "observed_ttl": 100,
+    "dock_memory": "persistent",
+    "obstacle_cells_excluded": true,
+    "eval_checkpoint_freq": 25000,
+    "eval_checkpoint_episodes": 10
+  },
+  "runtime_seconds": 2174.173276419,
+  "training": {
+    "timesteps": 2000000
+  },
+  "evaluation": {
+    "episodes": 100
+  },
+  "last_evaluation": {
+    "episodes": 100,
+    "mean_reward": -1000.0,
+    "std_reward": 0.0,
+    "success_rate": 0.0,
+    "mean_final_dirt": 42.15,
+    "mean_coverage": 0.09302325581395347,
+    "action_counts": {
+      "N": 0,
+      "S": 0,
+      "E": 0,
+      "W": 200000,
+      "Clean": 0,
+      "Charge": 0,
+      "Stay": 0
+    },
+    "action_fractions": {
+      "N": 0.0,
+      "S": 0.0,
+      "E": 0.0,
+      "W": 1.0,
+      "Clean": 0.0,
+      "Charge": 0.0,
+      "Stay": 0.0
+    }
+  },
+  "best_evaluation": {
+    "episodes": 100,
+    "mean_reward": -1000.0,
+    "std_reward": 0.0,
+    "success_rate": 0.0,
+    "mean_final_dirt": 42.15,
+    "mean_coverage": 0.09302325581395347,
+    "action_counts": {
+      "N": 0,
+      "S": 0,
+      "E": 0,
+      "W": 200000,
+      "Clean": 0,
+      "Charge": 0,
+      "Stay": 0
+    },
+    "action_fractions": {
+      "N": 0.0,
+      "S": 0.0,
+      "E": 0.0,
+      "W": 1.0,
+      "Clean": 0.0,
+      "Charge": 0.0,
+      "Stay": 0.0
+    }
+  },
+  "best_checkpoint": {
+    "timesteps": 1600000,
+    "success_rate": 0.0,
+    "mean_final_dirt": 35.1,
+    "mean_reward": -1000.0
+  },
+  "model": "/kaggle/working/logs/kaggle_memory/7x7_memory_discounted_seed123_steps2000000/ppo_model.zip",
+  "best_model": "/kaggle/working/logs/kaggle_memory/7x7_memory_discounted_seed123_steps2000000/best_model.zip"
+}

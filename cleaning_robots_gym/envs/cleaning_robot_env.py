@@ -146,6 +146,7 @@ class CleaningRobotEnv(gym.Env):
         self.charge_cost = float(reward_cfg.get("charge_cost", 1.0))
         self.full_charge_penalty = float(reward_cfg.get("full_charge_penalty", 5.0))
         self.away_charge_penalty = float(reward_cfg.get("away_charge_penalty", 10.0))
+        self.stay_cost = float(reward_cfg.get("stay_cost", 2.0))
         self.clean_rewards = {
             1: float(reward_cfg.get("alpha_1", 8.0)),
             2: float(reward_cfg.get("alpha_2", 12.0)),
@@ -746,6 +747,8 @@ class CleaningRobotEnv(gym.Env):
                     reward -= self.charge_cost
             else:
                 reward -= self.charge_cost + self.away_charge_penalty
+        elif action == "Stay":
+            reward -= self.stay_cost
 
         if manual_reset or next_state.is_failure:
             reward -= self.reloc_penalty
@@ -1127,55 +1130,25 @@ class CleaningRobotEnv(gym.Env):
             gradient.blit(mask, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
             surface.blit(gradient, rect.topleft)
 
-        def draw_dirt(rect, level):
-            radius = scaled(10, rect, 3)
-            if level == 0:
-                pygame.draw.rect(surface, colors["tile"], rect, border_radius=radius)
-            else:
-                draw_dirt_tint(rect, colors[f"dirt_{level}_bg"], radius)
-            if level == 0:
+        def draw_dirt(rect, level, intensity=None):
+            intensity = max(0., min(1., level / 3. if intensity is None else intensity))
+            pygame.draw.rect(surface, colors["tile"], rect, border_radius=scaled(10, rect, 3))
+            if intensity <= 0:
                 return
-
-            # Central dot clusters keep the board quiet while making the amount of
-            # dirt immediately comparable between cells.  The pattern is fixed so
-            # screenshots and recorded videos are reproducible.
-            dots = (
-                [(-12, -8), (10, -12), (-3, 9)],
-                [
-                    (-14, -13), (5, -15), (15, -4), (-8, -2), (-16, 10),
-                    (7, 13),
-                ],
-                [
-                    (-16, -15), (-3, -17), (11, -13), (-11, -6), (4, -3),
-                    (18, 1), (-18, 8), (-5, 10), (9, 12), (1, 19),
-                ],
-            )[level - 1]
-            dot_color = colors[f"dirt_{level}"]
-            dot_radius = scaled(3 if level == 1 else 4, rect, 2)
-            cx, cy = rect.center
-            for dx, dy in dots:
-                pygame.draw.circle(
-                    surface,
-                    dot_color,
-                    (cx + offset(dx, rect), cy + offset(dy, rect)),
-                    dot_radius,
-                )
+            # Fixed dot pattern; only opacity encodes continuous dirt amount.
+            alpha = round(255 * (.15 + .85 * intensity))
+            overlay = pygame.Surface(rect.size, pygame.SRCALPHA)
+            for dx, dy in [(-16,-15),(-3,-17),(11,-13),(-11,-6),(4,-3),
+                           (18,1),(-18,8),(-5,10),(9,12),(1,19)]:
+                pygame.draw.circle(overlay, (112,72,35,alpha),
+                    (rect.width//2+offset(dx,rect),rect.height//2+offset(dy,rect)),scaled(3,rect,2))
+            surface.blit(overlay,rect.topleft)
 
         def draw_dirt_scale(rect):
-            """Continuous heatmap with ticks at the discrete environment levels."""
-            stops = [(255, 255, 255), colors["dirt_1"], colors["dirt_2"], colors["dirt_3"]]
-            for x in range(rect.width):
-                position = x / max(rect.width - 1, 1) * (len(stops) - 1)
-                left_index = min(int(position), len(stops) - 2)
-                amount = position - left_index
-                left, right = stops[left_index], stops[left_index + 1]
-                color = tuple(round(a + (b - a) * amount) for a, b in zip(left, right))
-                pygame.draw.line(surface, color, (rect.left + x, rect.top), (rect.left + x, rect.bottom - 1))
-            pygame.draw.rect(surface, colors["grid"], rect, width=1, border_radius=5)
+            """Use the same dot opacity and clean background as grid cells."""
             for index in range(4):
                 x = rect.left + round(index * (rect.width - 1) / 3)
-                tick_color = (255, 255, 255) if index >= 2 else colors["muted"]
-                pygame.draw.line(surface, tick_color, (x, rect.bottom - 4), (x, rect.bottom + 4), width=2)
+                draw_dirt(pygame.Rect(x-14,rect.top,28,28),index)
 
         def draw_tile(pos, rect):
             pygame.draw.rect(surface, (214, 223, 235), rect.move(1, 2), border_radius=11)
@@ -1195,7 +1168,7 @@ class CleaningRobotEnv(gym.Env):
                              else 2 if dirt_value < 0.8 * self.dmax else 3)
                 else:
                     level = int(dirt_value)
-                draw_dirt(inner, level)
+                draw_dirt(inner, level, dirt_value/(self.dmax if self.dirt_mode == 'continuous' else 3.))
             if (pos[0] - state.robot_pos[0], pos[1] - state.robot_pos[1]) in self.LOCAL_OFFSETS:
                 # A light information tint keeps the 3x3 field visible without
                 # obscuring the dirt-scale colours underneath it.
@@ -1399,7 +1372,7 @@ class CleaningRobotEnv(gym.Env):
         key_left = panel.left + 18
         key_width = side_panel_width - 36
         draw_text("Dirt intensity", (key_left, dirt_key_y), colors["text"], self._font)
-        draw_text("Darker colour + more dots = higher level", (key_left, dirt_key_y + 23), colors["muted"], max_width=key_width)
+        draw_text("Darker dots = more dirt; no dots = clean", (key_left, dirt_key_y + 23), colors["muted"], max_width=key_width)
         # Inset the heatmap so endpoint labels can be centred on their tick.
         dirt_scale_rect = pygame.Rect(key_left + 32, dirt_key_y + 45, key_width - 64, 28)
         draw_dirt_scale(dirt_scale_rect)
