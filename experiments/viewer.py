@@ -16,9 +16,13 @@ def main(argv=None):
     parser.add_argument('--seed', type=int, default=1000000, help='Rollout environment seed, not training seed')
     parser.add_argument('--policy-seed', type=int, default=4242)
     parser.add_argument('--policy-mode', choices=['sampled','argmax'], default='sampled')
+    parser.add_argument('--spawn-probability',type=float,default=None,
+                        help='Viewer-only dirt event probability override (0 disables new dirt)')
     args = parser.parse_args(argv)
     if args.seed < 0 or args.policy_seed < 0:
         parser.error('Seeds must be nonnegative')
+    if args.spawn_probability is not None and not 0 <= args.spawn_probability <= 1:
+        parser.error('Spawn probability must be between 0 and 1')
     import tkinter as tk
     from tkinter import filedialog, messagebox
     from experiments.debug_viewer import ExperimentViewer
@@ -33,7 +37,8 @@ def main(argv=None):
             return 0
         model = Path(selected)
     try:
-        ExperimentViewer(root,model,args.seed,args.policy_seed,args.policy_mode,debug=True,run_dir=args.run_dir)
+        ExperimentViewer(root,model,args.seed,args.policy_seed,args.policy_mode,debug=True,run_dir=args.run_dir,
+                         spawn_probability=args.spawn_probability)
     except Exception as exc:
         messagebox.showerror('Cannot load experiment',str(exc),parent=root)
         root.destroy()
