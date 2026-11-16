@@ -1132,7 +1132,11 @@ class CleaningRobotEnv(gym.Env):
 
         def draw_dirt(rect, level, intensity=None):
             intensity = max(0., min(1., level / 3. if intensity is None else intensity))
-            pygame.draw.rect(surface, colors["tile"], rect, border_radius=scaled(10, rect, 3))
+            stops = [(255,255,255),(247,205,69),(222,78,79),(112,49,150)]
+            z = intensity * 3
+            j = min(int(z),2)
+            background = tuple(round(a+(b-a)*(z-j)) for a,b in zip(stops[j],stops[j+1]))
+            pygame.draw.rect(surface, background, rect, border_radius=scaled(10, rect, 3))
             if intensity <= 0:
                 return
             # Fixed dot pattern; only opacity encodes continuous dirt amount.
@@ -1140,12 +1144,12 @@ class CleaningRobotEnv(gym.Env):
             overlay = pygame.Surface(rect.size, pygame.SRCALPHA)
             for dx, dy in [(-16,-15),(-3,-17),(11,-13),(-11,-6),(4,-3),
                            (18,1),(-18,8),(-5,10),(9,12),(1,19)]:
-                pygame.draw.circle(overlay, (112,72,35,alpha),
+                pygame.draw.circle(overlay, (0,0,0,alpha),
                     (rect.width//2+offset(dx,rect),rect.height//2+offset(dy,rect)),scaled(3,rect,2))
             surface.blit(overlay,rect.topleft)
 
         def draw_dirt_scale(rect):
-            """Use the same dot opacity and clean background as grid cells."""
+            """Use the same heatmap and black dot opacity as grid cells."""
             for index in range(4):
                 x = rect.left + round(index * (rect.width - 1) / 3)
                 draw_dirt(pygame.Rect(x-14,rect.top,28,28),index)
@@ -1372,7 +1376,7 @@ class CleaningRobotEnv(gym.Env):
         key_left = panel.left + 18
         key_width = side_panel_width - 36
         draw_text("Dirt intensity", (key_left, dirt_key_y), colors["text"], self._font)
-        draw_text("Darker dots = more dirt; no dots = clean", (key_left, dirt_key_y + 23), colors["muted"], max_width=key_width)
+        draw_text("Heatmap + black dots: faint to opaque", (key_left, dirt_key_y + 23), colors["muted"], max_width=key_width)
         # Inset the heatmap so endpoint labels can be centred on their tick.
         dirt_scale_rect = pygame.Rect(key_left + 32, dirt_key_y + 45, key_width - 64, 28)
         draw_dirt_scale(dirt_scale_rect)

@@ -212,13 +212,18 @@ class ExperimentViewer:
         fills = {'0':'#ffffff','1':'#f7cd45','2':'#de4e4f','3':'#703196',
                  'dock':'#d3efdc','obstacle':'#434950','unknown':'#d5dbe3'}
         if kind in ('0','1','2','3'):
-            fills[kind] = '#ffffff'
+            amount = max(0.,min(1.,int(kind)/3 if intensity is None else intensity))
+            stops = [(255,255,255),(247,205,69),(222,78,79),(112,49,150)]
+            z = amount*3
+            j = min(int(z),2)
+            background = tuple(round(a+(b-a)*(z-j)) for a,b in zip(stops[j],stops[j+1]))
+            fills[kind] = '#%02x%02x%02x' % background
         canvas.create_rectangle(x,y,x+size,y+size,fill=fills[kind],outline='')
         if kind in ('0','1','2','3'):
             amount = max(0.,min(1.,int(kind)/3 if intensity is None else intensity))
             if amount > 0:
                 alpha = .15 + .85*amount
-                color = '#%02x%02x%02x' % tuple(round(255+(v-255)*alpha) for v in (112,72,35))
+                color = '#%02x%02x%02x' % tuple(round(v*(1-alpha)) for v in background)
                 points = ((.25,.28),(.65,.65),(.72,.25),(.32,.72),(.48,.46),(.78,.48),(.18,.51),(.52,.20),(.53,.80),(.83,.80))
                 for px,py in points:
                     r = max(2,size*.045)
@@ -250,7 +255,7 @@ class ExperimentViewer:
             self.draw_symbol(self.legend,x,y,28,kind,robot)
             self.legend.create_text(x+34,y+14,text=label,anchor='w',font=('Segoe UI',9))
         width = max(320,self.legend.winfo_width())
-        self.legend.create_text(width/2,100,text='Darker dots = more dirt; no dots = clean',font=('Segoe UI',9))
+        self.legend.create_text(width/2,100,text='Cell heatmap + black dots: faint to opaque as dirt increases',font=('Segoe UI',9))
 
     def inspect_cell(self,event):
         x,y,size = self.grid_geometry
