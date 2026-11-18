@@ -8,9 +8,10 @@ from experiments.stage1_debug import DebugSession
 
 
 class ExperimentViewer:
-    def __init__(self, root, model_path, seed=1000000, policy_seed=4242, mode='sampled', debug=True, run_dir=None):
+    def __init__(self, root, model_path, seed=1000000, policy_seed=4242, mode='sampled', debug=True, run_dir=None, spawn_probability=None):
         self.root = root
-        self.session = DebugSession(model_path,seed,policy_seed,run_dir=run_dir)
+        self.spawn_probability = spawn_probability
+        self.session = DebugSession(model_path,seed,policy_seed,run_dir=run_dir,spawn_probability=spawn_probability)
         self.running = False
         self.timer = None
         self.record = None
@@ -53,6 +54,9 @@ class ExperimentViewer:
         ttk.Checkbutton(controls,text='Pause: skips current dirt',variable=self.break_skip).pack(side='left',padx=4)
         ttk.Checkbutton(controls,text='Pause: 50 steps no cleaning',variable=self.break_stall).pack(side='left',padx=4)
         ttk.Label(root,textvariable=self.status,padding=8,wraplength=1350).pack(fill='x')
+        if spawn_probability is not None:
+            ttk.Label(root,text=f'VIEWER EXPERIMENT: dirt probability = {spawn_probability:g}/cell/step; training config unchanged.',
+                      foreground='#a14b00',padding=5).pack(fill='x')
         panes = ttk.Panedwindow(root,orient='horizontal')
         panes.pack(fill='both',expand=True,padx=8,pady=4)
         left = ttk.Frame(panes)
@@ -348,10 +352,10 @@ class ExperimentViewer:
         path = filedialog.askopenfilename(parent=self.root,filetypes=[('Model ZIP','*.zip')])
         if path:
             try:
-                candidate = DebugSession(path,int(self.seed.get()),int(self.policy_seed.get()))
+                candidate = DebugSession(path,int(self.seed.get()),int(self.policy_seed.get()),spawn_probability=self.spawn_probability)
                 self.session.close()
                 self.session = candidate
-                self.root.title(f'Experiment viewer | {candidate.run_dir.name} | {candidate.path.name}')
+            self.root.title(f'Experiment viewer | {candidate.run_dir.name} | {candidate.path.name}')
                 self.history.delete(*self.history.get_children())
                 self.refresh_model()
                 self.inspect_next()

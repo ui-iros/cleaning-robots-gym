@@ -128,13 +128,23 @@ def reward_parts(before, after, action, info):
 
 
 class DebugSession:
-    def __init__(self, model_path, seed=1000000, policy_seed=4242, run_dir=None):
+    def __init__(self, model_path, seed=1000000, policy_seed=4242, run_dir=None, spawn_probability=None):
         import torch
         from sb3_contrib import MaskablePPO
         from stable_baselines3 import PPO
         torch.set_num_threads(1)
         self.path,self.run_dir = resolve_run_directory(model_path,run_dir)
         self.env,self.manifest = snapshot_environment(self.run_dir)
+        self.viewer_overrides = {}
+        if spawn_probability is not None:
+            from dataclasses import replace
+            if not 0 <= spawn_probability <= 1:
+                raise ValueError('Spawn probability must be between 0 and 1')
+            if hasattr(self.env.config,'dirt_spawn_probability'):
+                self.env.config = replace(self.env.config,dirt_spawn_probability=spawn_probability)
+            else:
+                self.viewer_overrides['static_viewer_spawn'] = True
+            self.viewer_overrides['dirt_spawn_probability'] = spawn_probability
         self.masked = self.manifest['algorithm']=='MaskablePPO'
         self.model = (MaskablePPO if self.masked else PPO).load(self.path,device='cpu')
         if self.model.observation_space != self.env.observation_space or self.model.action_space != self.env.action_space:
@@ -212,6 +222,13 @@ class DebugSession:
         else:
             action = self.env.ACTIONS.index(manual)
         self.obs,reward,term,trunc,info = self.env.step(action)
+        if self.viewer_overrides.get('static_viewer_spawn'):
+            # Viewer-only static->occasional dirt adapter. The checkpoint and
+            # training environment remain unchanged; new dirt is level 1.
+            for cell in self.env.cleanable_cells:
+                if self.env.dirt[cell] == 0 and self.env.np_random.random() < self.viewer_overrides['dirt_spawn_probability']:
+                    self.env.dirt[cell] = 1
+            self.obs = self.env._obs()
         parts = reward_parts(before,self.env,action,info)
         if not np.isclose(sum(parts.values()),reward):
             raise ValueError('Actual reward does not match reward audit')
@@ -249,6 +266,7 @@ class DebugSession:
                     configured_training_budget=self.manifest['arguments'].get('timesteps'),
                     horizon=self.env.max_steps,training_seed=self.manifest['arguments'].get('seed'),
                     best_checkpoint_validation=self.best,config=self.manifest['config'],
+                    viewer_overrides=self.viewer_overrides,
                     ppo={k:getattr(self.model,k) for k in ('n_steps','batch_size','n_epochs','gamma','gae_lambda',
                                                          'ent_coef','max_grad_norm','target_kl','learning_rate')},
                     policy_kwargs=self.model.policy_kwargs,evaluations=self.results.get('evaluations',{}),

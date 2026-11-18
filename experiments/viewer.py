@@ -17,7 +17,7 @@ def main(argv=None):
     parser.add_argument('--policy-seed', type=int, default=4242)
     parser.add_argument('--policy-mode', choices=['sampled','argmax'], default='sampled')
     parser.add_argument('--spawn-probability',type=float,default=None,
-                        help='Viewer-only dirt event probability override (0 disables new dirt)')
+                        help='Viewer-only dirt event probability override; also supported for static checkpoints')
     args = parser.parse_args(argv)
     if args.seed < 0 or args.policy_seed < 0:
         parser.error('Seeds must be nonnegative')
