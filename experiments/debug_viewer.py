@@ -355,7 +355,7 @@ class ExperimentViewer:
                 candidate = DebugSession(path,int(self.seed.get()),int(self.policy_seed.get()),spawn_probability=self.spawn_probability)
                 self.session.close()
                 self.session = candidate
-            self.root.title(f'Experiment viewer | {candidate.run_dir.name} | {candidate.path.name}')
+                self.root.title(f'Experiment viewer | {candidate.run_dir.name} | {candidate.path.name}')
                 self.history.delete(*self.history.get_children())
                 self.refresh_model()
                 self.inspect_next()
