@@ -2,11 +2,10 @@
 The filename denotes a target, not an achieved 100% success rate.
 
 Kaggle dependency cell: !pip install -q stable-baselines3 gymnasium matplotlib
-Run this file directly, or: python kaggle_100_nondyn_deter_diskret.py --run-name static_local01
+Run one seed: python kaggle_stage1.py --seed 0 (repeat separately for seeds 0..9).
 Paper Section 3 dynamics/rewards, with tuned constants and requested Stay cost.
 No memory, recurrent policy, action masks, exploration or completion bonuses.
 """
-get_ipython().system('pip install -q stable-baselines3 gymnasium matplotlib')
 import argparse
 import sys
 import csv
@@ -15,7 +14,8 @@ import hashlib
 import json
 from pathlib import Path
 import platform
-import shutil
+import random
+from collections import deque
 import time
 import gymnasium as gym
 from gymnasium import spaces
@@ -33,6 +33,7 @@ LOG_ROOT = ROOT/'logs'/'no_memory'/'stage1_static_discrete_deterministic'
 
 @dataclass
 class TaskConfig:
+    map_seed: int = 2026  # fixed initial map, independent of training seed
     grid_size: int = 4
     max_steps: int = 500
     dmax: float = 3.
@@ -48,6 +49,7 @@ class TaskConfig:
     initial_battery: tuple = (100.,100.)  # valid degenerate P_B; subsequent battery is continuous
     initial_dirt_probs: tuple = (.45,.25,.20,.10)
     move_cost: float = .05
+    blocked_move_penalty: float = 0.
     stay_cost: float = 0.
     clean_cost: float = .1
     alpha_clean: float = 15.  # alpha_clean * removed / Dmax = 5 * removed
@@ -59,6 +61,11 @@ class TaskConfig:
     relocation_cost: float = 60.
     alpha_global: float = 10.
     reward_mode: str = 'progress'  # progress delta or remaining dirt; both trained with discounted PPO
+    remaining_exponent: float = 1.  # q<1 emphasizes the final residual dirt without uniformly scaling alpha
+    global_completion_bonus: float = 0.  # optional part of the global-cleanliness formula
+    observation_mode: str = 'local'  # local: 3x3; global_current: current + global; local_global: 3x3 + global
+    stagnation_beta: float = 0.  # progressive multiplier for remaining reward after no cleaning progress
+    stagnation_cap: int = 50  # counter cap; the normalized counter is observed in stagnation mode
     near_clean_fraction: float = .05  # diagnostic threshold only; not a transition/reward threshold
 
 
@@ -71,10 +78,11 @@ class StandaloneCleaningRobotEnv(gym.Env):
         super().__init__()
         self.config = config or TaskConfig()
         c = self.config
-        if c.grid_size not in (4,7) or c.max_steps<1 or c.dmax<=0 or c.capacity<=0:
+        if c.grid_size not in (3,4,7) or c.max_steps<1 or c.dmax<=0 or c.capacity<=0:
             raise ValueError('Invalid grid, horizon, dirt or battery capacity')
-        if not 0 <= c.movement_success_probability <= 1 or c.stay_cost<0:
-            raise ValueError('Movement probability must be in [0,1]; Stay cost must be nonnegative')
+        if (not 0 <= c.movement_success_probability <= 1 or c.stay_cost<0 or
+                c.blocked_move_penalty<0):
+            raise ValueError('Movement probability must be in [0,1]; action costs must be nonnegative')
         for name in ('move_energy','clean_energy','stay_energy','charge_gain','cleaning_amount','dirt_increment','initial_battery'):
             bounds = getattr(c,name)
             if len(bounds)!=2 or not 0 <= bounds[0] <= bounds[1]:
@@ -85,6 +93,14 @@ class StandaloneCleaningRobotEnv(gym.Env):
             raise ValueError('Initial dirt probabilities must sum to one')
         if c.reward_mode not in ('progress','remaining'):
             raise ValueError('Unknown reward mode')
+        if not np.isfinite(c.remaining_exponent) or c.remaining_exponent <= 0:
+            raise ValueError('Remaining exponent must be finite and positive')
+        if not np.isfinite(c.global_completion_bonus) or c.global_completion_bonus < 0:
+            raise ValueError('Global completion bonus must be finite and nonnegative')
+        if c.observation_mode not in ('local','global_current','local_global','local_global_stagnation'):
+            raise ValueError('Unknown observation mode')
+        if not np.isfinite(c.stagnation_beta) or c.stagnation_beta < 0 or c.stagnation_cap < 1:
+            raise ValueError('Stagnation beta must be nonnegative and cap must be positive')
         if (c.dmax != 3 or c.movement_success_probability != 1 or
                 c.dirt_increment != (0.,0.) and list(c.dirt_increment) != [0.,0.]):
             raise ValueError('Static variant requires Dmax=3, movement success=1 and no growth')
@@ -93,15 +109,21 @@ class StandaloneCleaningRobotEnv(gym.Env):
                 raise ValueError(f'{name} must be deterministic')
         if c.cleaning_amount[0] != 1:
             raise ValueError('Discrete cleaning removes one dirt unit')
+        if not isinstance(c.map_seed, int) or c.map_seed < 0:
+            raise ValueError("map_seed must be a nonnegative integer")
         self.rows = self.cols = c.grid_size
         self.max_steps = c.max_steps
         self.capacity = c.capacity
         self.dock = (1,1)
-        self.obstacles = {(2,3),(3,2)} if c.grid_size==4 else {(2,4),(3,6),(4,2),(5,5),(6,3)}
+        self.obstacles = (set() if c.grid_size==3 else
+                          {(2,3),(3,2)} if c.grid_size==4 else
+                          {(2,4),(3,6),(4,2),(5,5),(6,3)})
         self.cells = [(r,col) for r in range(1,self.rows+1) for col in range(1,self.cols+1)]
         self.cleanable_cells = [p for p in self.cells if p not in self.obstacles and p!=self.dock]
         self.action_space = spaces.Discrete(7)
-        self.observation_space = spaces.Box(-1,1,(14,),dtype=np.float32)
+        observation_features = {'local':14, 'global_current':7, 'local_global':15,
+                                'local_global_stagnation':16}[c.observation_mode]
+        self.observation_space = spaces.Box(-1,1,(observation_features,),dtype=np.float32)
 
     def _valid(self,p):
         return 1<=p[0]<=self.rows and 1<=p[1]<=self.cols and p not in self.obstacles
@@ -117,22 +139,44 @@ class StandaloneCleaningRobotEnv(gym.Env):
 
     def _obs(self):
         c = self.config
+        row = (self.pos[0]-1)*2/(self.rows-1)-1
+        col = (self.pos[1]-1)*2/(self.cols-1)-1
+        battery = self.battery*2/c.capacity-1
+        if c.observation_mode == 'global_current':
+            current_status = 1. if self.pos==self.dock else 2.+self.dirt[self.pos]
+            current = 2*current_status/(2+c.dmax)-1
+            denominator = c.dmax*len(self.cleanable_cells)
+            cleanliness = 1.-sum(self.dirt.values())/denominator
+            global_cleanliness = 2*cleanliness-1
+            return np.array([row,col,battery,current,global_cleanliness,
+                             *(self._relative_dock()/3)],dtype=np.float32)
         local = []
         for dr,dc in self.LOCAL_OFFSETS:
             p = (self.pos[0]+dr,self.pos[1]+dc)
             status = 0. if not self._valid(p) else 1. if p==self.dock else 2.+self.dirt[p]
             local.append(2*status/(2+c.dmax)-1)
-        return np.array([(self.pos[0]-1)*2/(self.rows-1)-1,(self.pos[1]-1)*2/(self.cols-1)-1,
-                         self.battery*2/c.capacity-1,*local,*(self._relative_dock()/3)],dtype=np.float32)
+        if c.observation_mode in ('local_global','local_global_stagnation'):
+            denominator = c.dmax*len(self.cleanable_cells)
+            cleanliness = 1.-sum(self.dirt.values())/denominator
+            global_cleanliness = 2*cleanliness-1
+            if c.observation_mode == 'local_global_stagnation':
+                stagnation = 2*min(self.steps_since_clean,c.stagnation_cap)/c.stagnation_cap-1
+                return np.array([row,col,battery,*local,global_cleanliness,stagnation,
+                                 *(self._relative_dock()/3)],dtype=np.float32)
+            return np.array([row,col,battery,*local,global_cleanliness,
+                             *(self._relative_dock()/3)],dtype=np.float32)
+        return np.array([row,col,battery,*local,*(self._relative_dock()/3)],dtype=np.float32)
 
     def reset(self,*,seed=None,options=None):
         super().reset(seed=seed)
         c = self.config
         self.pos = self.dock
-        self.battery = float(self.np_random.uniform(*c.initial_battery))
-        self.dirt = {p:int(self.np_random.choice(4,p=c.initial_dirt_probs)) for p in self.cleanable_cells}
+        self.battery = float(c.initial_battery[0])
+        map_rng = np.random.default_rng(c.map_seed)
+        self.dirt = {p:int(map_rng.choice(4,p=c.initial_dirt_probs)) for p in self.cleanable_cells}
         self.initial_dirt = sum(self.dirt.values())
         self.steps = 0
+        self.steps_since_clean = 0
         self.depletions = 0
         return self._obs(), {'initial_dirt':self.initial_dirt}
 
@@ -142,7 +186,8 @@ class StandaloneCleaningRobotEnv(gym.Env):
         a = int(action)
         c = self.config
         before = sum(self.dirt.values())
-        parts = dict(move=0.,clean=0.,charge=0.,relocation=0.,global_cleanliness=0.,stay=0.)
+        parts = dict(move=0.,blocked_move=0.,clean=0.,charge=0.,relocation=0.,
+                     global_cleanliness=0.,stay=0.)
         removed = 0.
         blocked = slipped = False
         if a<4:
@@ -150,23 +195,22 @@ class StandaloneCleaningRobotEnv(gym.Env):
             target = (self.pos[0]+dr,self.pos[1]+dc)
             blocked = not self._valid(target)
             if not blocked:
-                if self.np_random.random()<c.movement_success_probability:
-                    self.pos = target
-                else:
-                    slipped = True
-            parts['move'] = -c.move_cost  # same for success, collision and slip
-            self.battery = max(0.,self.battery-float(self.np_random.uniform(*c.move_energy)))
+                self.pos = target
+            parts['move'] = -c.move_cost
+            if blocked:
+                parts['blocked_move'] = -c.blocked_move_penalty
+            self.battery = max(0.,self.battery-float(c.move_energy[0]))
         elif a==4:
             parts['clean'] = -c.clean_cost
             if self.pos==self.dock:
                 parts['clean'] -= c.dock_clean_penalty
             elif self.dirt[self.pos]>0:
-                removed = min(self.dirt[self.pos],float(self.np_random.uniform(*c.cleaning_amount)))
+                removed = min(self.dirt[self.pos],float(c.cleaning_amount[0]))
                 self.dirt[self.pos] -= removed
                 parts['clean'] += c.alpha_clean*removed/c.dmax
             else:
                 parts['clean'] -= c.waste_penalty
-            self.battery = max(0.,self.battery-float(self.np_random.uniform(*c.clean_energy)))
+            self.battery = max(0.,self.battery-float(c.clean_energy[0]))
         elif a==5:
             parts['charge'] = -c.charge_cost
             if self.pos!=self.dock:
@@ -174,25 +218,29 @@ class StandaloneCleaningRobotEnv(gym.Env):
             elif self.battery>=c.capacity:
                 parts['charge'] -= c.full_charge_penalty
             else:
-                self.battery = min(c.capacity,self.battery+float(self.np_random.uniform(*c.charge_gain)))
+                self.battery = min(c.capacity,self.battery+float(c.charge_gain[0]))
         else:
             parts['stay'] = -c.stay_cost
-            self.battery = max(0.,self.battery-float(self.np_random.uniform(*c.stay_energy)))
+            self.battery = max(0.,self.battery-float(c.stay_energy[0]))
         depleted = self.battery==0 and self.pos!=self.dock
         if depleted:
             self.pos = self.dock
             self.depletions += 1
             parts['relocation'] = -c.relocation_cost
-        # Categorize intermediate dirt AFTER cleaning, then apply a common base law.
+        # Static Stage 1: no growth and no transition RNG draws.
         exogenous = 0.
-        for p in self.cleanable_cells:
-            d = self.dirt[p]
-            increment = c.dirt_weights[self._category(d)]*float(self.np_random.uniform(*c.dirt_increment))
-            self.dirt[p] = min(c.dmax,d+increment)
-            exogenous += self.dirt[p]-d
         after = sum(self.dirt.values())
+        self.steps_since_clean = 0 if after < before else min(self.steps_since_clean+1,c.stagnation_cap)
         denominator = c.dmax*len(self.cleanable_cells)
-        parts['global_cleanliness'] = c.alpha_global*((before-after) if c.reward_mode=='progress' else -after)/denominator
+        if c.reward_mode == 'progress':
+            parts['global_cleanliness'] = c.alpha_global*(before-after)/denominator
+        else:
+            remaining_fraction = after/denominator
+            progressive = 1.+c.stagnation_beta*self.steps_since_clean/c.stagnation_cap
+            parts['global_cleanliness'] = (-c.alpha_global*remaining_fraction**c.remaining_exponent
+                                           * progressive)
+            if before > 0 and after == 0:
+                parts['global_cleanliness'] += c.global_completion_bonus
         self.steps += 1
         return self._obs(),float(sum(parts.values())),False,self.steps>=self.max_steps,{
             'action':self.ACTIONS[a],'is_success':after==0,'total_dirt':after,'normalized_dirt':after/denominator,
@@ -213,7 +261,7 @@ def save_rows(path,rows):
         w.writerows(rows)
 
 
-def evaluate_model(model, config, seeds, deterministic=False, policy_seed=4242):
+def evaluate_model(model, config, seeds, deterministic=True, policy_seed=4242):
     """Fixed ordered seed batch; callbacks preserve the training torch RNG."""
     envs = [StandaloneCleaningRobotEnv(config) for _ in seeds]
     obs = np.array([e.reset(seed=int(s))[0] for e,s in zip(envs,seeds)])
@@ -255,59 +303,92 @@ def evaluate_model(model, config, seeds, deterministic=False, policy_seed=4242):
     return metrics,rows
 
 
-class ProgressEvalCallback(BaseCallback):
-    def __init__(self,config,out,freq,episodes):
+class LearningCurveCallback(BaseCallback):
+    """Stream episode returns; evaluate after updates without saving checkpoints."""
+    def __init__(self, config, out, freq, window, total_timesteps,
+                 ent_coef_start, ent_coef_end, ent_decay_fraction=1.0):
         super().__init__()
-        self.config,self.out,self.freq = config,out,freq
-        self.seeds = list(range(90000,90000+episodes))
+        self.config, self.out, self.freq = config, out, freq
+        self.total_timesteps = total_timesteps
+        self.ent_coef_start, self.ent_coef_end = ent_coef_start, ent_coef_end
+        self.ent_decay_fraction = ent_decay_fraction
+        self.recent = deque(maxlen=window)
         self.next_eval = freq
-        self.best = None
         self.history = []
-        self.counts = dict.fromkeys(StandaloneCleaningRobotEnv.ACTIONS,0)
+        self.episodes = 0
 
-    def evaluate(self,phase='rollout'):
-        metrics,_ = evaluate_model(self.model,self.config,self.seeds)
-        # Predeclared static criterion: all-clean success, dirt, depletion, steps.
-        rank = (metrics['success_rate'],-metrics['mean_final_dirt'],-metrics['mean_depletions'],-metrics['mean_steps'])
-        if self.best is None or rank>self.best:
-            self.best = rank
-            self.model.save(self.out/'best_model')
-            write_json(self.out/'best_checkpoint.json',dict(timesteps=self.num_timesteps,**metrics))
-        n = sum(self.counts.values())
-        self.history.append(dict(timesteps=self.num_timesteps,phase=phase,train_transitions=n,
-                                 **metrics,**{f'train_{a}':v/n if n else None for a,v in self.counts.items()}))
-        save_rows(self.out/'progress_eval.csv',self.history)
-        self.counts = dict.fromkeys(self.counts,0)
-        print(f"[validation {self.num_timesteps:,}] SR={metrics['success_rate']:.1%} "
-              f"remaining dirt={metrics['mean_final_dirt']:.3f} "
-              f"depletions={metrics['mean_depletions']:.2f}",flush=True)
+    def _on_training_start(self):
+        self.file = (self.out/'learning_curve.csv').open('w', newline='', encoding='utf-8')
+        self.writer = csv.DictWriter(self.file, fieldnames=[
+            'timesteps', 'episode', 'env_index', 'total_reward', 'mean_reward'])
+        self.writer.writeheader()
+        self._set_entropy()
+        self.evaluate()
+
+    def _set_entropy(self):
+        progress = self.num_timesteps/self.total_timesteps
+        fraction = min(1., progress/self.ent_decay_fraction)
+        self.model.ent_coef = (self.ent_coef_start
+                               + fraction*(self.ent_coef_end-self.ent_coef_start))
+
+    def evaluate(self):
+        # One fixed map + argmax: repeated evaluation episodes are identical.
+        metrics, _ = evaluate_model(self.model, self.config, [self.config.map_seed])
+        self.history.append(dict(timesteps=self.num_timesteps,
+                                 ent_coef=float(self.model.ent_coef),
+                                 total_reward=metrics['mean_reward'],
+                                 success_rate=metrics['success_rate'],
+                                 remaining_dirt=metrics['mean_final_dirt'],
+                                 depletions=metrics['mean_depletions']))
+        save_rows(self.out/'policy_eval.csv', self.history)
+        print(f"[{self.num_timesteps:,}] train mean={np.mean(self.recent) if self.recent else float('nan'):.2f} "
+              f"argmax reward={metrics['mean_reward']:.2f} dirt={metrics['mean_final_dirt']:g}", flush=True)
+
+    def _on_rollout_start(self):
+        # SB3 calls this after the preceding PPO update has completed.
+        if self.num_timesteps >= self.next_eval:
+            self.evaluate()
+            self.next_eval = (self.num_timesteps // self.freq + 1) * self.freq
+
+    def _on_rollout_end(self):
+        # The following PPO update uses this coefficient. The last full rollout
+        # therefore receives exactly ent_coef_end even when SB3 rounds the budget.
+        self._set_entropy()
 
     def _on_step(self):
-        for info in self.locals['infos']:
-            self.counts[info['action']] += 1
-        if self.num_timesteps>=self.next_eval:
-            self.next_eval += self.freq
-            self.evaluate()
+        for i, info in enumerate(self.locals['infos']):
+            if 'episode' in info:
+                reward = float(info['episode']['r'])
+                self.recent.append(reward)
+                self.episodes += 1
+                self.writer.writerow(dict(timesteps=self.num_timesteps, episode=self.episodes,
+                                          env_index=i, total_reward=reward,
+                                          mean_reward=float(np.mean(self.recent))))
+        self.file.flush()
         return True
 
     def _on_training_end(self):
-        # Include the final updated policy, not just a mid-rollout checkpoint.
-        self.evaluate(phase='training_end')
+        self.file.close()
+        self.evaluate()  # includes the final gradient update
 
 
-def plot_history(out):
+def plot_history(out, window=100):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    with (out/'progress_eval.csv').open(encoding='utf-8') as f:
+    with (out/'learning_curve.csv').open(encoding='utf-8') as f:
         rows = list(csv.DictReader(f))
-    fig,axes = plt.subplots(1,3,figsize=(13,4),constrained_layout=True)
-    for ax,key,label in zip(axes,['success_rate','mean_final_dirt','mean_depletions'],
-                            ['All-clean success fraction','Remaining dirt (units)','Depletions per episode']):
-        ax.plot([int(r['timesteps']) for r in rows],[float(r[key]) for r in rows])
-        ax.set(xlabel='Training transitions',ylabel=label,title=label)
-        ax.grid(alpha=.2)
-    fig.savefig(out/'validation.png',dpi=140)
+    fig, ax = plt.subplots(figsize=(10, 4), constrained_layout=True)
+    x = [int(r['timesteps']) for r in rows]
+    ax.plot(x, [float(r['total_reward']) for r in rows], alpha=.25, lw=.6,
+            label='Total reward per training episode (sampled PPO)')
+    ax.plot(x, [float(r['mean_reward']) for r in rows], lw=1.5,
+            label=f'Mean of last {window} completed episodes')
+    ax.set(xlabel='Training transitions', ylabel='Undiscounted episode reward',
+           title='Stage 1 learning curve')
+    ax.legend()
+    ax.grid(alpha=.2)
+    fig.savefig(out/'learning_curve.png', dpi=160)
     plt.close(fig)
 
 
@@ -331,105 +412,186 @@ def snapshot_source(out, source_file=None):
 
 
 def run(args):
+    random.seed(args.seed)
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
     torch.set_num_threads(args.threads)
-    config = TaskConfig(grid_size=args.grid,max_steps=args.horizon or (500 if args.grid==4 else 2000),reward_mode=args.reward_mode or ('progress' if args.objective=='discounted' else 'remaining'),
-                        movement_success_probability=args.move_success,dirt_increment=(0.,args.dirt_increment_max))
+    torch.use_deterministic_algorithms(True)
+    config = TaskConfig(grid_size=args.grid, max_steps=args.horizon,
+                        map_seed=args.map_seed, reward_mode=args.reward_mode,
+                        move_cost=args.move_cost,
+                        alpha_global=args.alpha_global,
+                        remaining_exponent=args.remaining_exponent,
+                        global_completion_bonus=args.global_completion_bonus,
+                        observation_mode=args.observation_mode,
+                        stagnation_beta=args.stagnation_beta,
+                        stagnation_cap=args.stagnation_cap,
+                        stay_cost=args.stay_cost,
+                        blocked_move_penalty=args.blocked_move_penalty,
+                        away_charge_penalty=args.away_charge_penalty)
     if args.config:
         config = TaskConfig(**json.loads(Path(args.config).read_text(encoding='utf-8')))
-    StandaloneCleaningRobotEnv(config).close()  # validate before creating output
-    stay_label = '0' if config.stay_cost==0 else f'minus{config.stay_cost:g}'
-    name = args.run_name or f'static_stay{stay_label}_lr3e-4_h{config.max_steps}_{args.timesteps/1e6:g}m'
-    if Path(name).name!=name or name in ('.','..'):
+    StandaloneCleaningRobotEnv(config).close()
+    name = args.run_name or f'map{config.map_seed}_seed{args.seed}'
+    if Path(name).name != name or name in ('.', '..'):
         raise ValueError('run-name must be a single folder name')
-    out = LOG_ROOT/f'{config.grid_size}x{config.grid_size}'/name
-    if not args.run_name:
-        repeat = 2
-        while out.exists():
-            out = LOG_ROOT/f'{config.grid_size}x{config.grid_size}'/f'{name}_repeat{repeat}'
-            repeat += 1
-    out.mkdir(parents=True,exist_ok=False)
-    digest = snapshot_source(out,args.source_file)
-    manifest = dict(schema_version=3,task='continuing_cleanliness',algorithm='PPO',
-                    environment_class='StandaloneCleaningRobotEnv',config_class='TaskConfig',
-                    observation='14 local features; no memory; no action masks; delta_x east/delta_y north',
-                    dirt='static_discrete',transition='deterministic',config=asdict(config),arguments=vars(args),
-                    source_sha256=digest,source_snapshot_available=digest is not None,
-                    validation_seeds=list(range(90000,90000+args.validation_episodes)),
-                    test_seeds=list(range(1000000,1000000+args.eval_episodes)),
-                    selection='maximum all-clean SR, then minimum dirt, depletions, steps; sampled policy',
-                    policy_sampling_seed=4242,observation_features=14,memory=False,action_masking=False,
-                    optimizer_objective='discounted PPO, gamma=0.995; objective selects global reward formula only',
-                    paper_deviations=['static dirt, deterministic transition, discrete dirt requested'],
-                    comparison_baseline='20261115_090240; restored snapshot with Stay cost changed to zero',
-                    transition_parameters='Fixed action effects; initial dirt map sampled per episode',
-                    versions=dict(python=platform.python_version(),torch=torch.__version__,numpy=np.__version__,
-                                  gymnasium=gym.__version__,stable_baselines3=stable_baselines3.__version__))
-    write_json(out/'manifest.json',manifest)
-    env = DummyVecEnv([lambda i=i:Monitor(StandaloneCleaningRobotEnv(config),str(out/f'train_{i}.monitor.csv')) for i in range(args.n_envs)])
+    out = Path(args.output_root)/f'{config.grid_size}x{config.grid_size}'/name
+    out.mkdir(parents=True, exist_ok=False)
+    digest = snapshot_source(out, args.source_file)
+    ent_coef_end = args.ent_coef if args.final_ent_coef is None else args.final_ent_coef
+    manifest = dict(schema_version=4, task='continuing_cleanliness', algorithm='PPO',
+                    environment_class='StandaloneCleaningRobotEnv', config_class='TaskConfig',
+                    config=asdict(config), arguments=vars(args), source_sha256=digest,
+                    source_snapshot_available=True,
+                    observation_features=StandaloneCleaningRobotEnv(config).observation_space.shape[0],
+                    observation_mode=config.observation_mode,
+                    observation_spec=(['row','column','battery','current_cell','global_cleanliness',
+                                       'relative_dock_x','relative_dock_y']
+                                      if config.observation_mode == 'global_current' else
+                                      ['row','column','battery','local_3x3','global_cleanliness',
+                                       'steps_since_clean','relative_dock_x','relative_dock_y']
+                                      if config.observation_mode == 'local_global_stagnation' else
+                                      ['row','column','battery','local_3x3','global_cleanliness',
+                                       'relative_dock_x','relative_dock_y']
+                                      if config.observation_mode == 'local_global' else
+                                      ['row','column','battery','local_3x3','relative_dock_x','relative_dock_y']),
+                    memory=False,
+                    action_masking=False, transition='deterministic', initial_map='fixed',
+                    selection='last training update only; no checkpoint selection or early stopping',
+                    evaluation_policy='deterministic argmax on the fixed training map; not generalization',
+                    training_policy='seeded stochastic PPO exploration', planned_training_seeds=list(range(10)),
+                    entropy_schedule=dict(start=args.ent_coef,end=ent_coef_end,
+                                          shape='linear_by_collected_transitions',
+                                          decay_end_fraction=args.entropy_decay_fraction),
+                    learning_rate_schedule=dict(start=args.learning_rate,
+                                                end=args.final_learning_rate,
+                                                shape='linear_by_collected_transitions',
+                                                decay_end_fraction=args.lr_decay_fraction),
+                    actor_critic=dict(
+                                      actor=[StandaloneCleaningRobotEnv(config).observation_space.shape[0],128,128,7],
+                                      critic=[StandaloneCleaningRobotEnv(config).observation_space.shape[0],128,128,1],
+                                      hidden_activation='Tanh', action_distribution='Categorical',
+                                      separate_hidden_parameters=True, critic_target='GAE lambda return'),
+                    versions=dict(python=platform.python_version(), torch=torch.__version__,
+                                  numpy=np.__version__, gymnasium=gym.__version__,
+                                  stable_baselines3=stable_baselines3.__version__))
+    write_json(out/'manifest.json', manifest)
+    env = DummyVecEnv([lambda: Monitor(StandaloneCleaningRobotEnv(config))
+                       for _ in range(args.n_envs)])
     env.seed(args.seed)
-    model = PPO('MlpPolicy',env,seed=args.seed,device='cpu',verbose=0,n_steps=256,batch_size=256,
-                n_epochs=4,learning_rate=3e-4,gamma=.995,gae_lambda=.95,ent_coef=.03,
-                clip_range=.2,max_grad_norm=.5,target_kl=.03,policy_kwargs=dict(net_arch=[128,128]))
-    cb = ProgressEvalCallback(config,out,args.eval_freq,args.validation_episodes)
-    print(f'Output: {out}\nConfig: {asdict(config)}\nNo memory, no masks. Budget {args.timesteps:,}',flush=True)
+    # Smaller updates and a nonzero LR floor reduce late-policy drift; not a convergence guarantee.
+    lr_start, lr_end = args.learning_rate, args.final_learning_rate
+    def schedule(remaining):
+        progress = 1. - remaining
+        fraction = min(1., max(0., progress/args.lr_decay_fraction))
+        return lr_start + fraction*(lr_end-lr_start)
+    model = PPO('MlpPolicy', env, seed=args.seed, device='cpu', verbose=0,
+                n_steps=256, batch_size=256, n_epochs=4, learning_rate=schedule,
+                gamma=.995, gae_lambda=.95, ent_coef=args.ent_coef,
+                clip_range=.1, max_grad_norm=.5, target_kl=.01,
+                policy_kwargs=dict(net_arch=dict(pi=[128,128], vf=[128,128]),
+                                   activation_fn=torch.nn.Tanh, ortho_init=True))
+    cb = LearningCurveCallback(config, out, args.eval_freq, args.mean_window,
+                               args.timesteps, args.ent_coef, ent_coef_end,
+                               args.entropy_decay_fraction)
+    print(f'Output: {out} | seed={args.seed} | fixed map={config.map_seed} | budget={args.timesteps:,}', flush=True)
     started = time.perf_counter()
-    model.learn(total_timesteps=args.timesteps,callback=cb)
-    model.save(out/'last_model')
-    result = dict(config=asdict(config),actual_timesteps=model.num_timesteps,
-                  training_seconds=time.perf_counter()-started,evaluations={},test_status='not_run')
-    if not args.skip_test:
-        for checkpoint in ('best','last'):
-            candidate = PPO.load(out/f'{checkpoint}_model.zip',device='cpu')
-            for deterministic in (False,True):
-                mode = 'argmax' if deterministic else 'sampled'
-                metrics,rows = evaluate_model(candidate,config,manifest['test_seeds'],deterministic)
-                result['evaluations'][f'{checkpoint}_{mode}'] = metrics
-                save_rows(out/f'test_{checkpoint}_{mode}.csv',rows)
-                print(f'[test {checkpoint} {mode}] {metrics}',flush=True)
-        result['test_status'] = 'evaluated_once_after_training'
-    write_json(out/'results.json',result)
-    plot_history(out)
-    env.close()
+    try:
+        model.learn(total_timesteps=args.timesteps, callback=cb)
+        model.save(out/'last_model')
+        write_json(out/'results.json', dict(actual_timesteps=model.num_timesteps,
+                   training_seconds=time.perf_counter()-started,
+                   final_policy=cb.history[-1], completed_episodes=cb.episodes,
+                   final_train_mean=float(np.mean(cb.recent)) if cb.recent else None,
+                   convergence_status='not_certified; inspect all ten full-budget runs'))
+        plot_history(out, args.mean_window)
+    finally:
+        if hasattr(cb, 'file') and not cb.file.closed:
+            cb.file.close()
+        env.close()
     return out
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--grid',type=int,choices=[4,7],default=7)
-    p.add_argument('--horizon',type=int)
-    p.add_argument('--timesteps',type=int,default=2000000)
-    p.add_argument('--seed',type=int,default=123)
-    p.add_argument('--n-envs',type=int,default=8)
-    p.add_argument('--threads',type=int,default=1)
-    p.add_argument('--eval-freq',type=int,default=50000)
-    p.add_argument('--validation-episodes',type=int,default=32)
-    p.add_argument('--eval-episodes',type=int,default=100)
-    p.add_argument('--objective',choices=['average','discounted'],default='discounted',
-                   help='Select paper global reward formula; PPO still uses gamma=0.995 in both modes')
-    p.add_argument('--reward-mode',choices=['progress','remaining'],help='Explicit override for global reward formula')
-    p.add_argument('--move-success',type=float,choices=[1.],default=1.)
-    p.add_argument('--dirt-increment-max',type=float,choices=[0.],default=0.)
+    p.add_argument('--grid', type=int, choices=[3,4,7], default=4)
+    p.add_argument('--horizon', type=int, default=2000)
+    p.add_argument('--timesteps', type=int, default=2000000)
+    p.add_argument('--seed', type=int, default=0, help='Run separately with seeds 0 through 9')
+    p.add_argument('--map-seed', type=int, default=2026, help='Keep identical across all ten training seeds')
+    p.add_argument('--n-envs', type=int, default=8)
+    p.add_argument('--threads', type=int, default=1)
+    p.add_argument('--eval-freq', type=int, default=50000)
+    p.add_argument('--mean-window', type=int, default=100)
+    p.add_argument('--learning-rate', type=float, default=1e-4)
+    p.add_argument('--final-learning-rate', type=float, default=1e-5)
+    p.add_argument('--lr-decay-fraction', type=float, default=1.,
+                   help='Fraction of training by which final learning rate is reached')
+    p.add_argument('--ent-coef', type=float, default=.03)
+    p.add_argument('--final-ent-coef', type=float,
+                   help='Final entropy coefficient; omitted keeps entropy constant')
+    p.add_argument('--entropy-decay-fraction', type=float, default=1.,
+                   help='Fraction of training by which final entropy coefficient is reached')
+    p.add_argument('--stay-cost', type=float, default=0.,
+                   help='Reward cost for Stay; 0.05 removes the free Stay trap')
+    p.add_argument('--move-cost', type=float, default=.05,
+                   help='Cost applied equally to valid and blocked movement commands')
+    p.add_argument('--blocked-move-penalty', type=float, default=0.,
+                   help='Additional penalty when movement hits a wall or obstacle')
+    p.add_argument('--away-charge-penalty', type=float, default=2.,
+                   help='Additional penalty for Charge away from the dock')
+    p.add_argument('--reward-mode', choices=['progress','remaining'], default='progress')
+    p.add_argument('--alpha-global', type=float, default=10.)
+    p.add_argument('--remaining-exponent', type=float, default=1.)
+    p.add_argument('--global-completion-bonus', type=float, default=0.)
+    p.add_argument('--observation-mode', choices=['local','global_current','local_global','local_global_stagnation'], default='local')
+    p.add_argument('--stagnation-beta', type=float, default=0.)
+    p.add_argument('--stagnation-cap', type=int, default=50)
     p.add_argument('--run-name')
-    p.add_argument('--config',help='Complete TaskConfig JSON; overrides task-related flags')
-    p.add_argument('--source-file',help='For pasted notebook cells: path to this same source to archive')
-    p.add_argument('--skip-test',action='store_true')
-    p.add_argument('-f',help=argparse.SUPPRESS)
-    args,unknown = p.parse_known_args(argv)
-    if unknown:
-        print(f"Ignoring notebook/unknown arguments: {unknown}",flush=True)
-    for key in ('horizon','timesteps','n_envs','threads','eval_freq','validation_episodes','eval_episodes'):
-        if getattr(args,key) is not None and getattr(args,key)<1:
+    p.add_argument('--output-root', default=str(LOG_ROOT))
+    p.add_argument('--config', help='Complete TaskConfig JSON; overrides task-related flags')
+    p.add_argument('--source-file', help='Exact source file when pasting into a notebook')
+    p.add_argument('-f', help=argparse.SUPPRESS)
+    args = p.parse_args(argv)
+    for key in ('horizon','timesteps','n_envs','threads','eval_freq','mean_window'):
+        if getattr(args, key) < 1:
             p.error(f'{key} must be positive')
+    if args.seed < 0 or args.map_seed < 0:
+        p.error('seed and map-seed must be nonnegative')
+    if (not np.isfinite(args.learning_rate) or not np.isfinite(args.final_learning_rate) or
+            not 0 <= args.final_learning_rate <= args.learning_rate or args.learning_rate <= 0):
+        p.error('require 0 <= final-learning-rate <= learning-rate < infinity and learning-rate > 0')
+    if (not np.isfinite(args.lr_decay_fraction) or
+            not 0 < args.lr_decay_fraction <= 1):
+        p.error('lr-decay-fraction must be in (0, 1]')
+    if not np.isfinite(args.ent_coef) or args.ent_coef < 0:
+        p.error('ent-coef must be finite and nonnegative')
+    if (args.final_ent_coef is not None and
+            (not np.isfinite(args.final_ent_coef) or
+             not 0 <= args.final_ent_coef <= args.ent_coef)):
+        p.error('final-ent-coef must be finite and between zero and ent-coef')
+    if (not np.isfinite(args.entropy_decay_fraction) or
+            not 0 < args.entropy_decay_fraction <= 1):
+        p.error('entropy-decay-fraction must be in (0, 1]')
+    if not np.isfinite(args.stay_cost) or args.stay_cost < 0:
+        p.error('stay-cost must be finite and nonnegative')
+    if not np.isfinite(args.move_cost) or args.move_cost < 0:
+        p.error('move-cost must be finite and nonnegative')
+    if not np.isfinite(args.blocked_move_penalty) or args.blocked_move_penalty < 0:
+        p.error('blocked-move-penalty must be finite and nonnegative')
+    if not np.isfinite(args.away_charge_penalty) or args.away_charge_penalty < 0:
+        p.error('away-charge-penalty must be finite and nonnegative')
+    if not np.isfinite(args.alpha_global) or args.alpha_global <= 0:
+        p.error('alpha-global must be finite and positive')
+    if not np.isfinite(args.remaining_exponent) or args.remaining_exponent <= 0:
+        p.error('remaining-exponent must be finite and positive')
+    if not np.isfinite(args.global_completion_bonus) or args.global_completion_bonus < 0:
+        p.error('global-completion-bonus must be finite and nonnegative')
+    if not np.isfinite(args.stagnation_beta) or args.stagnation_beta < 0 or args.stagnation_cap < 1:
+        p.error('stagnation-beta must be nonnegative and stagnation-cap must be positive')
     run(args)
     return 0
 
 
-if __name__=='__main__':
-    flags = {'--objective','--timesteps','--seed','--eval-episodes','--grid','--horizon',
-             '--n-envs','--threads','--eval-freq','--validation-episodes','--reward-mode',
-             '--move-success','--dirt-increment-max','--run-name','--config','--source-file','--skip-test','--help','-h'}
-    if any(x.split('=',1)[0] in flags for x in sys.argv[1:]):
-        raise SystemExit(main())
-    # Next stage: 7x7. Completed 4x4 runs retain their exact source snapshots.
-    raise SystemExit(main(['--objective','discounted','--grid','7','--horizon','2000','--timesteps','2000000',
-                           '--seed','123','--eval-episodes','100']))
+if __name__ == '__main__':
+    main()
