@@ -316,6 +316,8 @@ class LearningCurveCallback(BaseCallback):
         self.next_eval = freq
         self.history = []
         self.episodes = 0
+        self.critic_history = []
+        self.critic_observations = None
 
     def _on_training_start(self):
         self.file = (self.out/'learning_curve.csv').open('w', newline='', encoding='utf-8')
@@ -341,6 +343,19 @@ class LearningCurveCallback(BaseCallback):
                                  remaining_dirt=metrics['mean_final_dirt'],
                                  depletions=metrics['mean_depletions']))
         save_rows(self.out/'policy_eval.csv', self.history)
+        if self.critic_observations is not None:
+            with torch.no_grad():
+                tensor = torch.as_tensor(self.critic_observations, device=self.model.device)
+                features = self.model.policy.mlp_extractor.value_net(tensor)
+                values = self.model.policy.value_net(features).flatten()
+            self.critic_history.append(dict(
+                timesteps=self.num_timesteps,
+                value_min=float(values.min()), value_max=float(values.max()),
+                value_std=float(values.std()),
+                tanh_saturated_fraction=float((features.abs() > .99).float().mean()),
+                **{key.replace('train/', ''): float(self.model.logger.name_to_value.get(key, float('nan')))
+                   for key in ('train/value_loss', 'train/explained_variance', 'train/approx_kl', 'train/entropy_loss')}))
+            save_rows(self.out/'critic_diagnostics.csv', self.critic_history)
         print(f"[{self.num_timesteps:,}] train mean={np.mean(self.recent) if self.recent else float('nan'):.2f} "
               f"argmax reward={metrics['mean_reward']:.2f} dirt={metrics['mean_final_dirt']:g}", flush=True)
 
@@ -351,6 +366,10 @@ class LearningCurveCallback(BaseCallback):
             self.next_eval = (self.num_timesteps // self.freq + 1) * self.freq
 
     def _on_rollout_end(self):
+        # SB3 resets the buffer before _on_rollout_start; preserve real observations
+        # here for diagnostics after the following optimizer update.
+        observations = self.model.rollout_buffer.observations.reshape(-1, self.model.observation_space.shape[0])
+        self.critic_observations = observations[::8].copy()
         # The following PPO update uses this coefficient. The last full rollout
         # therefore receives exactly ent_coef_end even when SB3 rounds the budget.
         self._set_entropy()
@@ -409,6 +428,16 @@ def snapshot_source(out, source_file=None):
     target = out/'source_snapshot.py'
     target.write_text(text,encoding='utf-8')
     return hashlib.sha256(target.read_bytes()).hexdigest()
+
+
+class ScaleTrainingReward(gym.RewardWrapper):
+    """Place outside Monitor so episode logs retain original reward units."""
+    def __init__(self, env, scale):
+        super().__init__(env)
+        self.scale = scale
+
+    def reward(self, reward):
+        return self.scale * reward
 
 
 def run(args):
@@ -476,7 +505,7 @@ def run(args):
                                   numpy=np.__version__, gymnasium=gym.__version__,
                                   stable_baselines3=stable_baselines3.__version__))
     write_json(out/'manifest.json', manifest)
-    env = DummyVecEnv([lambda: Monitor(StandaloneCleaningRobotEnv(config))
+    env = DummyVecEnv([lambda: ScaleTrainingReward(Monitor(StandaloneCleaningRobotEnv(config)), args.reward_scale)
                        for _ in range(args.n_envs)])
     env.seed(args.seed)
     # Smaller updates and a nonzero LR floor reduce late-policy drift; not a convergence guarantee.
@@ -521,6 +550,8 @@ def main(argv=None):
     p.add_argument('--map-seed', type=int, default=2026, help='Keep identical across all ten training seeds')
     p.add_argument('--n-envs', type=int, default=8)
     p.add_argument('--threads', type=int, default=1)
+    p.add_argument('--reward-scale', type=float, default=1.,
+                   help='Positive training reward multiplier; evaluation and episode logs use original units')
     p.add_argument('--eval-freq', type=int, default=50000)
     p.add_argument('--mean-window', type=int, default=100)
     p.add_argument('--learning-rate', type=float, default=1e-4)
@@ -553,6 +584,8 @@ def main(argv=None):
     p.add_argument('--source-file', help='Exact source file when pasting into a notebook')
     p.add_argument('-f', help=argparse.SUPPRESS)
     args = p.parse_args(argv)
+    if not np.isfinite(args.reward_scale) or args.reward_scale <= 0:
+        p.error('reward-scale must be finite and positive')
     for key in ('horizon','timesteps','n_envs','threads','eval_freq','mean_window'):
         if getattr(args, key) < 1:
             p.error(f'{key} must be positive')

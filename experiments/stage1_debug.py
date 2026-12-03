@@ -17,6 +17,21 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding='utf-8'))
 
 
+def json_safe(value):
+    """Convert model metadata to stable, human-readable JSON values."""
+    if value is None or isinstance(value, (str, int, float, bool)):
+        return value
+    if isinstance(value, np.generic):
+        return value.item()
+    if isinstance(value, dict):
+        return {str(k): json_safe(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [json_safe(v) for v in value]
+    if isinstance(value, type):
+        return f'{value.__module__}.{value.__qualname__}'
+    return str(value)
+
+
 def stage1_manifest(model_path):
     path = Path(model_path)
     path = path/'best_model.zip' if path.is_dir() else path
@@ -87,6 +102,24 @@ def snapshot_environment(run_dir):
     return getattr(module,env_class)(module.TaskConfig(**manifest['config'])), manifest
 
 
+def inference_load_overrides(manifest):
+    """Replace serialized training schedules that are irrelevant to inference.
+
+    Cloudpickle functions saved by a newer Python runtime may not deserialize on
+    an older local Python.  SB3 accepts these replacements before unpickling the
+    saved data; model parameters and policy outputs are not modified.
+    """
+    arguments = manifest.get('arguments', {})
+    learning_rate = float(arguments.get(
+        'final_learning_rate', arguments.get('learning_rate', 3e-4)))
+    clip_range = float(arguments.get('clip_range', .2))
+    return {
+        'learning_rate': learning_rate,
+        'lr_schedule': lambda _remaining: learning_rate,
+        'clip_range': clip_range,
+    }
+
+
 def state_record(env):
     return dict(position=list(env.pos),battery=env.battery,step=env.steps,
                 total_dirt=sum(env.dirt.values()),depletions=env.depletions,
@@ -146,7 +179,8 @@ class DebugSession:
                 self.viewer_overrides['static_viewer_spawn'] = True
             self.viewer_overrides['dirt_spawn_probability'] = spawn_probability
         self.masked = self.manifest['algorithm']=='MaskablePPO'
-        self.model = (MaskablePPO if self.masked else PPO).load(self.path,device='cpu')
+        self.model = (MaskablePPO if self.masked else PPO).load(
+            self.path, device='cpu', custom_objects=inference_load_overrides(self.manifest))
         if self.model.observation_space != self.env.observation_space or self.model.action_space != self.env.action_space:
             raise ValueError('Checkpoint spaces do not match the saved environment')
         self.results = read_json(self.run_dir/'results.json') if (self.run_dir/'results.json').exists() else {}
@@ -255,6 +289,8 @@ class DebugSession:
             with path.open(encoding='utf-8') as f:
                 next(f)
                 episodes += sum(1 for _ in csv.DictReader(f))
+        if not episodes:
+            episodes = self.results.get('completed_episodes', 0)
         return dict(model=str(self.path),run_directory=str(self.run_dir),model_sha256=hashlib.sha256(self.path.read_bytes()).hexdigest(),
                     source_sha256=self.manifest['source_sha256'],source_verified=True,
                     algorithm=self.manifest['algorithm'],observation_features=int(self.env.observation_space.shape[0]),
@@ -269,13 +305,13 @@ class DebugSession:
                     viewer_overrides=self.viewer_overrides,
                     ppo={k:getattr(self.model,k) for k in ('n_steps','batch_size','n_epochs','gamma','gae_lambda',
                                                          'ent_coef','max_grad_norm','target_kl','learning_rate')},
-                    policy_kwargs=self.model.policy_kwargs,evaluations=self.results.get('evaluations',{}),
+                    policy_kwargs=json_safe(self.model.policy_kwargs),evaluations=self.results.get('evaluations',{}),
                     note='Single-episode sampling is reproducible here; its RNG sequence differs from batched test evaluation.')
 
     def export(self, path):
         data = dict(schema_version=1,summary=self.summary(),environment_seed=self.seed,
                     policy_seed=self.policy_seed,trace=self.trace)
-        Path(path).write_text(json.dumps(data,indent=2),encoding='utf-8')
+        Path(path).write_text(json.dumps(json_safe(data),indent=2),encoding='utf-8')
 
     def close(self):
         self.env.close()

@@ -1,0 +1,47 @@
+{
+  "4x4": {
+    "initial_dirt": 15.0,
+    "normalized_dirt": 0.017154782326859404,
+    "near_clean": 0.9800138461538469,
+    "final_dirt": 0.37744799603076984,
+    "coverage": 0.9792307692307693,
+    "depletions": 0.015,
+    "blocked": 0.285,
+    "away_charge": 0.0,
+    "stay": 0.0,
+    "clean_actions": 30.82,
+    "dirt_removed": 15.854133518194416,
+    "episodes": 200,
+    "depletion_free_fraction": 0.985
+  },
+  "7x7": {
+    "initial_dirt": 36.0,
+    "normalized_dirt": 0.03083283621984672,
+    "near_clean": 0.9574260465116262,
+    "final_dirt": 1.8853651339195288,
+    "coverage": 0.9274418604651163,
+    "depletions": 0.0,
+    "blocked": 0.0,
+    "away_charge": 0.0,
+    "stay": 0.0,
+    "clean_actions": 63.515,
+    "dirt_removed": 37.884851570207886,
+    "episodes": 200,
+    "depletion_free_fraction": 1.0
+  },
+  "10x10": {
+    "initial_dirt": 88.0,
+    "normalized_dirt": 0.08935725169868683,
+    "near_clean": 0.8383632978723358,
+    "final_dirt": 8.88315872122249,
+    "coverage": 0.8727659574468086,
+    "depletions": 4.255,
+    "blocked": 0.0,
+    "away_charge": 0.0,
+    "stay": 0.0,
+    "clean_actions": 110.645,
+    "dirt_removed": 86.71210050722475,
+    "episodes": 200,
+    "depletion_free_fraction": 0.0
+  }
+}

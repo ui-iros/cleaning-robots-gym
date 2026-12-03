@@ -1,0 +1,27 @@
+{
+  "run": "s1-4x4-local14-scale001-seed3-3m",
+  "clean_step": 25,
+  "blocked": 0,
+  "invalid": 298,
+  "actions": {
+    "S": 3,
+    "Clean": 15,
+    "E": 3,
+    "N": 3,
+    "W": 2,
+    "Stay": 176,
+    "Charge": 298
+  },
+  "after_clean": {
+    "W": 1,
+    "Stay": 176,
+    "Charge": 298
+  },
+  "final_dirt": 0.0,
+  "depletions": 0,
+  "final_battery": 41.39999999999975,
+  "final_pos": [
+    1,
+    2
+  ]
+}

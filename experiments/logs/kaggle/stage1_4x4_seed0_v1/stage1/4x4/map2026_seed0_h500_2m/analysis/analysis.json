@@ -1,0 +1,248 @@
+{
+  "source_hash_verified": true,
+  "model_sha256": "cadfde146804af0d24013208028e93ed2c46f3fc37f1e53823c4a091faa66992",
+  "local_versions": {
+    "torch": "2.14.1+cu126",
+    "numpy": "2.4.6"
+  },
+  "load_note": "Python-version-specific serialized optimizer schedules replaced for inference only. Weights unchanged; local versions differ from Kaggle. Argmax return and final dirt match recorded Kaggle evaluation.",
+  "dock_observation_alias": true,
+  "initial_dirt_map": {
+    "(1, 2)": 0,
+    "(1, 3)": 1,
+    "(1, 4)": 1,
+    "(2, 1)": 0,
+    "(2, 2)": 0,
+    "(2, 4)": 2,
+    "(3, 1)": 3,
+    "(3, 3)": 0,
+    "(3, 4)": 1,
+    "(4, 1)": 0,
+    "(4, 2)": 3,
+    "(4, 3)": 3,
+    "(4, 4)": 1
+  },
+  "evaluation_note": "Posthoc local evaluation on same fixed map. Sampled 100 episodes measure action sampling variability, not map generalization or training-seed robustness.",
+  "evaluation": {
+    "argmax": {
+      "episodes": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_final_dirt": 15.0,
+      "mean_steps": 500.0,
+      "mean_reward": -0.39999999999999997,
+      "mean_depletions": 0.0,
+      "depletion_free_success_rate": 0.0,
+      "deterministic_policy": true,
+      "policy_seed": 4242,
+      "failed_seeds": [
+        2026
+      ],
+      "mean_action_counts": {
+        "N": 0.0,
+        "S": 0.0,
+        "E": 0.0,
+        "W": 0.0,
+        "Clean": 0.0,
+        "Charge": 8.0,
+        "Stay": 492.0
+      },
+      "mean_invalid_actions": 0.0,
+      "reward_std": 0.0
+    },
+    "sampled": {
+      "episodes": 100,
+      "successes": 98,
+      "success_rate": 0.98,
+      "mean_final_dirt": 0.02,
+      "mean_steps": 500.0,
+      "mean_reward": 63.0435256410263,
+      "mean_depletions": 0.0,
+      "depletion_free_success_rate": 0.98,
+      "deterministic_policy": false,
+      "policy_seed": 4242,
+      "failed_seeds": [
+        11,
+        72
+      ],
+      "mean_action_counts": {
+        "N": 92.2,
+        "S": 38.67,
+        "E": 14.69,
+        "W": 45.91,
+        "Clean": 15.16,
+        "Charge": 54.16,
+        "Stay": 239.21
+      },
+      "mean_invalid_actions": 93.1,
+      "reward_std": 2.286527361722118
+    }
+  },
+  "training_windows": [
+    {
+      "start": 0,
+      "end": 100000,
+      "episodes": 200,
+      "mean": -616.023333225,
+      "std": 1049.7918618937404,
+      "min": -4864.767949,
+      "max": 3.694872
+    },
+    {
+      "start": 100000,
+      "end": 400000,
+      "episodes": 600,
+      "mean": 22.085668910000003,
+      "std": 30.747279476754127,
+      "min": -168.292308,
+      "max": 57.146154
+    },
+    {
+      "start": 400000,
+      "end": 800000,
+      "episodes": 800,
+      "mean": 53.150618745,
+      "std": 4.9013318704729425,
+      "min": 34.346154,
+      "max": 62.596154
+    },
+    {
+      "start": 800000,
+      "end": 1200000,
+      "episodes": 800,
+      "mean": 58.71146330125,
+      "std": 4.484295653909006,
+      "min": 15.438462,
+      "max": 68.546154
+    },
+    {
+      "start": 1200000,
+      "end": 1600000,
+      "episodes": 800,
+      "mean": 60.723496957500004,
+      "std": 3.43439760763001,
+      "min": 45.546154,
+      "max": 68.946154
+    },
+    {
+      "start": 1600000,
+      "end": 2000896,
+      "episodes": 800,
+      "mean": 61.34371811,
+      "std": 2.873791980008015,
+      "min": 50.539744,
+      "max": 67.196154
+    }
+  ],
+  "largest_training_episode_drop": {
+    "timestep": 12000,
+    "change": -1354.71282
+  },
+  "last_100_mean": 61.74120529000002,
+  "last_100_std": 2.7565328692861164,
+  "network": "ActorCriticPolicy(\n  (features_extractor): FlattenExtractor(\n    (flatten): Flatten(start_dim=1, end_dim=-1)\n  )\n  (pi_features_extractor): FlattenExtractor(\n    (flatten): Flatten(start_dim=1, end_dim=-1)\n  )\n  (vf_features_extractor): FlattenExtractor(\n    (flatten): Flatten(start_dim=1, end_dim=-1)\n  )\n  (mlp_extractor): MlpExtractor(\n    (policy_net): Sequential(\n      (0): Linear(in_features=14, out_features=128, bias=True)\n      (1): Tanh()\n      (2): Linear(in_features=128, out_features=128, bias=True)\n      (3): Tanh()\n    )\n    (value_net): Sequential(\n      (0): Linear(in_features=14, out_features=128, bias=True)\n      (1): Tanh()\n      (2): Linear(in_features=128, out_features=128, bias=True)\n      (3): Tanh()\n    )\n  )\n  (action_net): Linear(in_features=128, out_features=7, bias=True)\n  (value_net): Linear(in_features=128, out_features=1, bias=True)\n)",
+  "trace_samples": [
+    {
+      "step": 1,
+      "row": 1,
+      "col": 1,
+      "battery": 100.0,
+      "action": "Stay",
+      "reward": 0.0,
+      "dirt_remaining": 15,
+      "critic_value": 3.6900713443756104,
+      "p_N": 0.131377175450325,
+      "p_S": 0.12473522126674652,
+      "p_E": 0.004054052289575338,
+      "p_W": 0.08258712291717529,
+      "p_Clean": 1.0038784239441156e-06,
+      "p_Charge": 0.040544293820858,
+      "p_Stay": 0.6167012453079224
+    },
+    {
+      "step": 8,
+      "row": 1,
+      "col": 1,
+      "battery": 99.30000000000004,
+      "action": "Stay",
+      "reward": 0.0,
+      "dirt_remaining": 15,
+      "critic_value": 3.5815412998199463,
+      "p_N": 0.13332664966583252,
+      "p_S": 0.1164935901761055,
+      "p_E": 0.003937949426472187,
+      "p_W": 0.08410470187664032,
+      "p_Clean": 9.493747938904562e-07,
+      "p_Charge": 0.04682439938187599,
+      "p_Stay": 0.6153117418289185
+    },
+    {
+      "step": 9,
+      "row": 1,
+      "col": 1,
+      "battery": 99.20000000000005,
+      "action": "Stay",
+      "reward": 0.0,
+      "dirt_remaining": 15,
+      "critic_value": 3.566269636154175,
+      "p_N": 0.1335911601781845,
+      "p_S": 0.11534614861011505,
+      "p_E": 0.003921187948435545,
+      "p_W": 0.08431392908096313,
+      "p_Clean": 9.417408364242874e-07,
+      "p_Charge": 0.047793347388505936,
+      "p_Stay": 0.6150332093238831
+    },
+    {
+      "step": 10,
+      "row": 1,
+      "col": 1,
+      "battery": 99.10000000000005,
+      "action": "Stay",
+      "reward": 0.0,
+      "dirt_remaining": 15,
+      "critic_value": 3.5510542392730713,
+      "p_N": 0.1338520050048828,
+      "p_S": 0.11420612782239914,
+      "p_E": 0.0039043778087943792,
+      "p_W": 0.08452113717794418,
+      "p_Clean": 9.341449640487554e-07,
+      "p_Charge": 0.04878120496869087,
+      "p_Stay": 0.6147342324256897
+    },
+    {
+      "step": 101,
+      "row": 1,
+      "col": 1,
+      "battery": 90.00000000000057,
+      "action": "Stay",
+      "reward": 0.0,
+      "dirt_remaining": 15,
+      "critic_value": 2.3896267414093018,
+      "p_N": 0.1314966082572937,
+      "p_S": 0.03805005922913551,
+      "p_E": 0.002199428854510188,
+      "p_W": 0.08735678344964981,
+      "p_Clean": 3.799945318405662e-07,
+      "p_Charge": 0.25996145606040955,
+      "p_Stay": 0.48093530535697937
+    },
+    {
+      "step": 500,
+      "row": 1,
+      "col": 1,
+      "battery": 90.90000000000279,
+      "action": "Stay",
+      "reward": 0.0,
+      "dirt_remaining": 15,
+      "critic_value": 2.4864907264709473,
+      "p_N": 0.13482864201068878,
+      "p_S": 0.043381478637456894,
+      "p_E": 0.002379282144829631,
+      "p_W": 0.08908985555171967,
+      "p_Clean": 4.236539723478927e-07,
+      "p_Charge": 0.22579991817474365,
+      "p_Stay": 0.5045204758644104
+    }
+  ]
+}

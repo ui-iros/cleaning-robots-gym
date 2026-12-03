@@ -1,0 +1,465 @@
+[{"stream_name":"stderr","time":8.295779993,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.295865563,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.295870656,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.29587373,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.030888228,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.030925644,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.030932003,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.030936471,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":19.96325144,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":19.963289077,"data":"I0000 00:00:1795333854.354973      54 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":20.166537494,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":20.166575045,"data":"I0000 00:00:1795333854.354973      54 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":20.166581,"data":"\n"}
+,{"stream_name":"stderr","time":20.166591696,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":20.16659586,"data":"I0000 00:00:1795333854.354973      54 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":33.992210804,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":33.992249389,"data":"I0000 00:00:1795333868.385252      54 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":34.195170048,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":34.195198714,"data":"I0000 00:00:1795333868.385252      54 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":34.195205415,"data":"\n"}
+,{"stream_name":"stderr","time":34.195209498,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":34.195213809,"data":"I0000 00:00:1795333868.385252      54 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":39.917907,"data":"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\n"}
+,{"stream_name":"stderr","time":39.917936281,"data":"Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\n"}
+,{"stream_name":"stderr","time":39.917942025,"data":"Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.\n"}
+,{"stream_name":"stderr","time":39.917946493,"data":"See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n"}
+,{"stream_name":"stderr","time":40.121052311,"data":"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\n"}
+,{"stream_name":"stderr","time":40.121125285,"data":"Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\n"}
+,{"stream_name":"stderr","time":40.121133225,"data":"Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.\n"}
+,{"stream_name":"stderr","time":40.12113819,"data":"See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n"}
+,{"stream_name":"stderr","time":40.12114345,"data":"\n"}
+,{"stream_name":"stderr","time":40.121147528,"data":"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\n"}
+,{"stream_name":"stderr","time":40.121151987,"data":"Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\n"}
+,{"stream_name":"stderr","time":40.121156832,"data":"Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.\n"}
+,{"stream_name":"stderr","time":40.121161361,"data":"See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n"}
+,{"stream_name":"stdout","time":46.257557698,"data":"Output: /kaggle/working/stage1/7x7/map2026_seed0_h2000_10m_explorefix_a20_stay1 | seed=0 | fixed map=2026 | budget=10,000,000\n"}
+,{"stream_name":"stdout","time":46.463081552,"data":"Output: /kaggle/working/stage1/7x7/map2026_seed0_h2000_10m_explorefix_a20_stay1 | seed=0 | fixed map=2026 | budget=10,000,000\n"}
+,{"stream_name":"stdout","time":47.510552171,"data":"[0] train mean=nan argmax reward=-15362.79 dirt=36\n"}
+,{"stream_name":"stdout","time":47.713830541,"data":"[0] train mean=nan argmax reward=-15362.79 dirt=36\n"}
+,{"stream_name":"stdout","time":63.496620754,"data":"[51,200] train mean=-16406.65 argmax reward=-15262.79 dirt=36\n"}
+,{"stream_name":"stdout","time":63.699750667,"data":"[51,200] train mean=-16406.65 argmax reward=-15262.79 dirt=36\n"}
+,{"stream_name":"stdout","time":78.728449642,"data":"[100,352] train mean=-13021.09 argmax reward=-15262.79 dirt=36\n"}
+,{"stream_name":"stdout","time":78.932872337,"data":"[100,352] train mean=-13021.09 argmax reward=-15262.79 dirt=36\n"}
+,{"stream_name":"stdout","time":94.515800053,"data":"[151,552] train mean=-11873.86 argmax reward=-15262.79 dirt=36\n"}
+,{"stream_name":"stdout","time":94.719237051,"data":"[151,552] train mean=-11873.86 argmax reward=-15262.79 dirt=36\n"}
+,{"stream_name":"stdout","time":109.60493989,"data":"[200,704] train mean=-11330.61 argmax reward=-12099.79 dirt=36\n"}
+,{"stream_name":"stdout","time":109.811069222,"data":"[200,704] train mean=-11330.61 argmax reward=-12099.79 dirt=36\n"}
+,{"stream_name":"stdout","time":125.442921003,"data":"[251,904] train mean=-9773.87 argmax reward=-12102.79 dirt=36\n"}
+,{"stream_name":"stdout","time":125.646132927,"data":"[251,904] train mean=-9773.87 argmax reward=-12102.79 dirt=36\n"}
+,{"stream_name":"stdout","time":140.598242475,"data":"[301,056] train mean=-9773.47 argmax reward=-12102.79 dirt=36\n"}
+,{"stream_name":"stdout","time":140.804516609,"data":"[301,056] train mean=-9773.47 argmax reward=-12102.79 dirt=36\n"}
+,{"stream_name":"stdout","time":155.828749523,"data":"[350,208] train mean=-9797.32 argmax reward=-12100.29 dirt=36\n"}
+,{"stream_name":"stdout","time":156.031887497,"data":"[350,208] train mean=-9797.32 argmax reward=-12100.29 dirt=36\n"}
+,{"stream_name":"stdout","time":171.632387959,"data":"[401,408] train mean=-9863.70 argmax reward=-12098.79 dirt=36\n"}
+,{"stream_name":"stdout","time":171.837100895,"data":"[401,408] train mean=-9863.70 argmax reward=-12098.79 dirt=36\n"}
+,{"stream_name":"stdout","time":186.740427672,"data":"[450,560] train mean=-9757.45 argmax reward=-12097.79 dirt=36\n"}
+,{"stream_name":"stdout","time":186.943023811,"data":"[450,560] train mean=-9757.45 argmax reward=-12097.79 dirt=36\n"}
+,{"stream_name":"stdout","time":202.497404965,"data":"[501,760] train mean=-9647.64 argmax reward=-12098.29 dirt=36\n"}
+,{"stream_name":"stdout","time":202.702350273,"data":"[501,760] train mean=-9647.64 argmax reward=-12098.29 dirt=36\n"}
+,{"stream_name":"stdout","time":217.687896758,"data":"[550,912] train mean=-9455.29 argmax reward=-12098.29 dirt=36\n"}
+,{"stream_name":"stdout","time":217.890623499,"data":"[550,912] train mean=-9455.29 argmax reward=-12098.29 dirt=36\n"}
+,{"stream_name":"stdout","time":232.991212572,"data":"[600,064] train mean=-9338.74 argmax reward=-12099.79 dirt=36\n"}
+,{"stream_name":"stdout","time":233.19755946,"data":"[600,064] train mean=-9338.74 argmax reward=-12099.79 dirt=36\n"}
+,{"stream_name":"stdout","time":248.728904104,"data":"[651,264] train mean=-9315.41 argmax reward=-12097.29 dirt=36\n"}
+,{"stream_name":"stdout","time":248.932273412,"data":"[651,264] train mean=-9315.41 argmax reward=-12097.29 dirt=36\n"}
+,{"stream_name":"stdout","time":264.017448293,"data":"[700,416] train mean=-9219.14 argmax reward=-12098.29 dirt=36\n"}
+,{"stream_name":"stdout","time":264.224060325,"data":"[700,416] train mean=-9219.14 argmax reward=-12098.29 dirt=36\n"}
+,{"stream_name":"stdout","time":279.814842211,"data":"[751,616] train mean=-9254.84 argmax reward=-15262.79 dirt=36\n"}
+,{"stream_name":"stdout","time":280.017919113,"data":"[751,616] train mean=-9254.84 argmax reward=-15262.79 dirt=36\n"}
+,{"stream_name":"stdout","time":295.208003344,"data":"[800,768] train mean=-9108.57 argmax reward=-12098.29 dirt=36\n"}
+,{"stream_name":"stdout","time":295.412792033,"data":"[800,768] train mean=-9108.57 argmax reward=-12098.29 dirt=36\n"}
+,{"stream_name":"stdout","time":311.043237864,"data":"[851,968] train mean=-9080.53 argmax reward=-12097.29 dirt=36\n"}
+,{"stream_name":"stdout","time":311.246408092,"data":"[851,968] train mean=-9080.53 argmax reward=-12097.29 dirt=36\n"}
+,{"stream_name":"stdout","time":326.258933344,"data":"[901,120] train mean=-9042.38 argmax reward=-12095.79 dirt=36\n"}
+,{"stream_name":"stdout","time":326.463957881,"data":"[901,120] train mean=-9042.38 argmax reward=-12095.79 dirt=36\n"}
+,{"stream_name":"stdout","time":341.378356845,"data":"[950,272] train mean=-8876.74 argmax reward=-11262.79 dirt=36\n"}
+,{"stream_name":"stdout","time":341.581746886,"data":"[950,272] train mean=-8876.74 argmax reward=-11262.79 dirt=36\n"}
+,{"stream_name":"stdout","time":357.135762029,"data":"[1,001,472] train mean=-8897.44 argmax reward=-11262.79 dirt=36\n"}
+,{"stream_name":"stdout","time":357.340968248,"data":"[1,001,472] train mean=-8897.44 argmax reward=-11262.79 dirt=36\n"}
+,{"stream_name":"stdout","time":372.364050638,"data":"[1,050,624] train mean=-8754.18 argmax reward=-10110.32 dirt=32\n"}
+,{"stream_name":"stdout","time":372.566903945,"data":"[1,050,624] train mean=-8754.18 argmax reward=-10110.32 dirt=32\n"}
+,{"stream_name":"stdout","time":388.331501496,"data":"[1,101,824] train mean=-8615.87 argmax reward=-10112.63 dirt=32\n"}
+,{"stream_name":"stdout","time":388.536620778,"data":"[1,101,824] train mean=-8615.87 argmax reward=-10112.63 dirt=32\n"}
+,{"stream_name":"stdout","time":403.594819212,"data":"[1,150,976] train mean=-8657.02 argmax reward=-11262.79 dirt=36\n"}
+,{"stream_name":"stdout","time":403.797605558,"data":"[1,150,976] train mean=-8657.02 argmax reward=-11262.79 dirt=36\n"}
+,{"stream_name":"stdout","time":418.835370073,"data":"[1,200,128] train mean=-8533.23 argmax reward=-11262.79 dirt=36\n"}
+,{"stream_name":"stdout","time":419.040945639,"data":"[1,200,128] train mean=-8533.23 argmax reward=-11262.79 dirt=36\n"}
+,{"stream_name":"stdout","time":434.906939372,"data":"[1,251,328] train mean=-8548.37 argmax reward=-11262.79 dirt=36\n"}
+,{"stream_name":"stdout","time":435.10986829,"data":"[1,251,328] train mean=-8548.37 argmax reward=-11262.79 dirt=36\n"}
+,{"stream_name":"stdout","time":450.216840305,"data":"[1,300,480] train mean=-8564.19 argmax reward=-9168.03 dirt=29\n"}
+,{"stream_name":"stdout","time":450.42261703,"data":"[1,300,480] train mean=-8564.19 argmax reward=-9168.03 dirt=29\n"}
+,{"stream_name":"stdout","time":466.008253286,"data":"[1,351,680] train mean=-8450.62 argmax reward=-9802.70 dirt=31\n"}
+,{"stream_name":"stdout","time":466.211240328,"data":"[1,351,680] train mean=-8450.62 argmax reward=-9802.70 dirt=31\n"}
+,{"stream_name":"stdout","time":481.148788954,"data":"[1,400,832] train mean=-8350.77 argmax reward=-9803.54 dirt=31\n"}
+,{"stream_name":"stdout","time":481.354441005,"data":"[1,400,832] train mean=-8350.77 argmax reward=-9803.54 dirt=31\n"}
+,{"stream_name":"stdout","time":496.853421452,"data":"[1,452,032] train mean=-8293.06 argmax reward=-9803.70 dirt=31\n"}
+,{"stream_name":"stdout","time":497.056242003,"data":"[1,452,032] train mean=-8293.06 argmax reward=-9803.70 dirt=31\n"}
+,{"stream_name":"stdout","time":512.140845185,"data":"[1,501,184] train mean=-8135.58 argmax reward=-11262.79 dirt=36\n"}
+,{"stream_name":"stdout","time":512.346116265,"data":"[1,501,184] train mean=-8135.58 argmax reward=-11262.79 dirt=36\n"}
+,{"stream_name":"stdout","time":527.430121018,"data":"[1,550,336] train mean=-8091.38 argmax reward=-9170.48 dirt=29\n"}
+,{"stream_name":"stdout","time":527.633084497,"data":"[1,550,336] train mean=-8091.38 argmax reward=-9170.48 dirt=29\n"}
+,{"stream_name":"stdout","time":543.274167033,"data":"[1,601,536] train mean=-8054.65 argmax reward=-9171.17 dirt=29\n"}
+,{"stream_name":"stdout","time":543.479634401,"data":"[1,601,536] train mean=-8054.65 argmax reward=-9171.17 dirt=29\n"}
+,{"stream_name":"stdout","time":558.569233317,"data":"[1,650,688] train mean=-7919.45 argmax reward=-10009.25 dirt=32\n"}
+,{"stream_name":"stdout","time":558.771985998,"data":"[1,650,688] train mean=-7919.45 argmax reward=-10009.25 dirt=32\n"}
+,{"stream_name":"stdout","time":574.521412952,"data":"[1,701,888] train mean=-7846.07 argmax reward=-9481.44 dirt=30\n"}
+,{"stream_name":"stdout","time":574.729180537,"data":"[1,701,888] train mean=-7846.07 argmax reward=-9481.44 dirt=30\n"}
+,{"stream_name":"stdout","time":590.063735973,"data":"[1,751,040] train mean=-7718.49 argmax reward=-9485.54 dirt=30\n"}
+,{"stream_name":"stdout","time":590.266469883,"data":"[1,751,040] train mean=-7718.49 argmax reward=-9485.54 dirt=30\n"}
+,{"stream_name":"stdout","time":605.816121302,"data":"[1,800,192] train mean=-7578.79 argmax reward=-9401.97 dirt=30\n"}
+,{"stream_name":"stdout","time":606.021895513,"data":"[1,800,192] train mean=-7578.79 argmax reward=-9401.97 dirt=30\n"}
+,{"stream_name":"stdout","time":622.129453786,"data":"[1,851,392] train mean=-7378.68 argmax reward=-8461.97 dirt=27\n"}
+,{"stream_name":"stdout","time":622.332302782,"data":"[1,851,392] train mean=-7378.68 argmax reward=-8461.97 dirt=27\n"}
+,{"stream_name":"stdout","time":638.529993519,"data":"[1,900,544] train mean=-7195.23 argmax reward=-9096.92 dirt=29\n"}
+,{"stream_name":"stdout","time":638.735793789,"data":"[1,900,544] train mean=-7195.23 argmax reward=-9096.92 dirt=29\n"}
+,{"stream_name":"stdout","time":655.499974106,"data":"[1,951,744] train mean=-7062.21 argmax reward=-9104.41 dirt=29\n"}
+,{"stream_name":"stdout","time":655.702632373,"data":"[1,951,744] train mean=-7062.21 argmax reward=-9104.41 dirt=29\n"}
+,{"stream_name":"stdout","time":671.568339273,"data":"[2,000,896] train mean=-6774.04 argmax reward=-11274.79 dirt=36\n"}
+,{"stream_name":"stdout","time":671.77442496,"data":"[2,000,896] train mean=-6774.04 argmax reward=-11274.79 dirt=36\n"}
+,{"stream_name":"stdout","time":687.18428235,"data":"[2,050,048] train mean=-6634.55 argmax reward=-7843.15 dirt=25\n"}
+,{"stream_name":"stdout","time":687.387260072,"data":"[2,050,048] train mean=-6634.55 argmax reward=-7843.15 dirt=25\n"}
+,{"stream_name":"stdout","time":703.441366012,"data":"[2,101,248] train mean=-6441.85 argmax reward=-9488.49 dirt=30\n"}
+,{"stream_name":"stdout","time":703.647389512,"data":"[2,101,248] train mean=-6441.85 argmax reward=-9488.49 dirt=30\n"}
+,{"stream_name":"stdout","time":718.959848819,"data":"[2,150,400] train mean=-6183.49 argmax reward=-8142.43 dirt=26\n"}
+,{"stream_name":"stdout","time":719.16288362,"data":"[2,150,400] train mean=-6183.49 argmax reward=-8142.43 dirt=26\n"}
+,{"stream_name":"stdout","time":735.313203053,"data":"[2,201,600] train mean=-5904.12 argmax reward=-8459.87 dirt=27\n"}
+,{"stream_name":"stdout","time":735.519594761,"data":"[2,201,600] train mean=-5904.12 argmax reward=-8459.87 dirt=27\n"}
+,{"stream_name":"stdout","time":750.836144006,"data":"[2,250,752] train mean=-5706.35 argmax reward=-8157.67 dirt=26\n"}
+,{"stream_name":"stdout","time":751.039532543,"data":"[2,250,752] train mean=-5706.35 argmax reward=-8157.67 dirt=26\n"}
+,{"stream_name":"stdout","time":767.145495316,"data":"[2,301,952] train mean=-5498.88 argmax reward=-7537.10 dirt=24\n"}
+,{"stream_name":"stdout","time":767.351575251,"data":"[2,301,952] train mean=-5498.88 argmax reward=-7537.10 dirt=24\n"}
+,{"stream_name":"stdout","time":782.564012695,"data":"[2,351,104] train mean=-5403.93 argmax reward=-8160.93 dirt=26\n"}
+,{"stream_name":"stdout","time":782.766796309,"data":"[2,351,104] train mean=-5403.93 argmax reward=-8160.93 dirt=26\n"}
+,{"stream_name":"stdout","time":798.180601889,"data":"[2,400,256] train mean=-5293.28 argmax reward=-7515.66 dirt=24\n"}
+,{"stream_name":"stdout","time":798.386943075,"data":"[2,400,256] train mean=-5293.28 argmax reward=-7515.66 dirt=24\n"}
+,{"stream_name":"stdout","time":815.029028025,"data":"[2,451,456] train mean=-5138.97 argmax reward=-7517.13 dirt=24\n"}
+,{"stream_name":"stdout","time":815.232412869,"data":"[2,451,456] train mean=-5138.97 argmax reward=-7517.13 dirt=24\n"}
+,{"stream_name":"stdout","time":830.437363104,"data":"[2,500,608] train mean=-5059.73 argmax reward=-9398.33 dirt=30\n"}
+,{"stream_name":"stdout","time":830.654119545,"data":"[2,500,608] train mean=-5059.73 argmax reward=-9398.33 dirt=30\n"}
+,{"stream_name":"stdout","time":846.504577316,"data":"[2,551,808] train mean=-4966.17 argmax reward=-9088.17 dirt=29\n"}
+,{"stream_name":"stdout","time":846.707329225,"data":"[2,551,808] train mean=-4966.17 argmax reward=-9088.17 dirt=29\n"}
+,{"stream_name":"stdout","time":862.059513009,"data":"[2,600,960] train mean=-4807.66 argmax reward=-9095.27 dirt=29\n"}
+,{"stream_name":"stdout","time":862.265648272,"data":"[2,600,960] train mean=-4807.66 argmax reward=-9095.27 dirt=29\n"}
+,{"stream_name":"stdout","time":877.340965619,"data":"[2,650,112] train mean=-4676.09 argmax reward=-10633.98 dirt=34\n"}
+,{"stream_name":"stdout","time":877.543552895,"data":"[2,650,112] train mean=-4676.09 argmax reward=-10633.98 dirt=34\n"}
+,{"stream_name":"stdout","time":893.112365066,"data":"[2,701,312] train mean=-4535.28 argmax reward=-10639.48 dirt=34\n"}
+,{"stream_name":"stdout","time":893.318402866,"data":"[2,701,312] train mean=-4535.28 argmax reward=-10639.48 dirt=34\n"}
+,{"stream_name":"stdout","time":908.586857944,"data":"[2,750,464] train mean=-4400.52 argmax reward=-9205.17 dirt=29\n"}
+,{"stream_name":"stdout","time":908.789632232,"data":"[2,750,464] train mean=-4400.52 argmax reward=-9205.17 dirt=29\n"}
+,{"stream_name":"stdout","time":924.839662144,"data":"[2,801,664] train mean=-4497.70 argmax reward=-9508.23 dirt=30\n"}
+,{"stream_name":"stdout","time":925.046235948,"data":"[2,801,664] train mean=-4497.70 argmax reward=-9508.23 dirt=30\n"}
+,{"stream_name":"stdout","time":940.425881192,"data":"[2,850,816] train mean=-4609.67 argmax reward=-6924.17 dirt=22\n"}
+,{"stream_name":"stdout","time":940.628632956,"data":"[2,850,816] train mean=-4609.67 argmax reward=-6924.17 dirt=22\n"}
+,{"stream_name":"stdout","time":956.306625302,"data":"[2,902,016] train mean=-4669.17 argmax reward=-9202.18 dirt=29\n"}
+,{"stream_name":"stdout","time":956.512978729,"data":"[2,902,016] train mean=-4669.17 argmax reward=-9202.18 dirt=29\n"}
+,{"stream_name":"stdout","time":971.62453974,"data":"[2,951,168] train mean=-4739.84 argmax reward=-6933.73 dirt=22\n"}
+,{"stream_name":"stdout","time":971.827400168,"data":"[2,951,168] train mean=-4739.84 argmax reward=-6933.73 dirt=22\n"}
+,{"stream_name":"stdout","time":986.906494456,"data":"[3,000,320] train mean=-4716.53 argmax reward=-6937.25 dirt=22\n"}
+,{"stream_name":"stdout","time":987.112950598,"data":"[3,000,320] train mean=-4716.53 argmax reward=-6937.25 dirt=22\n"}
+,{"stream_name":"stdout","time":1003.16960134,"data":"[3,051,520] train mean=-4485.97 argmax reward=-6930.67 dirt=22\n"}
+,{"stream_name":"stdout","time":1003.372238032,"data":"[3,051,520] train mean=-4485.97 argmax reward=-6930.67 dirt=22\n"}
+,{"stream_name":"stdout","time":1018.468617218,"data":"[3,100,672] train mean=-4276.03 argmax reward=-7239.92 dirt=23\n"}
+,{"stream_name":"stdout","time":1018.67518773,"data":"[3,100,672] train mean=-4276.03 argmax reward=-7239.92 dirt=23\n"}
+,{"stream_name":"stdout","time":1034.301364147,"data":"[3,151,872] train mean=-4101.40 argmax reward=-9181.93 dirt=29\n"}
+,{"stream_name":"stdout","time":1034.503883788,"data":"[3,151,872] train mean=-4101.40 argmax reward=-9181.93 dirt=29\n"}
+,{"stream_name":"stdout","time":1049.501161142,"data":"[3,201,024] train mean=-3930.80 argmax reward=-6917.51 dirt=22\n"}
+,{"stream_name":"stdout","time":1049.708269919,"data":"[3,201,024] train mean=-3930.80 argmax reward=-6917.51 dirt=22\n"}
+,{"stream_name":"stdout","time":1064.71263039,"data":"[3,250,176] train mean=-3969.95 argmax reward=-6915.30 dirt=22\n"}
+,{"stream_name":"stdout","time":1064.915374862,"data":"[3,250,176] train mean=-3969.95 argmax reward=-6915.30 dirt=22\n"}
+,{"stream_name":"stdout","time":1080.417077989,"data":"[3,301,376] train mean=-3880.97 argmax reward=-8500.68 dirt=27\n"}
+,{"stream_name":"stdout","time":1080.623680362,"data":"[3,301,376] train mean=-3880.97 argmax reward=-8500.68 dirt=27\n"}
+,{"stream_name":"stdout","time":1095.563684904,"data":"[3,350,528] train mean=-3813.91 argmax reward=-8780.45 dirt=28\n"}
+,{"stream_name":"stdout","time":1095.76635289,"data":"[3,350,528] train mean=-3813.91 argmax reward=-8780.45 dirt=28\n"}
+,{"stream_name":"stdout","time":1111.299387911,"data":"[3,401,728] train mean=-3671.70 argmax reward=-8282.24 dirt=26\n"}
+,{"stream_name":"stdout","time":1111.50895108,"data":"[3,401,728] train mean=-3671.70 argmax reward=-8282.24 dirt=26\n"}
+,{"stream_name":"stdout","time":1126.458379819,"data":"[3,450,880] train mean=-3555.44 argmax reward=-8265.99 dirt=26\n"}
+,{"stream_name":"stdout","time":1126.66124111,"data":"[3,450,880] train mean=-3555.44 argmax reward=-8265.99 dirt=26\n"}
+,{"stream_name":"stdout","time":1141.722261316,"data":"[3,500,032] train mean=-3496.85 argmax reward=-8281.50 dirt=26\n"}
+,{"stream_name":"stdout","time":1141.929309162,"data":"[3,500,032] train mean=-3496.85 argmax reward=-8281.50 dirt=26\n"}
+,{"stream_name":"stdout","time":1157.557265183,"data":"[3,551,232] train mean=-3424.71 argmax reward=-8854.01 dirt=28\n"}
+,{"stream_name":"stdout","time":1157.760040329,"data":"[3,551,232] train mean=-3424.71 argmax reward=-8854.01 dirt=28\n"}
+,{"stream_name":"stdout","time":1173.186855111,"data":"[3,600,384] train mean=-3315.55 argmax reward=-7948.83 dirt=25\n"}
+,{"stream_name":"stdout","time":1173.397437843,"data":"[3,600,384] train mean=-3315.55 argmax reward=-7948.83 dirt=25\n"}
+,{"stream_name":"stdout","time":1189.148551477,"data":"[3,651,584] train mean=-3351.58 argmax reward=-9449.52 dirt=30\n"}
+,{"stream_name":"stdout","time":1189.351671406,"data":"[3,651,584] train mean=-3351.58 argmax reward=-9449.52 dirt=30\n"}
+,{"stream_name":"stdout","time":1204.468957001,"data":"[3,700,736] train mean=-3431.50 argmax reward=-7585.09 dirt=24\n"}
+,{"stream_name":"stdout","time":1204.679347525,"data":"[3,700,736] train mean=-3431.50 argmax reward=-7585.09 dirt=24\n"}
+,{"stream_name":"stdout","time":1220.311451615,"data":"[3,751,936] train mean=-3440.81 argmax reward=-9147.57 dirt=29\n"}
+,{"stream_name":"stdout","time":1220.51408061,"data":"[3,751,936] train mean=-3440.81 argmax reward=-9147.57 dirt=29\n"}
+,{"stream_name":"stdout","time":1235.790473654,"data":"[3,801,088] train mean=-3562.18 argmax reward=-9153.07 dirt=29\n"}
+,{"stream_name":"stdout","time":1236.00106203,"data":"[3,801,088] train mean=-3562.18 argmax reward=-9153.07 dirt=29\n"}
+,{"stream_name":"stdout","time":1251.268766663,"data":"[3,850,240] train mean=-3484.85 argmax reward=-6200.29 dirt=19\n"}
+,{"stream_name":"stdout","time":1251.471446445,"data":"[3,850,240] train mean=-3484.85 argmax reward=-6200.29 dirt=19\n"}
+,{"stream_name":"stdout","time":1267.121195307,"data":"[3,901,440] train mean=-3324.29 argmax reward=-7939.15 dirt=25\n"}
+,{"stream_name":"stdout","time":1267.328294309,"data":"[3,901,440] train mean=-3324.29 argmax reward=-7939.15 dirt=25\n"}
+,{"stream_name":"stdout","time":1282.376627032,"data":"[3,950,592] train mean=-3111.84 argmax reward=-7939.15 dirt=25\n"}
+,{"stream_name":"stdout","time":1282.579921336,"data":"[3,950,592] train mean=-3111.84 argmax reward=-7939.15 dirt=25\n"}
+,{"stream_name":"stdout","time":1298.330054307,"data":"[4,001,792] train mean=-2778.13 argmax reward=-8559.63 dirt=27\n"}
+,{"stream_name":"stdout","time":1298.541077414,"data":"[4,001,792] train mean=-2778.13 argmax reward=-8559.63 dirt=27\n"}
+,{"stream_name":"stdout","time":1313.580705811,"data":"[4,050,944] train mean=-2658.91 argmax reward=-8561.47 dirt=27\n"}
+,{"stream_name":"stdout","time":1313.783687723,"data":"[4,050,944] train mean=-2658.91 argmax reward=-8561.47 dirt=27\n"}
+,{"stream_name":"stdout","time":1328.71929484,"data":"[4,100,096] train mean=-2536.77 argmax reward=-6636.43 dirt=21\n"}
+,{"stream_name":"stdout","time":1328.930335781,"data":"[4,100,096] train mean=-2536.77 argmax reward=-6636.43 dirt=21\n"}
+,{"stream_name":"stdout","time":1344.560768475,"data":"[4,151,296] train mean=-2442.23 argmax reward=-5074.82 dirt=16\n"}
+,{"stream_name":"stdout","time":1344.763836698,"data":"[4,151,296] train mean=-2442.23 argmax reward=-5074.82 dirt=16\n"}
+,{"stream_name":"stdout","time":1359.745229662,"data":"[4,200,448] train mean=-2332.49 argmax reward=-5379.89 dirt=17\n"}
+,{"stream_name":"stdout","time":1359.956167765,"data":"[4,200,448] train mean=-2332.49 argmax reward=-5379.89 dirt=17\n"}
+,{"stream_name":"stdout","time":1375.731267097,"data":"[4,251,648] train mean=-2285.13 argmax reward=-4771.42 dirt=15\n"}
+,{"stream_name":"stdout","time":1375.933914386,"data":"[4,251,648] train mean=-2285.13 argmax reward=-4771.42 dirt=15\n"}
+,{"stream_name":"stdout","time":1391.067666298,"data":"[4,300,800] train mean=-2022.07 argmax reward=-4799.28 dirt=15\n"}
+,{"stream_name":"stdout","time":1391.275015846,"data":"[4,300,800] train mean=-2022.07 argmax reward=-4799.28 dirt=15\n"}
+,{"stream_name":"stdout","time":1406.940855008,"data":"[4,352,000] train mean=-1833.66 argmax reward=-4771.73 dirt=15\n"}
+,{"stream_name":"stdout","time":1407.143665984,"data":"[4,352,000] train mean=-1833.66 argmax reward=-4771.73 dirt=15\n"}
+,{"stream_name":"stdout","time":1422.447591798,"data":"[4,401,152] train mean=-1690.93 argmax reward=-4772.85 dirt=15\n"}
+,{"stream_name":"stdout","time":1422.654814102,"data":"[4,401,152] train mean=-1690.93 argmax reward=-4772.85 dirt=15\n"}
+,{"stream_name":"stdout","time":1437.948368183,"data":"[4,450,304] train mean=-1488.10 argmax reward=-4805.83 dirt=15\n"}
+,{"stream_name":"stdout","time":1438.150615988,"data":"[4,450,304] train mean=-1488.10 argmax reward=-4805.83 dirt=15\n"}
+,{"stream_name":"stdout","time":1454.205394642,"data":"[4,501,504] train mean=-1438.15 argmax reward=-4170.63 dirt=13\n"}
+,{"stream_name":"stdout","time":1454.415088797,"data":"[4,501,504] train mean=-1438.15 argmax reward=-4170.63 dirt=13\n"}
+,{"stream_name":"stdout","time":1469.750254043,"data":"[4,550,656] train mean=-1361.92 argmax reward=-4520.08 dirt=14\n"}
+,{"stream_name":"stdout","time":1469.952928547,"data":"[4,550,656] train mean=-1361.92 argmax reward=-4520.08 dirt=14\n"}
+,{"stream_name":"stdout","time":1485.93472911,"data":"[4,601,856] train mean=-1216.58 argmax reward=-1800.75 dirt=5\n"}
+,{"stream_name":"stdout","time":1486.142149539,"data":"[4,601,856] train mean=-1216.58 argmax reward=-1800.75 dirt=5\n"}
+,{"stream_name":"stdout","time":1501.19590838,"data":"[4,651,008] train mean=-1154.44 argmax reward=-2101.38 dirt=6\n"}
+,{"stream_name":"stdout","time":1501.398484934,"data":"[4,651,008] train mean=-1154.44 argmax reward=-2101.38 dirt=6\n"}
+,{"stream_name":"stdout","time":1516.415867874,"data":"[4,700,160] train mean=-1080.50 argmax reward=-1793.72 dirt=5\n"}
+,{"stream_name":"stdout","time":1516.623705983,"data":"[4,700,160] train mean=-1080.50 argmax reward=-1793.72 dirt=5\n"}
+,{"stream_name":"stdout","time":1532.278520844,"data":"[4,751,360] train mean=-1039.67 argmax reward=-1774.36 dirt=5\n"}
+,{"stream_name":"stdout","time":1532.481655638,"data":"[4,751,360] train mean=-1039.67 argmax reward=-1774.36 dirt=5\n"}
+,{"stream_name":"stdout","time":1547.788695951,"data":"[4,800,512] train mean=-992.28 argmax reward=-1716.42 dirt=5\n"}
+,{"stream_name":"stdout","time":1548.000648892,"data":"[4,800,512] train mean=-992.28 argmax reward=-1716.42 dirt=5\n"}
+,{"stream_name":"stdout","time":1563.608963886,"data":"[4,851,712] train mean=-993.45 argmax reward=-1989.17 dirt=6\n"}
+,{"stream_name":"stdout","time":1563.811840111,"data":"[4,851,712] train mean=-993.45 argmax reward=-1989.17 dirt=6\n"}
+,{"stream_name":"stdout","time":1578.822372746,"data":"[4,900,864] train mean=-993.19 argmax reward=-1406.62 dirt=4\n"}
+,{"stream_name":"stdout","time":1579.031167214,"data":"[4,900,864] train mean=-993.19 argmax reward=-1406.62 dirt=4\n"}
+,{"stream_name":"stdout","time":1594.130201483,"data":"[4,950,016] train mean=-952.30 argmax reward=-4534.08 dirt=14\n"}
+,{"stream_name":"stdout","time":1594.332734345,"data":"[4,950,016] train mean=-952.30 argmax reward=-4534.08 dirt=14\n"}
+,{"stream_name":"stdout","time":1609.904331586,"data":"[5,001,216] train mean=-885.59 argmax reward=-4489.43 dirt=14\n"}
+,{"stream_name":"stdout","time":1610.111608715,"data":"[5,001,216] train mean=-885.59 argmax reward=-4489.43 dirt=14\n"}
+,{"stream_name":"stdout","time":1625.163185019,"data":"[5,050,368] train mean=-871.25 argmax reward=-4409.55 dirt=14\n"}
+,{"stream_name":"stdout","time":1625.36573169,"data":"[5,050,368] train mean=-871.25 argmax reward=-4409.55 dirt=14\n"}
+,{"stream_name":"stdout","time":1641.115773693,"data":"[5,101,568] train mean=-846.13 argmax reward=-1706.39 dirt=5\n"}
+,{"stream_name":"stdout","time":1641.323508766,"data":"[5,101,568] train mean=-846.13 argmax reward=-1706.39 dirt=5\n"}
+,{"stream_name":"stdout","time":1656.495680082,"data":"[5,150,720] train mean=-915.71 argmax reward=-1708.98 dirt=5\n"}
+,{"stream_name":"stdout","time":1656.699122306,"data":"[5,150,720] train mean=-915.71 argmax reward=-1708.98 dirt=5\n"}
+,{"stream_name":"stdout","time":1672.556691352,"data":"[5,201,920] train mean=-976.77 argmax reward=-1992.90 dirt=6\n"}
+,{"stream_name":"stdout","time":1672.768929423,"data":"[5,201,920] train mean=-976.77 argmax reward=-1992.90 dirt=6\n"}
+,{"stream_name":"stdout","time":1687.692114398,"data":"[5,251,072] train mean=-1002.43 argmax reward=-1990.57 dirt=6\n"}
+,{"stream_name":"stdout","time":1687.895296916,"data":"[5,251,072] train mean=-1002.43 argmax reward=-1990.57 dirt=6\n"}
+,{"stream_name":"stdout","time":1702.97001335,"data":"[5,300,224] train mean=-1022.68 argmax reward=-1068.59 dirt=3\n"}
+,{"stream_name":"stdout","time":1703.182575643,"data":"[5,300,224] train mean=-1022.68 argmax reward=-1068.59 dirt=3\n"}
+,{"stream_name":"stdout","time":1718.83701343,"data":"[5,351,424] train mean=-1016.57 argmax reward=-2719.26 dirt=8\n"}
+,{"stream_name":"stdout","time":1719.040114132,"data":"[5,351,424] train mean=-1016.57 argmax reward=-2719.26 dirt=8\n"}
+,{"stream_name":"stdout","time":1734.247844615,"data":"[5,400,576] train mean=-1047.34 argmax reward=-1379.74 dirt=4\n"}
+,{"stream_name":"stdout","time":1734.455889783,"data":"[5,400,576] train mean=-1047.34 argmax reward=-1379.74 dirt=4\n"}
+,{"stream_name":"stdout","time":1750.329729801,"data":"[5,451,776] train mean=-1017.43 argmax reward=-816.97 dirt=2\n"}
+,{"stream_name":"stdout","time":1750.532761089,"data":"[5,451,776] train mean=-1017.43 argmax reward=-816.97 dirt=2\n"}
+,{"stream_name":"stdout","time":1765.797637828,"data":"[5,500,928] train mean=-937.94 argmax reward=-194.82 dirt=0\n"}
+,{"stream_name":"stdout","time":1766.006278788,"data":"[5,500,928] train mean=-937.94 argmax reward=-194.82 dirt=0\n"}
+,{"stream_name":"stdout","time":1781.329804206,"data":"[5,550,080] train mean=-818.81 argmax reward=-851.86 dirt=2\n"}
+,{"stream_name":"stdout","time":1781.533180821,"data":"[5,550,080] train mean=-818.81 argmax reward=-851.86 dirt=2\n"}
+,{"stream_name":"stdout","time":1797.431185929,"data":"[5,601,280] train mean=-696.88 argmax reward=-210.95 dirt=0\n"}
+,{"stream_name":"stdout","time":1797.64395339,"data":"[5,601,280] train mean=-696.88 argmax reward=-210.95 dirt=0\n"}
+,{"stream_name":"stdout","time":1812.656113611,"data":"[5,650,432] train mean=-697.55 argmax reward=-183.04 dirt=0\n"}
+,{"stream_name":"stdout","time":1812.858946554,"data":"[5,650,432] train mean=-697.55 argmax reward=-183.04 dirt=0\n"}
+,{"stream_name":"stdout","time":1828.608819095,"data":"[5,701,632] train mean=-701.86 argmax reward=-1993.83 dirt=6\n"}
+,{"stream_name":"stdout","time":1828.817162694,"data":"[5,701,632] train mean=-701.86 argmax reward=-1993.83 dirt=6\n"}
+,{"stream_name":"stdout","time":1843.832872241,"data":"[5,750,784] train mean=-751.22 argmax reward=-1384.70 dirt=4\n"}
+,{"stream_name":"stdout","time":1844.036228999,"data":"[5,750,784] train mean=-751.22 argmax reward=-1384.70 dirt=4\n"}
+,{"stream_name":"stdout","time":1859.808133951,"data":"[5,801,984] train mean=-768.40 argmax reward=-764.10 dirt=2\n"}
+,{"stream_name":"stdout","time":1860.021130297,"data":"[5,801,984] train mean=-768.40 argmax reward=-764.10 dirt=2\n"}
+,{"stream_name":"stdout","time":1875.180524973,"data":"[5,851,136] train mean=-770.06 argmax reward=-764.72 dirt=2\n"}
+,{"stream_name":"stdout","time":1875.383344748,"data":"[5,851,136] train mean=-770.06 argmax reward=-764.72 dirt=2\n"}
+,{"stream_name":"stdout","time":1890.516715257,"data":"[5,900,288] train mean=-758.65 argmax reward=-1376.02 dirt=4\n"}
+,{"stream_name":"stdout","time":1890.725854034,"data":"[5,900,288] train mean=-758.65 argmax reward=-1376.02 dirt=4\n"}
+,{"stream_name":"stdout","time":1906.592486614,"data":"[5,951,488] train mean=-742.55 argmax reward=-784.57 dirt=2\n"}
+,{"stream_name":"stdout","time":1906.795452831,"data":"[5,951,488] train mean=-742.55 argmax reward=-784.57 dirt=2\n"}
+,{"stream_name":"stdout","time":1922.025800742,"data":"[6,000,640] train mean=-740.13 argmax reward=-1991.03 dirt=6\n"}
+,{"stream_name":"stdout","time":1922.234245117,"data":"[6,000,640] train mean=-740.13 argmax reward=-1991.03 dirt=6\n"}
+,{"stream_name":"stdout","time":1937.989251101,"data":"[6,051,840] train mean=-762.57 argmax reward=-1988.55 dirt=6\n"}
+,{"stream_name":"stdout","time":1938.192151151,"data":"[6,051,840] train mean=-762.57 argmax reward=-1988.55 dirt=6\n"}
+,{"stream_name":"stdout","time":1953.611900251,"data":"[6,100,992] train mean=-791.45 argmax reward=-2000.20 dirt=6\n"}
+,{"stream_name":"stdout","time":1953.820350065,"data":"[6,100,992] train mean=-791.45 argmax reward=-2000.20 dirt=6\n"}
+,{"stream_name":"stdout","time":1969.195777709,"data":"[6,150,144] train mean=-769.53 argmax reward=-474.19 dirt=1\n"}
+,{"stream_name":"stdout","time":1969.398442685,"data":"[6,150,144] train mean=-769.53 argmax reward=-474.19 dirt=1\n"}
+,{"stream_name":"stdout","time":1985.214770945,"data":"[6,201,344] train mean=-774.97 argmax reward=-772.48 dirt=2\n"}
+,{"stream_name":"stdout","time":1985.423486925,"data":"[6,201,344] train mean=-774.97 argmax reward=-772.48 dirt=2\n"}
+,{"stream_name":"stdout","time":2000.754572685,"data":"[6,250,496] train mean=-752.33 argmax reward=-771.86 dirt=2\n"}
+,{"stream_name":"stdout","time":2000.957418894,"data":"[6,250,496] train mean=-752.33 argmax reward=-771.86 dirt=2\n"}
+,{"stream_name":"stdout","time":2016.659705742,"data":"[6,301,696] train mean=-752.95 argmax reward=-493.57 dirt=1\n"}
+,{"stream_name":"stdout","time":2016.868662955,"data":"[6,301,696] train mean=-752.95 argmax reward=-493.57 dirt=1\n"}
+,{"stream_name":"stdout","time":2032.025985481,"data":"[6,350,848] train mean=-741.49 argmax reward=-237.30 dirt=0\n"}
+,{"stream_name":"stdout","time":2032.228515102,"data":"[6,350,848] train mean=-741.49 argmax reward=-237.30 dirt=0\n"}
+,{"stream_name":"stdout","time":2047.247059865,"data":"[6,400,000] train mean=-692.80 argmax reward=-855.58 dirt=2\n"}
+,{"stream_name":"stdout","time":2047.455780651,"data":"[6,400,000] train mean=-692.80 argmax reward=-855.58 dirt=2\n"}
+,{"stream_name":"stdout","time":2063.056145239,"data":"[6,451,200] train mean=-670.31 argmax reward=-201.33 dirt=0\n"}
+,{"stream_name":"stdout","time":2063.258821248,"data":"[6,451,200] train mean=-670.31 argmax reward=-201.33 dirt=0\n"}
+,{"stream_name":"stdout","time":2078.247020077,"data":"[6,500,352] train mean=-638.26 argmax reward=-216.99 dirt=0\n"}
+,{"stream_name":"stdout","time":2078.45543541,"data":"[6,500,352] train mean=-638.26 argmax reward=-216.99 dirt=0\n"}
+,{"stream_name":"stdout","time":2094.143109945,"data":"[6,551,552] train mean=-635.08 argmax reward=-476.67 dirt=1\n"}
+,{"stream_name":"stdout","time":2094.346016559,"data":"[6,551,552] train mean=-635.08 argmax reward=-476.67 dirt=1\n"}
+,{"stream_name":"stdout","time":2109.358676354,"data":"[6,600,704] train mean=-613.41 argmax reward=-476.67 dirt=1\n"}
+,{"stream_name":"stdout","time":2109.567378355,"data":"[6,600,704] train mean=-613.41 argmax reward=-476.67 dirt=1\n"}
+,{"stream_name":"stdout","time":2125.244216942,"data":"[6,651,904] train mean=-592.72 argmax reward=-496.05 dirt=1\n"}
+,{"stream_name":"stdout","time":2125.446938895,"data":"[6,651,904] train mean=-592.72 argmax reward=-496.05 dirt=1\n"}
+,{"stream_name":"stdout","time":2140.451095592,"data":"[6,701,056] train mean=-580.85 argmax reward=-479.15 dirt=1\n"}
+,{"stream_name":"stdout","time":2140.665751948,"data":"[6,701,056] train mean=-580.85 argmax reward=-479.15 dirt=1\n"}
+,{"stream_name":"stdout","time":2155.717840165,"data":"[6,750,208] train mean=-593.39 argmax reward=-473.26 dirt=1\n"}
+,{"stream_name":"stdout","time":2155.921016191,"data":"[6,750,208] train mean=-593.39 argmax reward=-473.26 dirt=1\n"}
+,{"stream_name":"stdout","time":2171.502459867,"data":"[6,801,408] train mean=-615.41 argmax reward=-463.80 dirt=1\n"}
+,{"stream_name":"stdout","time":2171.713851723,"data":"[6,801,408] train mean=-615.41 argmax reward=-463.80 dirt=1\n"}
+,{"stream_name":"stdout","time":2186.708454568,"data":"[6,850,560] train mean=-621.62 argmax reward=-476.67 dirt=1\n"}
+,{"stream_name":"stdout","time":2186.911283452,"data":"[6,850,560] train mean=-621.62 argmax reward=-476.67 dirt=1\n"}
+,{"stream_name":"stdout","time":2202.548501892,"data":"[6,901,760] train mean=-644.51 argmax reward=-174.05 dirt=0\n"}
+,{"stream_name":"stdout","time":2202.757207869,"data":"[6,901,760] train mean=-644.51 argmax reward=-174.05 dirt=0\n"}
+,{"stream_name":"stdout","time":2217.813182947,"data":"[6,950,912] train mean=-607.72 argmax reward=-753.25 dirt=2\n"}
+,{"stream_name":"stdout","time":2218.015946964,"data":"[6,950,912] train mean=-607.72 argmax reward=-753.25 dirt=2\n"}
+,{"stream_name":"stdout","time":2233.06836507,"data":"[7,000,064] train mean=-617.50 argmax reward=-751.70 dirt=2\n"}
+,{"stream_name":"stdout","time":2233.2829557,"data":"[7,000,064] train mean=-617.50 argmax reward=-751.70 dirt=2\n"}
+,{"stream_name":"stdout","time":2248.834946028,"data":"[7,051,264] train mean=-607.26 argmax reward=-156.06 dirt=0\n"}
+,{"stream_name":"stdout","time":2249.037763548,"data":"[7,051,264] train mean=-607.26 argmax reward=-156.06 dirt=0\n"}
+,{"stream_name":"stdout","time":2264.111481279,"data":"[7,100,416] train mean=-574.66 argmax reward=-762.09 dirt=2\n"}
+,{"stream_name":"stdout","time":2264.320767888,"data":"[7,100,416] train mean=-574.66 argmax reward=-762.09 dirt=2\n"}
+,{"stream_name":"stdout","time":2279.865193123,"data":"[7,151,616] train mean=-578.30 argmax reward=-179.32 dirt=0\n"}
+,{"stream_name":"stdout","time":2280.067944241,"data":"[7,151,616] train mean=-578.30 argmax reward=-179.32 dirt=0\n"}
+,{"stream_name":"stdout","time":2295.061649239,"data":"[7,200,768] train mean=-540.75 argmax reward=-178.39 dirt=0\n"}
+,{"stream_name":"stdout","time":2295.271097895,"data":"[7,200,768] train mean=-540.75 argmax reward=-178.39 dirt=0\n"}
+,{"stream_name":"stdout","time":2310.820476934,"data":"[7,251,968] train mean=-520.69 argmax reward=-171.88 dirt=0\n"}
+,{"stream_name":"stdout","time":2311.023732951,"data":"[7,251,968] train mean=-520.69 argmax reward=-171.88 dirt=0\n"}
+,{"stream_name":"stdout","time":2326.022749724,"data":"[7,301,120] train mean=-505.50 argmax reward=-143.97 dirt=0\n"}
+,{"stream_name":"stdout","time":2326.237392952,"data":"[7,301,120] train mean=-505.50 argmax reward=-143.97 dirt=0\n"}
+,{"stream_name":"stdout","time":2341.415903404,"data":"[7,350,272] train mean=-483.95 argmax reward=-140.87 dirt=0\n"}
+,{"stream_name":"stdout","time":2341.618667287,"data":"[7,350,272] train mean=-483.95 argmax reward=-140.87 dirt=0\n"}
+,{"stream_name":"stdout","time":2357.397100794,"data":"[7,401,472] train mean=-462.71 argmax reward=-146.45 dirt=0\n"}
+,{"stream_name":"stdout","time":2357.606186021,"data":"[7,401,472] train mean=-462.71 argmax reward=-146.45 dirt=0\n"}
+,{"stream_name":"stdout","time":2372.567927806,"data":"[7,450,624] train mean=-467.78 argmax reward=-748.29 dirt=2\n"}
+,{"stream_name":"stdout","time":2372.770864823,"data":"[7,450,624] train mean=-467.78 argmax reward=-748.29 dirt=2\n"}
+,{"stream_name":"stdout","time":2388.384512875,"data":"[7,501,824] train mean=-477.36 argmax reward=-748.29 dirt=2\n"}
+,{"stream_name":"stdout","time":2388.594191461,"data":"[7,501,824] train mean=-477.36 argmax reward=-748.29 dirt=2\n"}
+,{"stream_name":"stdout","time":2403.740892,"data":"[7,550,976] train mean=-493.97 argmax reward=-748.29 dirt=2\n"}
+,{"stream_name":"stdout","time":2403.943794019,"data":"[7,550,976] train mean=-493.97 argmax reward=-748.29 dirt=2\n"}
+,{"stream_name":"stdout","time":2419.045199971,"data":"[7,600,128] train mean=-488.95 argmax reward=-748.29 dirt=2\n"}
+,{"stream_name":"stdout","time":2419.254730847,"data":"[7,600,128] train mean=-488.95 argmax reward=-748.29 dirt=2\n"}
+,{"stream_name":"stdout","time":2435.282196946,"data":"[7,651,328] train mean=-470.81 argmax reward=-743.33 dirt=2\n"}
+,{"stream_name":"stdout","time":2435.48499009,"data":"[7,651,328] train mean=-470.81 argmax reward=-743.33 dirt=2\n"}
+,{"stream_name":"stdout","time":2450.932220035,"data":"[7,700,480] train mean=-455.90 argmax reward=-738.37 dirt=2\n"}
+,{"stream_name":"stdout","time":2451.142432014,"data":"[7,700,480] train mean=-455.90 argmax reward=-738.37 dirt=2\n"}
+,{"stream_name":"stdout","time":2467.013510127,"data":"[7,751,680] train mean=-436.17 argmax reward=-739.30 dirt=2\n"}
+,{"stream_name":"stdout","time":2467.216247535,"data":"[7,751,680] train mean=-436.17 argmax reward=-739.30 dirt=2\n"}
+,{"stream_name":"stdout","time":2482.295514798,"data":"[7,800,832] train mean=-427.50 argmax reward=-738.37 dirt=2\n"}
+,{"stream_name":"stdout","time":2482.505022717,"data":"[7,800,832] train mean=-427.50 argmax reward=-738.37 dirt=2\n"}
+,{"stream_name":"stdout","time":2498.229882608,"data":"[7,852,032] train mean=-428.02 argmax reward=-738.37 dirt=2\n"}
+,{"stream_name":"stdout","time":2498.432436903,"data":"[7,852,032] train mean=-428.02 argmax reward=-738.37 dirt=2\n"}
+,{"stream_name":"stdout","time":2513.74693189,"data":"[7,901,184] train mean=-414.08 argmax reward=-139.01 dirt=0\n"}
+,{"stream_name":"stdout","time":2513.956771047,"data":"[7,901,184] train mean=-414.08 argmax reward=-139.01 dirt=0\n"}
+,{"stream_name":"stdout","time":2529.257534944,"data":"[7,950,336] train mean=-403.55 argmax reward=-145.83 dirt=0\n"}
+,{"stream_name":"stdout","time":2529.460433273,"data":"[7,950,336] train mean=-403.55 argmax reward=-145.83 dirt=0\n"}
+,{"stream_name":"stdout","time":2545.880040835,"data":"[8,001,536] train mean=-395.03 argmax reward=-441.32 dirt=1\n"}
+,{"stream_name":"stdout","time":2546.090860825,"data":"[8,001,536] train mean=-395.03 argmax reward=-441.32 dirt=1\n"}
+,{"stream_name":"stdout","time":2561.312047431,"data":"[8,050,688] train mean=-393.27 argmax reward=-447.37 dirt=1\n"}
+,{"stream_name":"stdout","time":2561.514612868,"data":"[8,050,688] train mean=-393.27 argmax reward=-447.37 dirt=1\n"}
+,{"stream_name":"stdout","time":2577.312360093,"data":"[8,101,888] train mean=-404.84 argmax reward=-447.06 dirt=1\n"}
+,{"stream_name":"stdout","time":2577.527181942,"data":"[8,101,888] train mean=-404.84 argmax reward=-447.06 dirt=1\n"}
+,{"stream_name":"stdout","time":2592.80999402,"data":"[8,151,040] train mean=-409.57 argmax reward=-167.38 dirt=0\n"}
+,{"stream_name":"stdout","time":2593.01258274,"data":"[8,151,040] train mean=-409.57 argmax reward=-167.38 dirt=0\n"}
+,{"stream_name":"stdout","time":2608.226250618,"data":"[8,200,192] train mean=-400.36 argmax reward=-142.11 dirt=0\n"}
+,{"stream_name":"stdout","time":2608.436354064,"data":"[8,200,192] train mean=-400.36 argmax reward=-142.11 dirt=0\n"}
+,{"stream_name":"stdout","time":2624.269402747,"data":"[8,251,392] train mean=-402.64 argmax reward=-142.11 dirt=0\n"}
+,{"stream_name":"stdout","time":2624.472482703,"data":"[8,251,392] train mean=-402.64 argmax reward=-142.11 dirt=0\n"}
+,{"stream_name":"stdout","time":2639.566710221,"data":"[8,300,544] train mean=-411.42 argmax reward=-142.11 dirt=0\n"}
+,{"stream_name":"stdout","time":2639.77677985,"data":"[8,300,544] train mean=-411.42 argmax reward=-142.11 dirt=0\n"}
+,{"stream_name":"stdout","time":2655.502060101,"data":"[8,351,744] train mean=-403.89 argmax reward=-142.11 dirt=0\n"}
+,{"stream_name":"stdout","time":2655.704643339,"data":"[8,351,744] train mean=-403.89 argmax reward=-142.11 dirt=0\n"}
+,{"stream_name":"stdout","time":2670.927024233,"data":"[8,400,896] train mean=-412.69 argmax reward=-141.49 dirt=0\n"}
+,{"stream_name":"stdout","time":2671.137042481,"data":"[8,400,896] train mean=-412.69 argmax reward=-141.49 dirt=0\n"}
+,{"stream_name":"stdout","time":2686.412494078,"data":"[8,450,048] train mean=-386.31 argmax reward=-142.11 dirt=0\n"}
+,{"stream_name":"stdout","time":2686.615480833,"data":"[8,450,048] train mean=-386.31 argmax reward=-142.11 dirt=0\n"}
+,{"stream_name":"stdout","time":2702.470495121,"data":"[8,501,248] train mean=-366.55 argmax reward=-143.66 dirt=0\n"}
+,{"stream_name":"stdout","time":2702.680631165,"data":"[8,501,248] train mean=-366.55 argmax reward=-143.66 dirt=0\n"}
+,{"stream_name":"stdout","time":2717.916815134,"data":"[8,550,400] train mean=-365.88 argmax reward=-143.66 dirt=0\n"}
+,{"stream_name":"stdout","time":2718.119762709,"data":"[8,550,400] train mean=-365.88 argmax reward=-143.66 dirt=0\n"}
+,{"stream_name":"stdout","time":2733.739695963,"data":"[8,601,600] train mean=-361.80 argmax reward=-142.11 dirt=0\n"}
+,{"stream_name":"stdout","time":2733.949992285,"data":"[8,601,600] train mean=-361.80 argmax reward=-142.11 dirt=0\n"}
+,{"stream_name":"stdout","time":2749.033711277,"data":"[8,650,752] train mean=-357.55 argmax reward=-147.07 dirt=0\n"}
+,{"stream_name":"stdout","time":2749.236044169,"data":"[8,650,752] train mean=-357.55 argmax reward=-147.07 dirt=0\n"}
+,{"stream_name":"stdout","time":2765.10615526,"data":"[8,701,952] train mean=-359.71 argmax reward=-143.97 dirt=0\n"}
+,{"stream_name":"stdout","time":2765.316145205,"data":"[8,701,952] train mean=-359.71 argmax reward=-143.97 dirt=0\n"}
+,{"stream_name":"stdout","time":2780.576293343,"data":"[8,751,104] train mean=-359.69 argmax reward=-154.20 dirt=0\n"}
+,{"stream_name":"stdout","time":2780.77945818,"data":"[8,751,104] train mean=-359.69 argmax reward=-154.20 dirt=0\n"}
+,{"stream_name":"stdout","time":2796.132014067,"data":"[8,800,256] train mean=-361.71 argmax reward=-147.07 dirt=0\n"}
+,{"stream_name":"stdout","time":2796.342302745,"data":"[8,800,256] train mean=-361.71 argmax reward=-147.07 dirt=0\n"}
+,{"stream_name":"stdout","time":2812.457826141,"data":"[8,851,456] train mean=-363.30 argmax reward=-148.00 dirt=0\n"}
+,{"stream_name":"stdout","time":2812.660596256,"data":"[8,851,456] train mean=-363.30 argmax reward=-148.00 dirt=0\n"}
+,{"stream_name":"stdout","time":2827.771406038,"data":"[8,900,608] train mean=-374.04 argmax reward=-152.19 dirt=0\n"}
+,{"stream_name":"stdout","time":2827.982454574,"data":"[8,900,608] train mean=-374.04 argmax reward=-152.19 dirt=0\n"}
+,{"stream_name":"stdout","time":2843.757915527,"data":"[8,951,808] train mean=-365.45 argmax reward=-149.55 dirt=0\n"}
+,{"stream_name":"stdout","time":2843.960759558,"data":"[8,951,808] train mean=-365.45 argmax reward=-149.55 dirt=0\n"}
+,{"stream_name":"stdout","time":2859.47979333,"data":"[9,000,960] train mean=-352.20 argmax reward=-146.14 dirt=0\n"}
+,{"stream_name":"stdout","time":2859.690195022,"data":"[9,000,960] train mean=-352.20 argmax reward=-146.14 dirt=0\n"}
+,{"stream_name":"stdout","time":2875.167682563,"data":"[9,050,112] train mean=-344.55 argmax reward=-154.20 dirt=0\n"}
+,{"stream_name":"stdout","time":2875.370683493,"data":"[9,050,112] train mean=-344.55 argmax reward=-154.20 dirt=0\n"}
+,{"stream_name":"stdout","time":2891.135422488,"data":"[9,101,312] train mean=-333.48 argmax reward=-143.35 dirt=0\n"}
+,{"stream_name":"stdout","time":2891.346090476,"data":"[9,101,312] train mean=-333.48 argmax reward=-143.35 dirt=0\n"}
+,{"stream_name":"stdout","time":2906.473611091,"data":"[9,150,464] train mean=-331.85 argmax reward=-143.35 dirt=0\n"}
+,{"stream_name":"stdout","time":2906.676409926,"data":"[9,150,464] train mean=-331.85 argmax reward=-143.35 dirt=0\n"}
+,{"stream_name":"stdout","time":2922.48827826,"data":"[9,201,664] train mean=-344.02 argmax reward=-143.04 dirt=0\n"}
+,{"stream_name":"stdout","time":2922.698599418,"data":"[9,201,664] train mean=-344.02 argmax reward=-143.04 dirt=0\n"}
+,{"stream_name":"stdout","time":2937.746473077,"data":"[9,250,816] train mean=-342.51 argmax reward=-145.21 dirt=0\n"}
+,{"stream_name":"stdout","time":2937.949511253,"data":"[9,250,816] train mean=-342.51 argmax reward=-145.21 dirt=0\n"}
+,{"stream_name":"stdout","time":2953.471292634,"data":"[9,302,016] train mean=-346.15 argmax reward=-151.41 dirt=0\n"}
+,{"stream_name":"stdout","time":2953.687136226,"data":"[9,302,016] train mean=-346.15 argmax reward=-151.41 dirt=0\n"}
+,{"stream_name":"stdout","time":2968.715106657,"data":"[9,351,168] train mean=-339.91 argmax reward=-144.90 dirt=0\n"}
+,{"stream_name":"stdout","time":2968.917942175,"data":"[9,351,168] train mean=-339.91 argmax reward=-144.90 dirt=0\n"}
+,{"stream_name":"stdout","time":2983.998074496,"data":"[9,400,320] train mean=-330.53 argmax reward=-145.21 dirt=0\n"}
+,{"stream_name":"stdout","time":2984.208533895,"data":"[9,400,320] train mean=-330.53 argmax reward=-145.21 dirt=0\n"}
+,{"stream_name":"stdout","time":2999.817402681,"data":"[9,451,520] train mean=-328.27 argmax reward=-151.41 dirt=0\n"}
+,{"stream_name":"stdout","time":3000.019964816,"data":"[9,451,520] train mean=-328.27 argmax reward=-151.41 dirt=0\n"}
+,{"stream_name":"stdout","time":3015.082482146,"data":"[9,500,672] train mean=-325.11 argmax reward=-151.41 dirt=0\n"}
+,{"stream_name":"stdout","time":3015.292996289,"data":"[9,500,672] train mean=-325.11 argmax reward=-151.41 dirt=0\n"}
+,{"stream_name":"stdout","time":3031.02367967,"data":"[9,551,872] train mean=-324.01 argmax reward=-151.41 dirt=0\n"}
+,{"stream_name":"stdout","time":3031.226527054,"data":"[9,551,872] train mean=-324.01 argmax reward=-151.41 dirt=0\n"}
+,{"stream_name":"stdout","time":3046.809650042,"data":"[9,601,024] train mean=-333.12 argmax reward=-151.41 dirt=0\n"}
+,{"stream_name":"stdout","time":3047.020397018,"data":"[9,601,024] train mean=-333.12 argmax reward=-151.41 dirt=0\n"}
+,{"stream_name":"stdout","time":3062.301263668,"data":"[9,650,176] train mean=-331.88 argmax reward=-151.41 dirt=0\n"}
+,{"stream_name":"stdout","time":3062.503575192,"data":"[9,650,176] train mean=-331.88 argmax reward=-151.41 dirt=0\n"}
+,{"stream_name":"stdout","time":3078.481356005,"data":"[9,701,376] train mean=-329.92 argmax reward=-150.02 dirt=0\n"}
+,{"stream_name":"stdout","time":3078.692392368,"data":"[9,701,376] train mean=-329.92 argmax reward=-150.02 dirt=0\n"}
+,{"stream_name":"stdout","time":3094.171108804,"data":"[9,750,528] train mean=-328.75 argmax reward=-150.02 dirt=0\n"}
+,{"stream_name":"stdout","time":3094.373773884,"data":"[9,750,528] train mean=-328.75 argmax reward=-150.02 dirt=0\n"}
+,{"stream_name":"stdout","time":3110.324259793,"data":"[9,801,728] train mean=-320.80 argmax reward=-150.02 dirt=0\n"}
+,{"stream_name":"stdout","time":3110.534876341,"data":"[9,801,728] train mean=-320.80 argmax reward=-150.02 dirt=0\n"}
+,{"stream_name":"stdout","time":3125.748707896,"data":"[9,850,880] train mean=-316.45 argmax reward=-150.02 dirt=0\n"}
+,{"stream_name":"stdout","time":3125.951419916,"data":"[9,850,880] train mean=-316.45 argmax reward=-150.02 dirt=0\n"}
+,{"stream_name":"stdout","time":3141.219667864,"data":"[9,900,032] train mean=-314.61 argmax reward=-150.02 dirt=0\n"}
+,{"stream_name":"stdout","time":3141.437948958,"data":"[9,900,032] train mean=-314.61 argmax reward=-150.02 dirt=0\n"}
+,{"stream_name":"stdout","time":3157.028337244,"data":"[9,951,232] train mean=-321.46 argmax reward=-150.02 dirt=0\n"}
+,{"stream_name":"stdout","time":3157.231699995,"data":"[9,951,232] train mean=-321.46 argmax reward=-150.02 dirt=0\n"}
+,{"stream_name":"stdout","time":3172.21917714,"data":"[10,000,384] train mean=-324.29 argmax reward=-150.02 dirt=0\n"}
+,{"stream_name":"stdout","time":3172.435724111,"data":"[10,000,384] train mean=-324.29 argmax reward=-150.02 dirt=0\n"}
+,{"stream_name":"stdout","time":3174.785611815,"data":"{\n"}
+,{"stream_name":"stdout","time":3174.785645401,"data":"  \"actual_timesteps\": 10000384,\n"}
+,{"stream_name":"stdout","time":3174.785653126,"data":"  \"training_seconds\": 3125.9800232029997,\n"}
+,{"stream_name":"stdout","time":3174.785659775,"data":"  \"final_policy\": {\n"}
+,{"stream_name":"stdout","time":3174.785665634,"data":"    \"timesteps\": 10000384,\n"}
+,{"stream_name":"stdout","time":3174.785671708,"data":"    \"ent_coef\": 0.002999999999999999,\n"}
+,{"stream_name":"stdout","time":3174.785676721,"data":"    \"total_reward\": -150.01705426356682,\n"}
+,{"stream_name":"stdout","time":3174.785681768,"data":"    \"success_rate\": 1.0,\n"}
+,{"stream_name":"stdout","time":3174.785686671,"data":"    \"remaining_dirt\": 0.0,\n"}
+,{"stream_name":"stdout","time":3174.785691612,"data":"    \"depletions\": 0.0\n"}
+,{"stream_name":"stdout","time":3174.785696446,"data":"  },\n"}
+,{"stream_name":"stdout","time":3174.785701214,"data":"  \"completed_episodes\": 5000,\n"}
+,{"stream_name":"stdout","time":3174.785706623,"data":"  \"final_train_mean\": -324.28944185,\n"}
+,{"stream_name":"stdout","time":3174.785711735,"data":"  \"convergence_status\": \"not_certified; inspect all ten full-budget runs\"\n"}
+,{"stream_name":"stdout","time":3174.785719217,"data":"}\n"}
+,{"stream_name":"stderr","time":3178.08446365,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3178.084525878,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3178.256122185,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3178.256162623,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3179.159416239,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3179.2807382,"data":"[NbConvertApp] Writing 186679 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3182.479648262,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3183.097645639,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":3183.097689235,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":3183.098169682,"data":"[NbConvertApp] Writing 364710 bytes to __results__.html\n"}
+]

@@ -1,0 +1,121 @@
+{
+  "run": "s1-4x4-local14-away5-seed3-3m",
+  "clean_step": 25,
+  "blocked": 0,
+  "invalid": 0,
+  "away_charge": 0,
+  "actions": {
+    "S": 3,
+    "Clean": 15,
+    "E": 5,
+    "N": 3,
+    "W": 5,
+    "Stay": 462,
+    "Charge": 7
+  },
+  "final_dirt": 0.0,
+  "depletions": 0,
+  "final_battery": 42.79999999999934,
+  "final_pos": [
+    1,
+    1
+  ],
+  "eval_min_dirt": 0.0,
+  "last10": [
+    {
+      "timesteps": "2551808",
+      "ent_coef": "0.0007033728000000001",
+      "total_reward": "-22.264615384615375",
+      "success_rate": "1.0",
+      "remaining_dirt": "0.0",
+      "depletions": "0.0"
+    },
+    {
+      "timesteps": "2600960",
+      "ent_coef": "0.0006591359999999998",
+      "total_reward": "-22.324615384615374",
+      "success_rate": "1.0",
+      "remaining_dirt": "0.0",
+      "depletions": "0.0"
+    },
+    {
+      "timesteps": "2650112",
+      "ent_coef": "0.0006148992",
+      "total_reward": "-22.254615384615377",
+      "success_rate": "1.0",
+      "remaining_dirt": "0.0",
+      "depletions": "0.0"
+    },
+    {
+      "timesteps": "2701312",
+      "ent_coef": "0.0005688192",
+      "total_reward": "-22.254615384615377",
+      "success_rate": "1.0",
+      "remaining_dirt": "0.0",
+      "depletions": "0.0"
+    },
+    {
+      "timesteps": "2750464",
+      "ent_coef": "0.0005245823999999997",
+      "total_reward": "-22.314615384615376",
+      "success_rate": "1.0",
+      "remaining_dirt": "0.0",
+      "depletions": "0.0"
+    },
+    {
+      "timesteps": "2801664",
+      "ent_coef": "0.0004785023999999997",
+      "total_reward": "-22.314615384615376",
+      "success_rate": "1.0",
+      "remaining_dirt": "0.0",
+      "depletions": "0.0"
+    },
+    {
+      "timesteps": "2850816",
+      "ent_coef": "0.00043426559999999986",
+      "total_reward": "-22.254615384615377",
+      "success_rate": "1.0",
+      "remaining_dirt": "0.0",
+      "depletions": "0.0"
+    },
+    {
+      "timesteps": "2902016",
+      "ent_coef": "0.00038818559999999986",
+      "total_reward": "-22.314615384615376",
+      "success_rate": "1.0",
+      "remaining_dirt": "0.0",
+      "depletions": "0.0"
+    },
+    {
+      "timesteps": "2951168",
+      "ent_coef": "0.0003439488",
+      "total_reward": "-22.314615384615376",
+      "success_rate": "1.0",
+      "remaining_dirt": "0.0",
+      "depletions": "0.0"
+    },
+    {
+      "timesteps": "3000320",
+      "ent_coef": "0.0002999999999999999",
+      "total_reward": "-22.314615384615376",
+      "success_rate": "1.0",
+      "remaining_dirt": "0.0",
+      "depletions": "0.0"
+    }
+  ],
+  "results": {
+    "actual_timesteps": 3000320,
+    "training_seconds": 906.953684203,
+    "final_policy": {
+      "timesteps": 3000320,
+      "ent_coef": 0.0002999999999999999,
+      "total_reward": -22.314615384615376,
+      "success_rate": 1.0,
+      "remaining_dirt": 0.0,
+      "depletions": 0.0
+    },
+    "completed_episodes": 6000,
+    "final_train_mean": -32.653080440000004,
+    "convergence_status": "not_certified; inspect all ten full-budget runs"
+  }
+}

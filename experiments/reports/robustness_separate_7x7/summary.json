@@ -1,0 +1,50 @@
+{
+  "baseline": {
+    "normalized_dirt": 0.03072599708301872,
+    "near_clean": 0.9588534883720919,
+    "final_dirt": 1.875139171652263,
+    "coverage": 0.9259302325581394,
+    "depletions": 0.0,
+    "blocked": 0.0,
+    "away_charge": 0.0,
+    "charge_old_dock": 0.0,
+    "episodes": 200,
+    "depletion_free_fraction": 1.0
+  },
+  "dirt_only": {
+    "normalized_dirt": 0.04407961006732676,
+    "near_clean": 0.9282400930232538,
+    "final_dirt": 2.0674809859423426,
+    "coverage": 0.9457906976744186,
+    "depletions": 0.227,
+    "blocked": 1.494,
+    "away_charge": 0.0,
+    "charge_old_dock": 0.0,
+    "episodes": 1000,
+    "depletion_free_fraction": 0.796
+  },
+  "dock_only": {
+    "normalized_dirt": 0.16544144823541782,
+    "near_clean": 0.7129695813953495,
+    "final_dirt": 21.837840999393094,
+    "coverage": 0.36806976744186043,
+    "depletions": 0.571,
+    "blocked": 2.435,
+    "away_charge": 438.246,
+    "charge_old_dock": 94.567,
+    "episodes": 1000,
+    "depletion_free_fraction": 0.991
+  },
+  "obstacles_only": {
+    "normalized_dirt": 0.06347653936227898,
+    "near_clean": 0.8926216279069731,
+    "final_dirt": 6.064075142067084,
+    "coverage": 0.8055116279069766,
+    "depletions": 0.577,
+    "blocked": 9.73,
+    "away_charge": 0.0,
+    "charge_old_dock": 0.0,
+    "episodes": 1000,
+    "depletion_free_fraction": 0.729
+  }
+}

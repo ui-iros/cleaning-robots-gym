@@ -1,0 +1,32 @@
+{
+  "url": "https://www.kaggle.com/code/chevin77/stage1-4x4-ppo-seed0-h500-2m",
+  "version": 1,
+  "kernel_id": 146160002,
+  "observed_status": "COMPLETE",
+  "grid": 4,
+  "seed": 0,
+  "map_seed": 2026,
+  "horizon": 500,
+  "requested_timesteps": 2000000,
+  "full_rollout_timesteps": 2000896,
+  "device": "cpu",
+  "is_private": true,
+  "actor": [
+    14,
+    128,
+    128,
+    7
+  ],
+  "critic": [
+    14,
+    128,
+    128,
+    1
+  ],
+  "hidden_activation": "Tanh",
+  "output_directory": "/kaggle/working/stage1/4x4/map2026_seed0_h500_2m",
+  "model_selection": "last only",
+  "validation": "10 local tests passed including separate actor/critic gradient flow",
+  "downloaded_version": 1,
+  "local_outputs": "experiments/logs/kaggle/stage1_4x4_seed0_v1"
+}

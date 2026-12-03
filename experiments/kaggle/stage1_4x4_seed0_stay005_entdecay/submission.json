@@ -1,0 +1,21 @@
+{
+  "url": "https://www.kaggle.com/code/chevin77/stage1-4x4-seed0-entdecay-to-zero",
+  "version": 1,
+  "kernel_id": 146169471,
+  "observed_status": "COMPLETE",
+  "downloaded_version": 1,
+  "local_outputs": "experiments/logs/kaggle/stage1_4x4_seed0_stay005_entdecay_v1",
+  "grid": 4,
+  "seed": 0,
+  "map_seed": 2026,
+  "horizon": 500,
+  "requested_timesteps": 2000000,
+  "device": "cpu",
+  "is_private": true,
+  "stay_cost": 0.05,
+  "ent_coef_start": 0.003,
+  "ent_coef_end": 0.0,
+  "entropy_schedule": "linear_by_collected_transitions",
+  "reward_mode": "progress",
+  "model_selection": "last only"
+}

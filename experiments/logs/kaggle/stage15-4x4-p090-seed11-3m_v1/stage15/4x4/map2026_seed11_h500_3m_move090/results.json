@@ -1,0 +1,28 @@
+{
+  "actual_timesteps": 3000320,
+  "training_seconds": 732.648291229,
+  "final_policy": {
+    "timesteps": 3000320,
+    "ent_coef": 0.0002999999999999999,
+    "total_reward": -51.85576923076821,
+    "success_rate": 1.0,
+    "remaining_dirt": 0.0,
+    "depletions": 0.0
+  },
+  "completed_episodes": 6000,
+  "final_train_mean": -307.28511535,
+  "final_argmax": {
+    "episodes": 100,
+    "successes": 100,
+    "success_rate": 1.0,
+    "mean_final_dirt": 0.0,
+    "mean_steps": 500.0,
+    "mean_reward": -51.093589743588744,
+    "mean_depletions": 0.0,
+    "depletion_free_success_rate": 1.0,
+    "deterministic_policy": true,
+    "policy_seed": 4242,
+    "failed_seeds": []
+  },
+  "convergence_status": "not_certified; inspect all ten full-budget runs"
+}

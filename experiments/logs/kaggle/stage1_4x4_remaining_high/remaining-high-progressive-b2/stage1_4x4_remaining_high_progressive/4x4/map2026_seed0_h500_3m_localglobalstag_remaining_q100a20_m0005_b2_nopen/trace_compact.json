@@ -1,0 +1,70 @@
+{
+  "final_total_dirt": 6,
+  "remaining_details": {
+    "(1, 3)": {
+      "amount": 1,
+      "initial_amount": 1,
+      "all_visits": 0,
+      "visits_after_one_left": 0,
+      "actions_all_visits": {},
+      "records_after_one_left": []
+    },
+    "(1, 4)": {
+      "amount": 1,
+      "initial_amount": 1,
+      "all_visits": 0,
+      "visits_after_one_left": 0,
+      "actions_all_visits": {},
+      "records_after_one_left": []
+    },
+    "(2, 4)": {
+      "amount": 2,
+      "initial_amount": 2,
+      "all_visits": 0,
+      "visits_after_one_left": 0,
+      "actions_all_visits": {},
+      "records_after_one_left": []
+    },
+    "(3, 4)": {
+      "amount": 1,
+      "initial_amount": 1,
+      "all_visits": 0,
+      "visits_after_one_left": 0,
+      "actions_all_visits": {},
+      "records_after_one_left": []
+    },
+    "(4, 4)": {
+      "amount": 1,
+      "initial_amount": 1,
+      "all_visits": 0,
+      "visits_after_one_left": 0,
+      "actions_all_visits": {},
+      "records_after_one_left": []
+    }
+  },
+  "first_step_with_one_left": null,
+  "depletion_steps": [
+    395
+  ],
+  "actions_after_one_left": {},
+  "positions_after_one_left": {},
+  "blocked_after_one_left": 0,
+  "all_actions": {
+    "S": 3,
+    "Clean": 29,
+    "E": 2,
+    "Stay": 360,
+    "N": 85,
+    "Charge": 21
+  },
+  "all_positions": {
+    "(1, 1)": 106,
+    "(2, 1)": 1,
+    "(3, 1)": 4,
+    "(4, 1)": 1,
+    "(4, 2)": 4,
+    "(4, 3)": 269,
+    "(3, 3)": 115
+  },
+  "all_blocked": 84
+}

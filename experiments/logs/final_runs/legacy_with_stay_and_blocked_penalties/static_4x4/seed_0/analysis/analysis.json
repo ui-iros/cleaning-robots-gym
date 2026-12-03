@@ -1,0 +1,270 @@
+{
+  "source_hash_verified": true,
+  "model_sha256": "95bb8efe9fa7560fca05a2b8539528ed5836b9b86d23bfcc85c631bf85fa9910",
+  "local_versions": {
+    "torch": "2.14.1+cu126",
+    "numpy": "2.4.6"
+  },
+  "load_note": "Python-version-specific serialized optimizer schedules replaced for inference only. Weights unchanged; local versions differ from Kaggle. Argmax return and final dirt match recorded Kaggle evaluation.",
+  "dock_observation_alias": true,
+  "initial_dirt_map": {
+    "(1, 2)": 0,
+    "(1, 3)": 1,
+    "(1, 4)": 1,
+    "(2, 1)": 0,
+    "(2, 2)": 0,
+    "(2, 4)": 2,
+    "(3, 1)": 3,
+    "(3, 3)": 0,
+    "(3, 4)": 1,
+    "(4, 1)": 0,
+    "(4, 2)": 3,
+    "(4, 3)": 3,
+    "(4, 4)": 1
+  },
+  "evaluation_note": "Posthoc local evaluation on same fixed map. Sampled 100 episodes measure action sampling variability, not map generalization or training-seed robustness.",
+  "evaluation": {
+    "argmax": {
+      "episodes": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "mean_final_dirt": 0.0,
+      "mean_steps": 500.0,
+      "mean_reward": 1.5576923076920888,
+      "mean_depletions": 0.0,
+      "depletion_free_success_rate": 1.0,
+      "deterministic_policy": true,
+      "policy_seed": 4242,
+      "failed_seeds": [],
+      "mean_action_counts": {
+        "N": 99.0,
+        "S": 102.0,
+        "E": 101.0,
+        "W": 99.0,
+        "Clean": 15.0,
+        "Charge": 84.0,
+        "Stay": 0.0
+      },
+      "mean_invalid_actions": 0.0,
+      "reward_std": 0.0
+    },
+    "sampled": {
+      "episodes": 100,
+      "successes": 100,
+      "success_rate": 1.0,
+      "mean_final_dirt": 0.0,
+      "mean_steps": 500.0,
+      "mean_reward": -2.5520256410258035,
+      "mean_depletions": 0.0,
+      "depletion_free_success_rate": 1.0,
+      "deterministic_policy": false,
+      "policy_seed": 4242,
+      "failed_seeds": [],
+      "mean_action_counts": {
+        "N": 100.26,
+        "S": 100.91,
+        "E": 99.89,
+        "W": 99.27,
+        "Clean": 15.22,
+        "Charge": 83.55,
+        "Stay": 0.9
+      },
+      "mean_invalid_actions": 1.6,
+      "reward_std": 3.6780921735969283
+    }
+  },
+  "training_windows": [
+    {
+      "start": 0,
+      "end": 100000,
+      "episodes": 200,
+      "mean": -2306.415019225,
+      "std": 980.6827286996086,
+      "min": -6385.619231,
+      "max": -970.382051
+    },
+    {
+      "start": 100000,
+      "end": 400000,
+      "episodes": 600,
+      "mean": -1603.4673397633335,
+      "std": 256.6503254615225,
+      "min": -2196.478205,
+      "max": -841.642308
+    },
+    {
+      "start": 400000,
+      "end": 800000,
+      "episodes": 800,
+      "mean": -1018.435525655,
+      "std": 311.03556766490937,
+      "min": -1913.862821,
+      "max": -233.628205
+    },
+    {
+      "start": 800000,
+      "end": 1200000,
+      "episodes": 800,
+      "mean": -332.48025481250005,
+      "std": 206.4750374654341,
+      "min": -1222.692308,
+      "max": -33.541026
+    },
+    {
+      "start": 1200000,
+      "end": 1600000,
+      "episodes": 800,
+      "mean": -115.7994406925,
+      "std": 92.41951185023461,
+      "min": -557.674359,
+      "max": -22.092308
+    },
+    {
+      "start": 1600000,
+      "end": 2000000,
+      "episodes": 800,
+      "mean": -48.68145197625,
+      "std": 43.81871497066112,
+      "min": -398.415385,
+      "max": -18.505128
+    },
+    {
+      "start": 2000000,
+      "end": 2400000,
+      "episodes": 800,
+      "mean": -15.886320558749999,
+      "std": 10.868574930744218,
+      "min": -61.160256,
+      "max": 1.307692
+    },
+    {
+      "start": 2400000,
+      "end": 2800000,
+      "episodes": 800,
+      "mean": -4.7440642537499995,
+      "std": 4.643643713733106,
+      "min": -23.734615,
+      "max": 1.557692
+    },
+    {
+      "start": 2800000,
+      "end": 3000000,
+      "episodes": 400,
+      "mean": -3.0739777449999997,
+      "std": 4.05580689976427,
+      "min": -20.834615,
+      "max": 1.557692
+    }
+  ],
+  "largest_training_episode_drop": {
+    "timestep": 4000,
+    "change": -1323.9166669999995
+  },
+  "last_100_mean": -3.19002581,
+  "last_100_std": 4.348040797352137,
+  "network": "ActorCriticPolicy(\n  (features_extractor): FlattenExtractor(\n    (flatten): Flatten(start_dim=1, end_dim=-1)\n  )\n  (pi_features_extractor): FlattenExtractor(\n    (flatten): Flatten(start_dim=1, end_dim=-1)\n  )\n  (vf_features_extractor): FlattenExtractor(\n    (flatten): Flatten(start_dim=1, end_dim=-1)\n  )\n  (mlp_extractor): MlpExtractor(\n    (policy_net): Sequential(\n      (0): Linear(in_features=14, out_features=128, bias=True)\n      (1): Tanh()\n      (2): Linear(in_features=128, out_features=128, bias=True)\n      (3): Tanh()\n    )\n    (value_net): Sequential(\n      (0): Linear(in_features=14, out_features=128, bias=True)\n      (1): Tanh()\n      (2): Linear(in_features=128, out_features=128, bias=True)\n      (3): Tanh()\n    )\n  )\n  (action_net): Linear(in_features=128, out_features=7, bias=True)\n  (value_net): Linear(in_features=128, out_features=1, bias=True)\n)",
+  "trace_samples": [
+    {
+      "step": 1,
+      "row": 1,
+      "col": 1,
+      "battery": 100.0,
+      "action": "S",
+      "reward": -3.896153846153846,
+      "dirt_remaining": 15,
+      "critic_value": -9.140373229980469,
+      "p_N": 2.84140623989515e-05,
+      "p_S": 0.905734658241272,
+      "p_E": 0.0009268040885217488,
+      "p_W": 0.001195727032609284,
+      "p_Clean": 9.477041373884276e-08,
+      "p_Charge": 0.0909935012459755,
+      "p_Stay": 0.001120876520872116
+    },
+    {
+      "step": 8,
+      "row": 4,
+      "col": 2,
+      "battery": 90.0,
+      "action": "Clean",
+      "reward": 2.0794871794871796,
+      "dirt_remaining": 11.0,
+      "critic_value": 23.24584197998047,
+      "p_N": 8.903217607603153e-10,
+      "p_S": 7.676246838173029e-08,
+      "p_E": 6.25599057002546e-07,
+      "p_W": 3.72992303709907e-09,
+      "p_Clean": 0.9999992847442627,
+      "p_Charge": 2.719973497735534e-13,
+      "p_Stay": 7.454593192735004e-11
+    },
+    {
+      "step": 9,
+      "row": 4,
+      "col": 2,
+      "battery": 88.0,
+      "action": "Clean",
+      "reward": 2.335897435897436,
+      "dirt_remaining": 10.0,
+      "critic_value": 19.7382869720459,
+      "p_N": 1.136481220243013e-08,
+      "p_S": 8.742679824536026e-07,
+      "p_E": 2.6010979127022438e-05,
+      "p_W": 6.40080557445799e-08,
+      "p_Clean": 0.9999730587005615,
+      "p_Charge": 7.450116044915855e-12,
+      "p_Stay": 1.104358937631389e-09
+    },
+    {
+      "step": 10,
+      "row": 4,
+      "col": 2,
+      "battery": 86.0,
+      "action": "Clean",
+      "reward": 2.592307692307693,
+      "dirt_remaining": 9.0,
+      "critic_value": 16.022823333740234,
+      "p_N": 7.390642622340238e-06,
+      "p_S": 0.0002502647112123668,
+      "p_E": 0.08475277572870255,
+      "p_W": 3.0577906727558e-05,
+      "p_Clean": 0.9149577617645264,
+      "p_Charge": 2.0514226761747523e-08,
+      "p_Stay": 1.1804667110482114e-06
+    },
+    {
+      "step": 101,
+      "row": 2,
+      "col": 4,
+      "battery": 87.0,
+      "action": "N",
+      "reward": -0.05,
+      "dirt_remaining": 0.0,
+      "critic_value": -9.421380043029785,
+      "p_N": 0.9916303753852844,
+      "p_S": 0.00017064920393750072,
+      "p_E": 0.00046883171307854354,
+      "p_W": 0.005456789396703243,
+      "p_Clean": 0.0005788471316918731,
+      "p_Charge": 9.698742360342294e-06,
+      "p_Stay": 0.001684705843217671
+    },
+    {
+      "step": 500,
+      "row": 4,
+      "col": 2,
+      "battery": 90.0,
+      "action": "E",
+      "reward": -0.05,
+      "dirt_remaining": 0.0,
+      "critic_value": -9.288362503051758,
+      "p_N": 0.0022128503769636154,
+      "p_S": 0.0015530613018199801,
+      "p_E": 0.9954357743263245,
+      "p_W": 0.00038792184204794466,
+      "p_Clean": 0.00027889874763786793,
+      "p_Charge": 2.2251294922170928e-06,
+      "p_Stay": 0.00012917965068481863
+    }
+  ]
+}

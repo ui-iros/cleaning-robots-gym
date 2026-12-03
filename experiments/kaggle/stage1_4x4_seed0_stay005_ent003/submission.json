@@ -1,0 +1,19 @@
+{
+  "url": "https://www.kaggle.com/code/chevin77/stage1-4x4-seed0-stay005-ent003",
+  "version": 1,
+  "kernel_id": 146166310,
+  "observed_status": "COMPLETE",
+  "downloaded_version": 1,
+  "local_outputs": "experiments/logs/kaggle/stage1_4x4_seed0_stay005_ent003_v1",
+  "grid": 4,
+  "seed": 0,
+  "map_seed": 2026,
+  "horizon": 500,
+  "requested_timesteps": 2000000,
+  "device": "cpu",
+  "is_private": true,
+  "stay_cost": 0.05,
+  "ent_coef": 0.003,
+  "reward_mode": "progress",
+  "model_selection": "last only"
+}

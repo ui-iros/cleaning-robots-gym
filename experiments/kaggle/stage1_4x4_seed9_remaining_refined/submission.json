@@ -1,0 +1,23 @@
+{
+  "url": "https://www.kaggle.com/code/chevin77/stage1-4x4-seed9-remaining-refined",
+  "observed_status": "COMPLETE_TRAINING; NOTEBOOK_DISPLAY_ERROR",
+  "actual_kernel": "chevin77/stage1-4x4-seed5-remaining-refined",
+  "downloaded_version": 5,
+  "local_outputs": "experiments/logs/kaggle/stage1_4x4_seed5_kernel_v5",
+  "grid": 4,
+  "seed": 9,
+  "map_seed": 2026,
+  "horizon": 500,
+  "requested_timesteps": 3000000,
+  "device": "cpu",
+  "is_private": true,
+  "stay_cost": 0.1,
+  "blocked_move_penalty": 0.5,
+  "away_charge_penalty": 2.0,
+  "ent_coef_start": 0.003,
+  "ent_coef_end": 0.0003,
+  "learning_rate_start": 0.0001,
+  "learning_rate_end": 1E-06,
+  "reward_mode": "remaining",
+  "model_selection": "last only"
+}

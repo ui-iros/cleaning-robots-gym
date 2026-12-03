@@ -1,0 +1,23 @@
+{
+  "url": "https://www.kaggle.com/code/chevin77/stage1-4x4-seed0-remaining-objective",
+  "version": 1,
+  "kernel_id": 146554916,
+  "observed_status": "COMPLETE",
+  "downloaded_version": 1,
+  "local_outputs": "experiments/logs/kaggle/stage1_4x4_seed0_remaining_v1",
+  "grid": 4,
+  "seed": 0,
+  "map_seed": 2026,
+  "horizon": 500,
+  "requested_timesteps": 2000000,
+  "device": "cpu",
+  "is_private": true,
+  "stay_cost": 0.1,
+  "blocked_move_penalty": 0.5,
+  "away_charge_penalty": 2.0,
+  "ent_coef": 0.003,
+  "learning_rate_start": 0.0001,
+  "learning_rate_end": 0.00001,
+  "reward_mode": "remaining",
+  "model_selection": "last only"
+}

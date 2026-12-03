@@ -1,0 +1,91 @@
+TRACE loading D:\InterN\research\cleaning-robots-gym\experiments\logs\kaggle\gae0995_7x7_multiseed\seed3\stage1_7x7_refine\7x7\s1-7x7-gae0995-seed3-10m
+TRACE source loaded
+TRACE actor loaded
+{
+  "final_total_dirt": 8,
+  "remaining_details": {
+    "(2, 3)": {
+      "amount": 1,
+      "initial_amount": 1,
+      "all_visits": 0,
+      "visits_after_one_left": 0,
+      "actions_all_visits": {},
+      "records_after_one_left": []
+    },
+    "(4, 6)": {
+      "amount": 1,
+      "initial_amount": 1,
+      "all_visits": 0,
+      "visits_after_one_left": 0,
+      "actions_all_visits": {},
+      "records_after_one_left": []
+    },
+    "(6, 2)": {
+      "amount": 2,
+      "initial_amount": 2,
+      "all_visits": 0,
+      "visits_after_one_left": 0,
+      "actions_all_visits": {},
+      "records_after_one_left": []
+    },
+    "(7, 1)": {
+      "amount": 1,
+      "initial_amount": 1,
+      "all_visits": 0,
+      "visits_after_one_left": 0,
+      "actions_all_visits": {},
+      "records_after_one_left": []
+    },
+    "(7, 3)": {
+      "amount": 3,
+      "initial_amount": 3,
+      "all_visits": 0,
+      "visits_after_one_left": 0,
+      "actions_all_visits": {},
+      "records_after_one_left": []
+    }
+  },
+  "first_step_with_one_left": null,
+  "depletion_steps": [],
+  "actions_after_one_left": {},
+  "positions_after_one_left": {},
+  "blocked_after_one_left": 0,
+  "all_actions": {
+    "S": 7,
+    "Clean": 28,
+    "E": 6,
+    "N": 7,
+    "W": 6,
+    "Charge": 42,
+    "Stay": 1904
+  },
+  "all_positions": {
+    "(1, 1)": 1947,
+    "(2, 1)": 4,
+    "(3, 1)": 2,
+    "(3, 2)": 3,
+    "(3, 3)": 2,
+    "(3, 4)": 3,
+    "(4, 4)": 2,
+    "(5, 4)": 2,
+    "(6, 4)": 3,
+    "(6, 5)": 2,
+    "(7, 5)": 2,
+    "(7, 6)": 1,
+    "(7, 7)": 1,
+    "(6, 7)": 4,
+    "(5, 7)": 1,
+    "(4, 7)": 1,
+    "(3, 7)": 1,
+    "(2, 7)": 4,
+    "(1, 7)": 3,
+    "(1, 6)": 1,
+    "(2, 6)": 4,
+    "(2, 5)": 1,
+    "(1, 5)": 1,
+    "(1, 4)": 2,
+    "(1, 3)": 2,
+    "(1, 2)": 1
+  },
+  "all_blocked": 0
+}

@@ -112,5 +112,26 @@ class DebugTests(unittest.TestCase):
             s.close()
 
 
+class KaggleViewerCompatibilityTests(unittest.TestCase):
+    def test_cross_python_kaggle_checkpoint_loads_for_inference(self):
+        path = (Path(__file__).parent/'logs/kaggle/stage1_4x4_seed0_v1/stage1/4x4/'
+                'map2026_seed0_h500_2m/last_model.zip')
+        if not path.exists():
+            self.skipTest('Downloaded Kaggle checkpoint is not available')
+        s = DebugSession(path,seed=2026)
+        try:
+            self.assertEqual(s.model.num_timesteps,2000896)
+            self.assertEqual(s.summary()['completed_training_episodes'],4000)
+            json.dumps(s.summary())
+            self.assertEqual(s.inspect()['argmax'],'Stay')
+            self.assertEqual(s.advance(mode='argmax')['action'],'Stay')
+            with tempfile.TemporaryDirectory() as folder:
+                export = Path(folder)/'trace.json'
+                s.export(export)
+                self.assertEqual(json.loads(export.read_text())['trace'][0]['action'],'Stay')
+        finally:
+            s.close()
+
+
 if __name__ == '__main__':
     unittest.main()

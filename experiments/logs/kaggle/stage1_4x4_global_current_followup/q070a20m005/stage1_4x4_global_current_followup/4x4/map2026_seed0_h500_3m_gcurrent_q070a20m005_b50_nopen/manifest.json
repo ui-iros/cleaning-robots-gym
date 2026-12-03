@@ -1,0 +1,172 @@
+{
+  "schema_version": 4,
+  "task": "continuing_cleanliness",
+  "algorithm": "PPO",
+  "environment_class": "StandaloneCleaningRobotEnv",
+  "config_class": "TaskConfig",
+  "config": {
+    "map_seed": 2026,
+    "grid_size": 4,
+    "max_steps": 500,
+    "dmax": 3.0,
+    "capacity": 100.0,
+    "movement_success_probability": 1.0,
+    "move_energy": [
+      1.0,
+      1.0
+    ],
+    "clean_energy": [
+      2.0,
+      2.0
+    ],
+    "stay_energy": [
+      0.1,
+      0.1
+    ],
+    "charge_gain": [
+      5.0,
+      5.0
+    ],
+    "cleaning_amount": [
+      1.0,
+      1.0
+    ],
+    "dirt_increment": [
+      0.0,
+      0.0
+    ],
+    "dirt_weights": [
+      1.0,
+      0.6,
+      0.3,
+      0.0
+    ],
+    "initial_battery": [
+      100.0,
+      100.0
+    ],
+    "initial_dirt_probs": [
+      0.45,
+      0.25,
+      0.2,
+      0.1
+    ],
+    "move_cost": 0.05,
+    "blocked_move_penalty": 0.0,
+    "stay_cost": 0.0,
+    "clean_cost": 0.1,
+    "alpha_clean": 15.0,
+    "waste_penalty": 2.0,
+    "dock_clean_penalty": 2.0,
+    "charge_cost": 0.05,
+    "full_charge_penalty": 2.0,
+    "away_charge_penalty": 2.0,
+    "relocation_cost": 60.0,
+    "alpha_global": 20.0,
+    "reward_mode": "remaining",
+    "remaining_exponent": 0.7,
+    "global_completion_bonus": 50.0,
+    "observation_mode": "global_current",
+    "near_clean_fraction": 0.05
+  },
+  "arguments": {
+    "grid": 4,
+    "horizon": 500,
+    "timesteps": 3000000,
+    "seed": 0,
+    "map_seed": 2026,
+    "n_envs": 8,
+    "threads": 1,
+    "eval_freq": 50000,
+    "mean_window": 100,
+    "learning_rate": 0.0001,
+    "final_learning_rate": 1e-06,
+    "lr_decay_fraction": 1.0,
+    "ent_coef": 0.003,
+    "final_ent_coef": 0.0003,
+    "entropy_decay_fraction": 1.0,
+    "stay_cost": 0.0,
+    "move_cost": 0.05,
+    "blocked_move_penalty": 0.0,
+    "away_charge_penalty": 2.0,
+    "reward_mode": "remaining",
+    "alpha_global": 20.0,
+    "remaining_exponent": 0.7,
+    "global_completion_bonus": 50.0,
+    "observation_mode": "global_current",
+    "run_name": "map2026_seed0_h500_3m_gcurrent_q070a20m005_b50_nopen",
+    "output_root": "/kaggle/working/stage1_4x4_global_current_followup",
+    "config": null,
+    "source_file": null,
+    "f": null
+  },
+  "source_sha256": "31d2ef23f7e26a3151578d065145bf3d4f67c39e15a1fc5da918f436d8920342",
+  "source_snapshot_available": true,
+  "observation_features": 7,
+  "observation_mode": "global_current",
+  "observation_spec": [
+    "row",
+    "column",
+    "battery",
+    "current_cell",
+    "global_cleanliness",
+    "relative_dock_x",
+    "relative_dock_y"
+  ],
+  "memory": false,
+  "action_masking": false,
+  "transition": "deterministic",
+  "initial_map": "fixed",
+  "selection": "last training update only; no checkpoint selection or early stopping",
+  "evaluation_policy": "deterministic argmax on the fixed training map; not generalization",
+  "training_policy": "seeded stochastic PPO exploration",
+  "planned_training_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "entropy_schedule": {
+    "start": 0.003,
+    "end": 0.0003,
+    "shape": "linear_by_collected_transitions",
+    "decay_end_fraction": 1.0
+  },
+  "learning_rate_schedule": {
+    "start": 0.0001,
+    "end": 1e-06,
+    "shape": "linear_by_collected_transitions",
+    "decay_end_fraction": 1.0
+  },
+  "actor_critic": {
+    "actor": [
+      7,
+      128,
+      128,
+      7
+    ],
+    "critic": [
+      7,
+      128,
+      128,
+      1
+    ],
+    "hidden_activation": "Tanh",
+    "action_distribution": "Categorical",
+    "separate_hidden_parameters": true,
+    "critic_target": "GAE lambda return"
+  },
+  "versions": {
+    "python": "3.13.18",
+    "torch": "2.11.0+cpu",
+    "numpy": "2.1.3",
+    "gymnasium": "1.2.0",
+    "stable_baselines3": "2.9.2"
+  }
+}
