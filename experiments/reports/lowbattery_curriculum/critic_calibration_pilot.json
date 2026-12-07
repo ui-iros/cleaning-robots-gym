@@ -1,0 +1,353 @@
+{
+  "scope": "low-battery state and sampled continuations only; not global validation",
+  "train_rollouts": 8,
+  "heldout_rollouts": 4,
+  "rollout_steps": 3000,
+  "retained_steps": 2000,
+  "gamma": 0.995,
+  "epochs": 30,
+  "critic_lr": 0.0001,
+  "mse_before": {
+    "train": 1605.139404296875,
+    "heldout": 1739.4012451171875
+  },
+  "mse_after": {
+    "train": 1454.8095703125,
+    "heldout": 1580.654296875
+  },
+  "start_value_before": -1.0058085918426514,
+  "start_value_after": -5.31211519241333,
+  "heldout_start_returns": [
+    -0.020171467925495252,
+    -0.08934765800132535,
+    -0.0674149026848832,
+    -0.0702592771259537
+  ],
+  "actor_unchanged": true,
+  "rollout_diagnostics": [
+    {
+      "seed": 0,
+      "target_min": -119.52548000342277,
+      "target_max": 0.06919184937252443,
+      "reward_min": -0.6002371157444534,
+      "reward_max": 0.04881288425554665,
+      "components": {
+        "move": -14.150000000000812,
+        "blocked_move": 0.0,
+        "clean": 17.5,
+        "charge": -5.05,
+        "relocation": -71460.0,
+        "global_cleanliness": -58.981555733759976,
+        "stay": 0.0
+      },
+      "actions": {
+        "W": 435,
+        "N": 377,
+        "S": 1561,
+        "Stay": 164,
+        "E": 457,
+        "Charge": 1,
+        "Clean": 5
+      },
+      "depletions": 1191,
+      "final_battery": 0.0
+    },
+    {
+      "seed": 1,
+      "target_min": -119.6991030143569,
+      "target_max": -0.025541489406796188,
+      "reward_min": -0.6002905773857258,
+      "reward_max": 0.04875942261427427,
+      "components": {
+        "move": -14.020000000000792,
+        "blocked_move": 0.0,
+        "clean": 9.8,
+        "charge": -5.05,
+        "relocation": -69840.0,
+        "global_cleanliness": -74.45602780005366,
+        "stay": 0.0
+      },
+      "actions": {
+        "W": 429,
+        "N": 366,
+        "Clean": 2,
+        "S": 1544,
+        "E": 465,
+        "Stay": 193,
+        "Charge": 1
+      },
+      "depletions": 1164,
+      "final_battery": 0.0
+    },
+    {
+      "seed": 2,
+      "target_min": -64.5944551182306,
+      "target_max": 0.04249144329558812,
+      "reward_min": -0.600317308206362,
+      "reward_max": 0.048786153434910454,
+      "components": {
+        "move": -13.475000000000707,
+        "blocked_move": 0.0,
+        "clean": 8.4,
+        "charge": -15.2,
+        "relocation": -9240.0,
+        "global_cleanliness": -76.82972467255098,
+        "stay": 0.0
+      },
+      "actions": {
+        "S": 780,
+        "W": 633,
+        "Stay": 295,
+        "E": 681,
+        "N": 601,
+        "Clean": 6,
+        "Charge": 4
+      },
+      "depletions": 154,
+      "final_battery": 0.4005000000000784
+    },
+    {
+      "seed": 3,
+      "target_min": -94.94749674212558,
+      "target_max": -0.0003173082063619353,
+      "reward_min": -0.600317308206362,
+      "reward_max": 0.048732691793638074,
+      "components": {
+        "move": -13.520000000000714,
+        "blocked_move": 0.0,
+        "clean": 0.7000000000000002,
+        "charge": -5.1,
+        "relocation": -18720.0,
+        "global_cleanliness": -81.89254210104161,
+        "stay": 0.0
+      },
+      "actions": {
+        "S": 906,
+        "W": 586,
+        "N": 549,
+        "E": 663,
+        "Stay": 291,
+        "Clean": 3,
+        "Charge": 2
+      },
+      "depletions": 312,
+      "final_battery": 1.1750000000000798
+    },
+    {
+      "seed": 4,
+      "target_min": -119.6784290378679,
+      "target_max": 0.024754387566222575,
+      "reward_min": -0.6002638465650896,
+      "reward_max": 0.048786153434910454,
+      "components": {
+        "move": -14.150000000000812,
+        "blocked_move": 0.0,
+        "clean": 10.500000000000002,
+        "charge": -10.1,
+        "relocation": -71520.0,
+        "global_cleanliness": -66.0064153969548,
+        "stay": 0.0
+      },
+      "actions": {
+        "Stay": 163,
+        "W": 418,
+        "N": 392,
+        "Clean": 5,
+        "S": 1554,
+        "E": 466,
+        "Charge": 2
+      },
+      "depletions": 1192,
+      "final_battery": 0.0
+    },
+    {
+      "seed": 5,
+      "target_min": -119.03827730223486,
+      "target_max": 0.028049870323246306,
+      "reward_min": -0.6002638465650896,
+      "reward_max": 0.048786153434910454,
+      "components": {
+        "move": -14.060000000000798,
+        "blocked_move": 0.0,
+        "clean": 14.700000000000001,
+        "charge": -5.05,
+        "relocation": -70080.0,
+        "global_cleanliness": -66.53568564555157,
+        "stay": 0.0
+      },
+      "actions": {
+        "Stay": 184,
+        "W": 426,
+        "N": 391,
+        "Clean": 3,
+        "S": 1541,
+        "E": 454,
+        "Charge": 1
+      },
+      "depletions": 1168,
+      "final_battery": 0.0
+    },
+    {
+      "seed": 6,
+      "target_min": -119.42763106984499,
+      "target_max": 0.03441836473058378,
+      "reward_min": -0.6002638465650896,
+      "reward_max": 0.048786153434910454,
+      "components": {
+        "move": -13.990000000000787,
+        "blocked_move": 0.0,
+        "clean": 12.600000000000001,
+        "charge": -5.05,
+        "relocation": -69660.0,
+        "global_cleanliness": -65.33547179898622,
+        "stay": 0.0
+      },
+      "actions": {
+        "W": 429,
+        "N": 362,
+        "Stay": 197,
+        "Clean": 4,
+        "S": 1545,
+        "E": 462,
+        "Charge": 1
+      },
+      "depletions": 1161,
+      "final_battery": 0.0
+    },
+    {
+      "seed": 7,
+      "target_min": -119.51238754346653,
+      "target_max": -0.04148725309433315,
+      "reward_min": -0.6002638465650896,
+      "reward_max": 0.048786153434910454,
+      "components": {
+        "move": -14.19500000000082,
+        "blocked_move": 0.0,
+        "clean": 14.700000000000001,
+        "charge": -5.05,
+        "relocation": -71580.0,
+        "global_cleanliness": -67.99251537022431,
+        "stay": 0.0
+      },
+      "actions": {
+        "W": 429,
+        "S": 1574,
+        "N": 379,
+        "Stay": 157,
+        "E": 457,
+        "Clean": 3,
+        "Charge": 1
+      },
+      "depletions": 1193,
+      "final_battery": 0.0
+    },
+    {
+      "seed": 100,
+      "target_min": -119.31563187190456,
+      "target_max": 0.04368071930562607,
+      "reward_min": -0.6000767308206362,
+      "reward_max": 0.04897326917936381,
+      "components": {
+        "move": -13.94500000000078,
+        "blocked_move": 0.0,
+        "clean": 46.89999999999999,
+        "charge": -15.149999999999999,
+        "relocation": -70020.0,
+        "global_cleanliness": -21.633253140871826,
+        "stay": 0.0
+      },
+      "actions": {
+        "Stay": 197,
+        "W": 421,
+        "N": 354,
+        "Clean": 11,
+        "S": 1544,
+        "Charge": 3,
+        "E": 470
+      },
+      "depletions": 1167,
+      "final_battery": 0.0
+    },
+    {
+      "seed": 101,
+      "target_min": -119.74419367215903,
+      "target_max": -0.08934765800132535,
+      "reward_min": -0.6002905773857258,
+      "reward_max": 0.04875942261427427,
+      "components": {
+        "move": -14.255000000000829,
+        "blocked_move": 0.0,
+        "clean": 7.700000000000001,
+        "charge": -15.149999999999999,
+        "relocation": -72480.0,
+        "global_cleanliness": -76.90457097032937,
+        "stay": 0.0
+      },
+      "actions": {
+        "Stay": 143,
+        "S": 1564,
+        "W": 430,
+        "E": 467,
+        "N": 390,
+        "Charge": 3,
+        "Clean": 3
+      },
+      "depletions": 1208,
+      "final_battery": 0.0
+    },
+    {
+      "seed": 102,
+      "target_min": -115.18718695220679,
+      "target_max": -0.00023711574445335474,
+      "reward_min": -0.6002371157444534,
+      "reward_max": 0.04881288425554665,
+      "components": {
+        "move": -13.63000000000073,
+        "blocked_move": 0.0,
+        "clean": 13.3,
+        "charge": -20.25,
+        "relocation": -38760.0,
+        "global_cleanliness": -62.54210104250015,
+        "stay": 0.0
+      },
+      "actions": {
+        "S": 1166,
+        "W": 539,
+        "Stay": 262,
+        "E": 565,
+        "N": 456,
+        "Clean": 7,
+        "Charge": 5
+      },
+      "depletions": 646,
+      "final_battery": 2.715500000000046
+    },
+    {
+      "seed": 103,
+      "target_min": -119.20836904655104,
+      "target_max": -0.0702592771259537,
+      "reward_min": -0.6001301924619086,
+      "reward_max": 0.04891980753809143,
+      "components": {
+        "move": -13.68500000000074,
+        "blocked_move": 0.0,
+        "clean": 34.99999999999999,
+        "charge": -15.149999999999999,
+        "relocation": -66960.0,
+        "global_cleanliness": -42.54744720662571,
+        "stay": 0.0
+      },
+      "actions": {
+        "S": 1473,
+        "W": 424,
+        "E": 492,
+        "Stay": 250,
+        "N": 348,
+        "Clean": 10,
+        "Charge": 3
+      },
+      "depletions": 1116,
+      "final_battery": 0.0
+    }
+  ]
+}

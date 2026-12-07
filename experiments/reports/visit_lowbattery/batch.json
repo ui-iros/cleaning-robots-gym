@@ -1,0 +1,14 @@
+{
+  "id": "moochy/s1-50x50-visit-lowbattery-s1-5m",
+  "control": "moochy/s1-50x50-visit-splitlr-s1-5m",
+  "parent_sha256": "4a8a1c44eb3fd49dfef74b2291641df532efe03964b45fd85ad0d1dc5de2b533",
+  "old_lr": [
+    3e-07,
+    3e-08
+  ],
+  "new_lr": [
+    1e-05,
+    1e-06
+  ],
+  "validation": "syntax, layer forward parity, separate parameters"
+}

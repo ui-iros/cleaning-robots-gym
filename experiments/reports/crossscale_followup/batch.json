@@ -1,0 +1,86 @@
+[
+  {
+    "id": "chevin77/s1-50x50-e001-h8000-s0-10m",
+    "grid": 50,
+    "variant": "h8000",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 8000,
+    "final_entropy": 0.01,
+    "initial_battery": [
+      100.0,
+      100.0
+    ],
+    "remaining_exponent": 1.0
+  },
+  {
+    "id": "chevin77/s1-50x50-e001-b20-s0-10m",
+    "grid": 50,
+    "variant": "b20",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "final_entropy": 0.01,
+    "initial_battery": [
+      20.0,
+      20.0
+    ],
+    "remaining_exponent": 1.0
+  },
+  {
+    "id": "chevin77/s1-50x50-e001-sqrt-s0-10m",
+    "grid": 50,
+    "variant": "sqrt",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "final_entropy": 0.01,
+    "initial_battery": [
+      100.0,
+      100.0
+    ],
+    "remaining_exponent": 0.5
+  },
+  {
+    "id": "moochy/s1-7x7-e001-entropy001-s0-10m",
+    "grid": 7,
+    "variant": "entropy001",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 500,
+    "final_entropy": 0.01,
+    "initial_battery": [
+      100.0,
+      100.0
+    ],
+    "remaining_exponent": 1.0
+  },
+  {
+    "id": "moochy/s1-7x7-e001-b20-s0-10m",
+    "grid": 7,
+    "variant": "b20",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 500,
+    "final_entropy": 0.01,
+    "initial_battery": [
+      20.0,
+      20.0
+    ],
+    "remaining_exponent": 1.0
+  },
+  {
+    "id": "moochy/s1-7x7-e001-sqrt-s0-10m",
+    "grid": 7,
+    "variant": "sqrt",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 500,
+    "final_entropy": 0.01,
+    "initial_battery": [
+      100.0,
+      100.0
+    ],
+    "remaining_exponent": 0.5
+  }
+]

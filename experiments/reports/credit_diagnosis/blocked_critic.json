@@ -1,0 +1,38 @@
+{
+  "step": 18,
+  "pos": [
+    4,
+    5
+  ],
+  "battery": 100.0,
+  "chosen": "S",
+  "probabilities": [
+    0.03293450549244881,
+    0.4028860926628113,
+    0.14200948178768158,
+    0.3722158670425415,
+    0.010200602933764458,
+    0.0005265771760605276,
+    0.039226874709129333
+  ],
+  "identical_observation": true,
+  "critic": -2.072629451751709,
+  "actual_blocked_infinite_value": -12.920986367281465,
+  "nearest_dirt": [
+    3,
+    5
+  ],
+  "distance": 1,
+  "counterfactuals": [
+    {
+      "mode": "repeat_blocked",
+      "discounted_scaled_return": -11.866997457657858,
+      "final_dirt": 2415.0
+    },
+    {
+      "mode": "route_clean_then_stay",
+      "discounted_scaled_return": -11.804224839525071,
+      "final_dirt": 2414.0
+    }
+  ]
+}

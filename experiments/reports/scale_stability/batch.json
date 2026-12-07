@@ -1,0 +1,86 @@
+[
+  {
+    "id": "chevin77/s1-50x50-stability-lr5e5-s0-10m",
+    "variant": "lr5e5",
+    "grid": 50,
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "initial_battery": [
+      100.0,
+      100.0
+    ],
+    "learning_rate": 5e-05,
+    "clip_range": 0.1
+  },
+  {
+    "id": "chevin77/s1-50x50-stability-clip005-s0-10m",
+    "variant": "clip005",
+    "grid": 50,
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "initial_battery": [
+      100.0,
+      100.0
+    ],
+    "learning_rate": 0.0001,
+    "clip_range": 0.05
+  },
+  {
+    "id": "chevin77/s1-50x50-stability-batteryuniform-s0-10m",
+    "variant": "batteryuniform",
+    "grid": 50,
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "initial_battery": [
+      20.0,
+      100.0
+    ],
+    "learning_rate": 0.0001,
+    "clip_range": 0.1
+  },
+  {
+    "id": "moochy/s1-7x7-stability-lr5e5-s0-10m",
+    "variant": "lr5e5",
+    "grid": 7,
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 500,
+    "initial_battery": [
+      100.0,
+      100.0
+    ],
+    "learning_rate": 5e-05,
+    "clip_range": 0.1
+  },
+  {
+    "id": "moochy/s1-7x7-stability-clip005-s0-10m",
+    "variant": "clip005",
+    "grid": 7,
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 500,
+    "initial_battery": [
+      100.0,
+      100.0
+    ],
+    "learning_rate": 0.0001,
+    "clip_range": 0.05
+  },
+  {
+    "id": "moochy/s1-7x7-stability-batteryuniform-s0-10m",
+    "variant": "batteryuniform",
+    "grid": 7,
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 500,
+    "initial_battery": [
+      20.0,
+      100.0
+    ],
+    "learning_rate": 0.0001,
+    "clip_range": 0.1
+  }
+]

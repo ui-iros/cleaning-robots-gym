@@ -1,0 +1,39 @@
+{
+  "jobs": [
+    {
+      "id": "moochy/s1-50x50-charge80-slow-s1-5m",
+      "old_lr": [
+        "3e-7",
+        "3e-8"
+      ],
+      "new_lr": [
+        1e-05,
+        1e-06
+      ],
+      "parent_sha256": "4a8a1c44eb3fd49dfef74b2291641df532efe03964b45fd85ad0d1dc5de2b533"
+    },
+    {
+      "id": "moochy/s1-50x50-charge80-faster-s1-5m",
+      "old_lr": [
+        "1e-5",
+        "1e-6"
+      ],
+      "new_lr": [
+        1e-05,
+        1e-06
+      ],
+      "parent_sha256": "4a8a1c44eb3fd49dfef74b2291641df532efe03964b45fd85ad0d1dc5de2b533"
+    }
+  ],
+  "reset_test": {
+    "zero": 15,
+    "low": 63,
+    "full": 22
+  },
+  "reset_distribution": {
+    "zero": 0.2,
+    "uniform_1_20": 0.6,
+    "full": 0.2
+  },
+  "seed": 1
+}

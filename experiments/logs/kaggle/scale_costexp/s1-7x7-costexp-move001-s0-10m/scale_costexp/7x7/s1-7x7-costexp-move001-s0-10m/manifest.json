@@ -1,0 +1,182 @@
+{
+  "environment_implementation": "numpy_static_equivalent_v1",
+  "schema_version": 4,
+  "task": "continuing_cleanliness",
+  "algorithm": "PPO",
+  "environment_class": "StandaloneCleaningRobotEnv",
+  "config_class": "TaskConfig",
+  "config": {
+    "low_battery_threshold": 0.2,
+    "low_battery_multiplier": 1.0,
+    "map_seed": 2026,
+    "grid_size": 7,
+    "max_steps": 500,
+    "dmax": 3.0,
+    "capacity": 100.0,
+    "movement_success_probability": 1.0,
+    "move_energy": [
+      1.0,
+      1.0
+    ],
+    "clean_energy": [
+      2.0,
+      2.0
+    ],
+    "stay_energy": [
+      0.1,
+      0.1
+    ],
+    "charge_gain": [
+      5.0,
+      5.0
+    ],
+    "cleaning_amount": [
+      1.0,
+      1.0
+    ],
+    "dirt_increment": [
+      0.0,
+      0.0
+    ],
+    "dirt_weights": [
+      1.0,
+      0.6,
+      0.3,
+      0.0
+    ],
+    "initial_battery": [
+      100.0,
+      100.0
+    ],
+    "initial_dirt_probs": [
+      0.45,
+      0.25,
+      0.2,
+      0.1
+    ],
+    "move_cost": 0.001,
+    "blocked_move_penalty": 0.0,
+    "stay_cost": 0.0,
+    "clean_cost": 0.1,
+    "alpha_clean": 15.0,
+    "waste_penalty": 2.0,
+    "dock_clean_penalty": 2.0,
+    "charge_cost": 0.05,
+    "full_charge_penalty": 2.0,
+    "away_charge_penalty": 5.0,
+    "relocation_cost": 60.0,
+    "alpha_global": 20.0,
+    "reward_mode": "remaining",
+    "remaining_exponent": 1.0,
+    "global_completion_bonus": 0.0,
+    "observation_mode": "local",
+    "stagnation_beta": 0.0,
+    "stagnation_cap": 50,
+    "near_clean_fraction": 0.05
+  },
+  "arguments": {
+    "grid": 7,
+    "horizon": 500,
+    "timesteps": 10000000,
+    "seed": 0,
+    "map_seed": 2026,
+    "clip_range": 0.1,
+    "gamma": 0.995,
+    "rollout_steps": 256,
+    "n_envs": 8,
+    "threads": 1,
+    "gae_lambda": 0.995,
+    "reward_scale": 0.01,
+    "checkpoint_freq": 1000000,
+    "eval_freq": 50000,
+    "mean_window": 100,
+    "learning_rate": 0.0001,
+    "final_learning_rate": 1e-06,
+    "lr_decay_fraction": 1.0,
+    "ent_coef": 0.03,
+    "final_ent_coef": 0.01,
+    "entropy_decay_fraction": 1.0,
+    "stay_cost": 0.0,
+    "move_cost": 0.05,
+    "blocked_move_penalty": 0.0,
+    "away_charge_penalty": 2.0,
+    "reward_mode": "progress",
+    "alpha_global": 10.0,
+    "remaining_exponent": 1.0,
+    "global_completion_bonus": 0.0,
+    "observation_mode": "local",
+    "stagnation_beta": 0.0,
+    "stagnation_cap": 50,
+    "run_name": "s1-7x7-costexp-move001-s0-10m",
+    "output_root": "/kaggle/working/scale_costexp",
+    "config": "/kaggle/working/task.json",
+    "source_file": null,
+    "f": null
+  },
+  "source_sha256": "e12ec60c068403a6c9bdd952d3a9d97f1f05573c5341b88729d50fd92d2b54ac",
+  "source_snapshot_available": true,
+  "observation_features": 14,
+  "observation_mode": "local",
+  "observation_spec": [
+    "row",
+    "column",
+    "battery",
+    "local_3x3",
+    "relative_dock_x",
+    "relative_dock_y"
+  ],
+  "memory": false,
+  "action_masking": false,
+  "transition": "deterministic given initial state",
+  "initial_map": "fixed",
+  "initial_battery_distribution": "fixed",
+  "callback_evaluation_initial_battery": 100.0,
+  "selection": "last training update is primary; interval checkpoints for diagnosis, no best selection or early stopping",
+  "checkpoints": {
+    "interval": 1000000,
+    "phase": "after_completed_PPO_update",
+    "actual_steps_in_filename": true
+  },
+  "evaluation_policy": "deterministic argmax on the fixed training map; not generalization",
+  "training_policy": "seeded stochastic PPO exploration",
+  "planned_training_seeds": [
+    0
+  ],
+  "entropy_schedule": {
+    "start": 0.03,
+    "end": 0.01,
+    "shape": "linear_by_collected_transitions",
+    "decay_end_fraction": 1.0
+  },
+  "learning_rate_schedule": {
+    "start": 0.0001,
+    "end": 1e-06,
+    "shape": "linear_by_collected_transitions",
+    "decay_end_fraction": 1.0
+  },
+  "actor_critic": {
+    "actor": [
+      14,
+      128,
+      128,
+      7
+    ],
+    "critic": [
+      14,
+      128,
+      128,
+      1
+    ],
+    "hidden_activation": "Tanh",
+    "action_distribution": "Categorical",
+    "separate_hidden_parameters": true,
+    "critic_target": "GAE lambda return"
+  },
+  "versions": {
+    "python": "3.13.18",
+    "torch": "2.11.0+cpu",
+    "numpy": "2.1.3",
+    "gymnasium": "1.2.0",
+    "stable_baselines3": "2.9.2"
+  }
+}

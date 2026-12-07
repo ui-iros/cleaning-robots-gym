@@ -1,0 +1,46 @@
+{
+  "control": "moochy/s1-50x50-branchpoint-branch-s0-5m",
+  "jobs": [
+    {
+      "id": "moochy/s1-50x50-bneck-lrsmall-s0-5m",
+      "changes": {
+        "--learning-rate": "0.000001",
+        "--final-learning-rate": "0.0000001"
+      },
+      "replay_probability": 0.05,
+      "parent_sha256": "4a8a1c44eb3fd49dfef74b2291641df532efe03964b45fd85ad0d1dc5de2b533"
+    },
+    {
+      "id": "moochy/s1-50x50-bneck-gamma999-s0-5m",
+      "changes": {
+        "--gamma": ".999"
+      },
+      "replay_probability": 0.05,
+      "parent_sha256": "4a8a1c44eb3fd49dfef74b2291641df532efe03964b45fd85ad0d1dc5de2b533"
+    },
+    {
+      "id": "moochy/s1-50x50-bneck-roll1024-s0-5m",
+      "changes": {
+        "--rollout-steps": "1024"
+      },
+      "replay_probability": 0.05,
+      "parent_sha256": "4a8a1c44eb3fd49dfef74b2291641df532efe03964b45fd85ad0d1dc5de2b533"
+    },
+    {
+      "id": "moochy/s1-50x50-bneck-noreplay-s0-5m",
+      "changes": {},
+      "replay_probability": 0.0,
+      "parent_sha256": "4a8a1c44eb3fd49dfef74b2291641df532efe03964b45fd85ad0d1dc5de2b533"
+    },
+    {
+      "id": "moochy/s1-50x50-bneck-entropy01-s0-5m",
+      "changes": {
+        "--ent-coef": ".01",
+        "--final-ent-coef": ".01"
+      },
+      "replay_probability": 0.05,
+      "parent_sha256": "4a8a1c44eb3fd49dfef74b2291641df532efe03964b45fd85ad0d1dc5de2b533"
+    }
+  ],
+  "validation": "compiled and checked normal evaluation reset"
+}

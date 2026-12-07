@@ -1,0 +1,65 @@
+{
+  "map_seed": 2026,
+  "grid_size": 7,
+  "max_steps": 500,
+  "dmax": 3.0,
+  "capacity": 100.0,
+  "movement_success_probability": 0.9,
+  "move_energy": [
+    0.9,
+    1.1
+  ],
+  "clean_energy": [
+    1.8,
+    2.2
+  ],
+  "stay_energy": [
+    0.08,
+    0.12
+  ],
+  "charge_gain": [
+    4.5,
+    5.5
+  ],
+  "cleaning_amount": [
+    1.0,
+    1.0
+  ],
+  "dirt_increment": [
+    0.0,
+    0.05
+  ],
+  "dirt_spawn_probability": 0.01,
+  "dirt_weights": [
+    1.0,
+    0.6,
+    0.3,
+    0.0
+  ],
+  "initial_battery": [
+    100.0,
+    100.0
+  ],
+  "initial_dirt_probs": [
+    0.45,
+    0.25,
+    0.2,
+    0.1
+  ],
+  "move_cost": 0.005,
+  "blocked_move_penalty": 0.0,
+  "stay_cost": 0.0,
+  "clean_cost": 0.1,
+  "alpha_clean": 15.0,
+  "waste_penalty": 2.0,
+  "dock_clean_penalty": 2.0,
+  "charge_cost": 0.05,
+  "full_charge_penalty": 2.0,
+  "away_charge_penalty": 5.0,
+  "relocation_cost": 60.0,
+  "alpha_global": 20.0,
+  "reward_mode": "remaining",
+  "near_clean_fraction": 0.05,
+  "low_battery_threshold": 0.2,
+  "low_battery_multiplier": 1.5
+}

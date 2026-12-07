@@ -1,0 +1,406 @@
+{
+  "s1-50-charge-cbase-edecay-s1-5m": {
+    "results": {
+      "actual_timesteps": 5001216,
+      "training_seconds": 1341.8088226930001,
+      "final_policy": {
+        "timesteps": 5001216,
+        "ent_coef": 0.0009999999999999992,
+        "total_reward": -3404.235455761111,
+        "success_rate": 0.0,
+        "remaining_dirt": 31.0,
+        "depletions": 0.0
+      },
+      "completed_episodes": 496,
+      "final_train_mean": -444795.46814321,
+      "convergence_status": "not_certified; inspect all ten full-budget runs"
+    },
+    "trace": {
+      "standard_b100": {
+        "final_dirt": 31.0,
+        "depletions": 0,
+        "actions": {
+          "N": 2003,
+          "S": 2046,
+          "E": 1782,
+          "W": 1777,
+          "Clean": 2392,
+          "Charge": 0,
+          "Stay": 0
+        },
+        "remaining_never_visited": 24,
+        "last_clean_step": 7942
+      },
+      "extended30k_b100": {
+        "final_dirt": 29.0,
+        "depletions": 0,
+        "actions": {
+          "N": 3543,
+          "S": 3544,
+          "E": 3203,
+          "W": 3197,
+          "Clean": 2394,
+          "Charge": 0,
+          "Stay": 14119
+        },
+        "remaining_never_visited": 22,
+        "last_clean_step": 11555
+      }
+    },
+    "dock": [
+      {
+        "battery": 0.0,
+        "p_charge": 8.179230644600466e-05,
+        "charges": 0,
+        "depletions": 2000
+      },
+      {
+        "battery": 5.0,
+        "p_charge": 6.742295227013528e-05,
+        "charges": 0,
+        "depletions": 1381
+      },
+      {
+        "battery": 20.0,
+        "p_charge": 3.733068660949357e-05,
+        "charges": 0,
+        "depletions": 0
+      }
+    ],
+    "training_actions": {
+      "timesteps": 5001216,
+      "steps": 5001216,
+      "charge": 1212,
+      "dock_low_steps": 3214175,
+      "dock_low_charge": 634,
+      "depletions": 3202760
+    },
+    "gradient_mean": {
+      "actor_norm": 0.3684317086434705,
+      "critic_norm": 277.5008583730343,
+      "clip_factor": 0.0023643773973255
+    },
+    "critic_final": {
+      "timesteps": "5001216",
+      "value_min": "-2.0458126068115234",
+      "value_max": "-2.0458126068115234",
+      "value_std": "0.0",
+      "tanh_saturated_fraction": "0.3515625",
+      "value_loss": "1571.1562957763672",
+      "explained_variance": "0.03766930103302002",
+      "approx_kl": "5.820766091346741e-11",
+      "entropy_loss": "-0.24281969852745533"
+    },
+    "best_eval": {
+      "timesteps": "0",
+      "ent_coef": "0.01",
+      "total_reward": "-3331.2127278802004",
+      "success_rate": "0.0",
+      "remaining_dirt": "26.0",
+      "depletions": "0.0"
+    }
+  },
+  "s1-50-charge-cbase-ehigh-s1-5m": {
+    "results": {
+      "actual_timesteps": 5001216,
+      "training_seconds": 1536.6506187549999,
+      "final_policy": {
+        "timesteps": 5001216,
+        "ent_coef": 0.05,
+        "total_reward": -4339.954723335615,
+        "success_rate": 0.0,
+        "remaining_dirt": 67.0,
+        "depletions": 0.0
+      },
+      "completed_episodes": 496,
+      "final_train_mean": -390921.6653049501,
+      "convergence_status": "not_certified; inspect all ten full-budget runs"
+    },
+    "trace": {
+      "standard_b100": {
+        "final_dirt": 67.0,
+        "depletions": 0,
+        "actions": {
+          "N": 1899,
+          "S": 1941,
+          "E": 1902,
+          "W": 1902,
+          "Clean": 2356,
+          "Charge": 0,
+          "Stay": 0
+        },
+        "remaining_never_visited": 49,
+        "last_clean_step": 5596
+      },
+      "extended30k_b100": {
+        "final_dirt": 67.0,
+        "depletions": 12357,
+        "actions": {
+          "N": 3810,
+          "S": 16208,
+          "E": 3813,
+          "W": 3813,
+          "Clean": 2356,
+          "Charge": 0,
+          "Stay": 0
+        },
+        "remaining_never_visited": 49,
+        "last_clean_step": 5596
+      }
+    },
+    "dock": [
+      {
+        "battery": 0.0,
+        "p_charge": 0.00013127327838446945,
+        "charges": 0,
+        "depletions": 2000
+      },
+      {
+        "battery": 5.0,
+        "p_charge": 0.00010929239942925051,
+        "charges": 0,
+        "depletions": 0
+      },
+      {
+        "battery": 20.0,
+        "p_charge": 6.211224535945803e-05,
+        "charges": 0,
+        "depletions": 0
+      }
+    ],
+    "training_actions": {
+      "timesteps": 5001216,
+      "steps": 5001216,
+      "charge": 1782,
+      "dock_low_steps": 2998473,
+      "dock_low_charge": 931,
+      "depletions": 2982791
+    },
+    "gradient_mean": {
+      "actor_norm": 0.42705724043767224,
+      "critic_norm": 257.552301866606,
+      "clip_factor": 0.002554464996295861
+    },
+    "critic_final": {
+      "timesteps": "5001216",
+      "value_min": "-2.0562584400177",
+      "value_max": "-2.0562584400177",
+      "value_std": "0.0",
+      "tanh_saturated_fraction": "0.3671875",
+      "value_loss": "1536.7403411865234",
+      "explained_variance": "0.03796732425689697",
+      "approx_kl": "2.9103830456733704e-11",
+      "entropy_loss": "-0.47272586077451706"
+    },
+    "best_eval": {
+      "timesteps": "0",
+      "ent_coef": "0.05",
+      "total_reward": "-3331.2127278802004",
+      "success_rate": "0.0",
+      "remaining_dirt": "26.0",
+      "depletions": "0.0"
+    }
+  },
+  "s1-50-charge-cfast-edecay-s1-5m": {
+    "results": {
+      "actual_timesteps": 5001216,
+      "training_seconds": 1568.458466272,
+      "final_policy": {
+        "timesteps": 5001216,
+        "ent_coef": 0.0009999999999999992,
+        "total_reward": -3025.6909850306947,
+        "success_rate": 0.0,
+        "remaining_dirt": 18.0,
+        "depletions": 0.0
+      },
+      "completed_episodes": 496,
+      "final_train_mean": -404082.8310723901,
+      "convergence_status": "not_certified; inspect all ten full-budget runs"
+    },
+    "trace": {
+      "standard_b100": {
+        "final_dirt": 18.0,
+        "depletions": 0,
+        "actions": {
+          "N": 1994,
+          "S": 1994,
+          "E": 1812,
+          "W": 1795,
+          "Clean": 2405,
+          "Charge": 0,
+          "Stay": 0
+        },
+        "remaining_never_visited": 14,
+        "last_clean_step": 9495
+      },
+      "extended30k_b100": {
+        "final_dirt": 18.0,
+        "depletions": 12406,
+        "actions": {
+          "N": 3891,
+          "S": 16334,
+          "E": 3685,
+          "W": 3685,
+          "Clean": 2405,
+          "Charge": 0,
+          "Stay": 0
+        },
+        "remaining_never_visited": 14,
+        "last_clean_step": 9495
+      }
+    },
+    "dock": [
+      {
+        "battery": 0.0,
+        "p_charge": 0.00011842511594295502,
+        "charges": 0,
+        "depletions": 2000
+      },
+      {
+        "battery": 5.0,
+        "p_charge": 9.782901906874031e-05,
+        "charges": 0,
+        "depletions": 1387
+      },
+      {
+        "battery": 20.0,
+        "p_charge": 5.4308631661115214e-05,
+        "charges": 0,
+        "depletions": 0
+      }
+    ],
+    "training_actions": {
+      "timesteps": 5001216,
+      "steps": 5001216,
+      "charge": 1594,
+      "dock_low_steps": 3081089,
+      "dock_low_charge": 822,
+      "depletions": 3068611
+    },
+    "gradient_mean": {
+      "actor_norm": 0.36568075511070863,
+      "critic_norm": 129.92574656880547,
+      "clip_factor": 0.007130753811266702
+    },
+    "critic_final": {
+      "timesteps": "5001216",
+      "value_min": "-118.56834411621094",
+      "value_max": "-118.56834411621094",
+      "value_std": "7.644339348189533e-06",
+      "tanh_saturated_fraction": "0.8828125",
+      "value_loss": "279.12230110168457",
+      "explained_variance": "0.8619183897972107",
+      "approx_kl": "1.076841726899147e-09",
+      "entropy_loss": "-0.33239252492785454"
+    },
+    "best_eval": {
+      "timesteps": "4501504",
+      "ent_coef": "0.0018972927999999986",
+      "total_reward": "-3014.9986567762903",
+      "success_rate": "0.0",
+      "remaining_dirt": "18.0",
+      "depletions": "0.0"
+    }
+  },
+  "s1-50-charge-cfast-ehigh-s1-5m": {
+    "results": {
+      "actual_timesteps": 5001216,
+      "training_seconds": 1776.329390718,
+      "final_policy": {
+        "timesteps": 5001216,
+        "ent_coef": 0.05,
+        "total_reward": -11771.755192462271,
+        "success_rate": 0.0,
+        "remaining_dirt": 458.0,
+        "depletions": 0.0
+      },
+      "completed_episodes": 496,
+      "final_train_mean": -323601.63480986,
+      "convergence_status": "not_certified; inspect all ten full-budget runs"
+    },
+    "trace": {
+      "standard_b100": {
+        "final_dirt": 458.0,
+        "depletions": 0,
+        "actions": {
+          "N": 1967,
+          "S": 2009,
+          "E": 2054,
+          "W": 2005,
+          "Clean": 1965,
+          "Charge": 0,
+          "Stay": 0
+        },
+        "remaining_never_visited": 302,
+        "last_clean_step": 6614
+      },
+      "extended30k_b100": {
+        "final_dirt": 458.0,
+        "depletions": 11390,
+        "actions": {
+          "N": 3969,
+          "S": 15397,
+          "E": 4015,
+          "W": 4014,
+          "Clean": 1965,
+          "Charge": 0,
+          "Stay": 640
+        },
+        "remaining_never_visited": 302,
+        "last_clean_step": 6614
+      }
+    },
+    "dock": [
+      {
+        "battery": 0.0,
+        "p_charge": 0.00020895872148685157,
+        "charges": 0,
+        "depletions": 2000
+      },
+      {
+        "battery": 5.0,
+        "p_charge": 0.00017483824922237545,
+        "charges": 0,
+        "depletions": 1142
+      },
+      {
+        "battery": 20.0,
+        "p_charge": 0.00010050754644908011,
+        "charges": 0,
+        "depletions": 0
+      }
+    ],
+    "training_actions": {
+      "timesteps": 5001216,
+      "steps": 5001216,
+      "charge": 2498,
+      "dock_low_steps": 2755666,
+      "dock_low_charge": 1234,
+      "depletions": 2738042
+    },
+    "gradient_mean": {
+      "actor_norm": 0.44294777378101713,
+      "critic_norm": 133.91293648685456,
+      "clip_factor": 0.006073801155915802
+    },
+    "critic_final": {
+      "timesteps": "5001216",
+      "value_min": "-110.8565902709961",
+      "value_max": "-110.8565902709961",
+      "value_std": "1.5288678696379066e-05",
+      "tanh_saturated_fraction": "0.8203125",
+      "value_loss": "251.69432067871094",
+      "explained_variance": "0.8631597757339478",
+      "approx_kl": "2.444721758365631e-09",
+      "entropy_loss": "-0.6492731422185898"
+    },
+    "best_eval": {
+      "timesteps": "0",
+      "ent_coef": "0.05",
+      "total_reward": "-3331.2127278802004",
+      "success_rate": "0.0",
+      "remaining_dirt": "26.0",
+      "depletions": "0.0"
+    }
+  }
+}

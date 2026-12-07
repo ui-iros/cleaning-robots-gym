@@ -1,0 +1,52 @@
+{
+  "clean_energy": {
+    "baseline": [
+      1.8,
+      2.2
+    ],
+    "scale50": [
+      0.018000000000000002,
+      0.022000000000000002
+    ]
+  },
+  "dirt_spawn_probability": {
+    "baseline": 0.01,
+    "scale50": 0.00017241379310344826
+  },
+  "grid_size": {
+    "baseline": 7,
+    "scale50": 50
+  },
+  "low_battery_multiplier": {
+    "baseline": null,
+    "scale50": 1.0
+  },
+  "low_battery_threshold": {
+    "baseline": null,
+    "scale50": 0.2
+  },
+  "max_steps": {
+    "baseline": 500,
+    "scale50": 10000
+  },
+  "move_energy": {
+    "baseline": [
+      0.9,
+      1.1
+    ],
+    "scale50": [
+      0.009000000000000001,
+      0.011000000000000001
+    ]
+  },
+  "stay_energy": {
+    "baseline": [
+      0.08,
+      0.12
+    ],
+    "scale50": [
+      0.0008,
+      0.0012
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "chevin77/s1-50x50-resume-p25-h6000-s0-10m",
+    "variant": "p25-h6000",
+    "grid": 50,
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "config_change": {
+      "replay_probability": 0.25,
+      "max_steps": 6000
+    }
+  },
+  {
+    "id": "chevin77/s1-50x50-resume-p25-h10000-s0-10m",
+    "variant": "p25-h10000",
+    "grid": 50,
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 10000,
+    "config_change": {
+      "replay_probability": 0.25,
+      "max_steps": 10000
+    }
+  },
+  {
+    "id": "chevin77/s1-50x50-resume-p25-h14000-s0-10m",
+    "variant": "p25-h14000",
+    "grid": 50,
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 14000,
+    "config_change": {
+      "replay_probability": 0.25,
+      "max_steps": 14000
+    }
+  },
+  {
+    "id": "moochy/s1-50x50-resume-p75-h6000-s0-10m",
+    "variant": "p75-h6000",
+    "grid": 50,
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "config_change": {
+      "replay_probability": 0.75,
+      "max_steps": 6000
+    }
+  },
+  {
+    "id": "moochy/s1-50x50-resume-p75-h10000-s0-10m",
+    "variant": "p75-h10000",
+    "grid": 50,
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 10000,
+    "config_change": {
+      "replay_probability": 0.75,
+      "max_steps": 10000
+    }
+  },
+  {
+    "id": "moochy/s1-50x50-resume-p75-h14000-s0-10m",
+    "variant": "p75-h14000",
+    "grid": 50,
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 14000,
+    "config_change": {
+      "replay_probability": 0.75,
+      "max_steps": 14000
+    }
+  }
+]

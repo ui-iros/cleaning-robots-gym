@@ -1,0 +1,70 @@
+{
+  "control": "moochy/s1-50x50-entropy01-cont-s0-5m",
+  "jobs": [
+    {
+      "id": "moochy/s1-50x50-fast8-lowconst-s0-5m",
+      "changes": {
+        "--learning-rate": ".0000003",
+        "--final-learning-rate": ".0000003"
+      },
+      "replay_probability": 0.05,
+      "parent_sha256": "5a6228410d5437a27c5d971241725bad217434a9b2158c9f806683346441712c"
+    },
+    {
+      "id": "moochy/s1-50x50-fast8-lowdecay-s0-5m",
+      "changes": {
+        "--learning-rate": ".0000003",
+        "--final-learning-rate": ".00000003"
+      },
+      "replay_probability": 0.05,
+      "parent_sha256": "5a6228410d5437a27c5d971241725bad217434a9b2158c9f806683346441712c"
+    },
+    {
+      "id": "moochy/s1-50x50-fast8-ent003-s0-5m",
+      "changes": {
+        "--final-ent-coef": ".003"
+      },
+      "replay_probability": 0.05,
+      "parent_sha256": "5a6228410d5437a27c5d971241725bad217434a9b2158c9f806683346441712c"
+    },
+    {
+      "id": "moochy/s1-50x50-fast8-ent001-s0-5m",
+      "changes": {
+        "--final-ent-coef": ".001"
+      },
+      "replay_probability": 0.05,
+      "parent_sha256": "5a6228410d5437a27c5d971241725bad217434a9b2158c9f806683346441712c"
+    },
+    {
+      "id": "moochy/s1-50x50-fast8-roll1024-s0-5m",
+      "changes": {
+        "--rollout-steps": "1024"
+      },
+      "replay_probability": 0.05,
+      "parent_sha256": "5a6228410d5437a27c5d971241725bad217434a9b2158c9f806683346441712c"
+    },
+    {
+      "id": "chevin77/s1-50x50-fast8-lambda1-s0-5m",
+      "changes": {
+        "--gae-lambda": "1.0"
+      },
+      "replay_probability": 0.05,
+      "parent_sha256": "5a6228410d5437a27c5d971241725bad217434a9b2158c9f806683346441712c"
+    },
+    {
+      "id": "chevin77/s1-50x50-fast8-gamma998-s0-5m",
+      "changes": {
+        "--gamma": ".998"
+      },
+      "replay_probability": 0.05,
+      "parent_sha256": "5a6228410d5437a27c5d971241725bad217434a9b2158c9f806683346441712c"
+    },
+    {
+      "id": "chevin77/s1-50x50-fast8-noreplay-s0-5m",
+      "changes": {},
+      "replay_probability": 0.0,
+      "parent_sha256": "5a6228410d5437a27c5d971241725bad217434a9b2158c9f806683346441712c"
+    }
+  ],
+  "validation": "compiled and checked normal evaluation reset"
+}

@@ -1,0 +1,120 @@
+[
+  {
+    "id": "chevin77/s1-50x50-costexp-move001-s0-10m",
+    "grid": 50,
+    "variant": "move001",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "config_change": {
+      "move_cost": 0.001
+    },
+    "final_entropy": 0.01
+  },
+  {
+    "id": "chevin77/s1-50x50-costexp-entropy015-s0-10m",
+    "grid": 50,
+    "variant": "entropy015",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "config_change": {},
+    "final_entropy": 0.015
+  },
+  {
+    "id": "chevin77/s1-50x50-costexp-entropy020-s0-10m",
+    "grid": 50,
+    "variant": "entropy020",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "config_change": {},
+    "final_entropy": 0.02
+  },
+  {
+    "id": "chevin77/s1-50x50-costexp-relocation120-s0-10m",
+    "grid": 50,
+    "variant": "relocation120",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "config_change": {
+      "relocation_cost": 120.0
+    },
+    "final_entropy": 0.01
+  },
+  {
+    "id": "chevin77/s1-50x50-costexp-charge10-s0-10m",
+    "grid": 50,
+    "variant": "charge10",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "config_change": {
+      "charge_gain": [
+        10.0,
+        10.0
+      ]
+    },
+    "final_entropy": 0.01
+  },
+  {
+    "id": "moochy/s1-7x7-costexp-move001-s0-10m",
+    "grid": 7,
+    "variant": "move001",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 500,
+    "config_change": {
+      "move_cost": 0.001
+    },
+    "final_entropy": 0.01
+  },
+  {
+    "id": "moochy/s1-7x7-costexp-entropy015-s0-10m",
+    "grid": 7,
+    "variant": "entropy015",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 500,
+    "config_change": {},
+    "final_entropy": 0.015
+  },
+  {
+    "id": "moochy/s1-7x7-costexp-entropy020-s0-10m",
+    "grid": 7,
+    "variant": "entropy020",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 500,
+    "config_change": {},
+    "final_entropy": 0.02
+  },
+  {
+    "id": "moochy/s1-7x7-costexp-relocation120-s0-10m",
+    "grid": 7,
+    "variant": "relocation120",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 500,
+    "config_change": {
+      "relocation_cost": 120.0
+    },
+    "final_entropy": 0.01
+  },
+  {
+    "id": "moochy/s1-7x7-costexp-charge10-s0-10m",
+    "grid": 7,
+    "variant": "charge10",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 500,
+    "config_change": {
+      "charge_gain": [
+        10.0,
+        10.0
+      ]
+    },
+    "final_entropy": 0.01
+  }
+]

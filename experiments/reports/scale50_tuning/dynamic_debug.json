@@ -1,0 +1,168 @@
+{
+  "seed": 1000000,
+  "final_dirt": 628.9497210844369,
+  "depletions": 1,
+  "events": [
+    {
+      "step": 8183,
+      "action": "Clean",
+      "pos": [
+        20,
+        29
+      ],
+      "battery": 0.014063012013076907,
+      "depleted": true,
+      "battery_after": 0.0
+    },
+    {
+      "step": 8184,
+      "action": "Charge",
+      "pos": [
+        1,
+        1
+      ],
+      "battery": 0.0,
+      "depleted": false,
+      "battery_after": 4.972578664486509
+    },
+    {
+      "step": 8185,
+      "action": "Charge",
+      "pos": [
+        1,
+        1
+      ],
+      "battery": 4.972578664486509,
+      "depleted": false,
+      "battery_after": 10.2953313432043
+    },
+    {
+      "step": 8186,
+      "action": "Charge",
+      "pos": [
+        1,
+        1
+      ],
+      "battery": 10.2953313432043,
+      "depleted": false,
+      "battery_after": 15.623287573370412
+    },
+    {
+      "step": 8187,
+      "action": "Charge",
+      "pos": [
+        1,
+        1
+      ],
+      "battery": 15.623287573370412,
+      "depleted": false,
+      "battery_after": 20.830316481169795
+    },
+    {
+      "step": 8188,
+      "action": "Charge",
+      "pos": [
+        1,
+        1
+      ],
+      "battery": 20.830316481169795,
+      "depleted": false,
+      "battery_after": 25.385520774134143
+    },
+    {
+      "step": 8189,
+      "action": "Charge",
+      "pos": [
+        1,
+        1
+      ],
+      "battery": 25.385520774134143,
+      "depleted": false,
+      "battery_after": 30.443098431553594
+    },
+    {
+      "step": 8190,
+      "action": "Charge",
+      "pos": [
+        1,
+        1
+      ],
+      "battery": 30.443098431553594,
+      "depleted": false,
+      "battery_after": 35.41672692411797
+    },
+    {
+      "step": 8191,
+      "action": "Charge",
+      "pos": [
+        1,
+        1
+      ],
+      "battery": 35.41672692411797,
+      "depleted": false,
+      "battery_after": 40.78915386799644
+    },
+    {
+      "step": 8192,
+      "action": "Charge",
+      "pos": [
+        1,
+        1
+      ],
+      "battery": 40.78915386799644,
+      "depleted": false,
+      "battery_after": 45.998064045604515
+    }
+  ],
+  "actions": {
+    "S": 2707,
+    "Clean": 1869,
+    "E": 1400,
+    "N": 2652,
+    "W": 1363,
+    "Charge": 9
+  },
+  "code_checks": [
+    {
+      "action": "N",
+      "global_penalty": -6.476877840149693,
+      "battery": 4.99
+    },
+    {
+      "action": "S",
+      "global_penalty": -6.476877840149693,
+      "battery": 4.99
+    },
+    {
+      "action": "E",
+      "global_penalty": -6.476877840149693,
+      "battery": 4.99
+    },
+    {
+      "action": "W",
+      "global_penalty": -6.476877840149693,
+      "battery": 4.99
+    },
+    {
+      "action": "Clean",
+      "global_penalty": -6.476877840149693,
+      "battery": 4.98
+    },
+    {
+      "action": "Charge",
+      "global_penalty": -6.476877840149693,
+      "battery": 10.0
+    },
+    {
+      "action": "Stay",
+      "global_penalty": -6.476877840149693,
+      "battery": 4.999
+    }
+  ],
+  "initial_battery_interval_probe": [
+    -0.6000000238418579,
+    -0.6000000238418579,
+    -0.6000000238418579
+  ],
+  "initial_battery_interval_probe_units": "normalized observation; -0.6 means battery 20 every reset"
+}

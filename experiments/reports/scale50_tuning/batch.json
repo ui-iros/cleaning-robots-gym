@@ -1,0 +1,106 @@
+[
+  {
+    "tag": "control",
+    "reason": "Implementation control: same configuration as prior best pilot",
+    "id": "chevin77/s1-50x50-np-control-s0",
+    "seed": 0,
+    "stage": 1,
+    "grid": 50,
+    "horizon": 6000,
+    "budget": 10000000,
+    "low_battery_multiplier": 1.0
+  },
+  {
+    "tag": "h7000",
+    "horizon": 7000,
+    "reason": "More route time, below observed depletion step",
+    "id": "chevin77/s1-50x50-np-h7000-s0",
+    "seed": 0,
+    "stage": 1,
+    "grid": 50,
+    "budget": 10000000,
+    "low_battery_multiplier": 1.0
+  },
+  {
+    "tag": "h8000",
+    "horizon": 8000,
+    "reason": "Expose battery depletion and charging within training episode",
+    "id": "chevin77/s1-50x50-np-h8000-s0",
+    "seed": 0,
+    "stage": 1,
+    "grid": 50,
+    "budget": 10000000,
+    "low_battery_multiplier": 1.0
+  },
+  {
+    "tag": "budget20m",
+    "budget": 20000000,
+    "reason": "More training with unchanged horizon; schedules span full budget",
+    "id": "chevin77/s1-50x50-np-budget20m-s0",
+    "seed": 0,
+    "stage": 1,
+    "grid": 50,
+    "horizon": 6000,
+    "low_battery_multiplier": 1.0
+  },
+  {
+    "tag": "energyhalf",
+    "energy": 0.5,
+    "reason": "Diagnostic: reduce baseline energy to separate energy limit from route coverage",
+    "id": "moochy/s1-50x50-np-energyhalf-s0",
+    "seed": 0,
+    "stage": 1,
+    "grid": 50,
+    "horizon": 6000,
+    "budget": 10000000,
+    "low_battery_multiplier": 1.0
+  },
+  {
+    "tag": "energy150",
+    "energy": 1.5,
+    "reason": "Expose recharge need sooner through baseline energy, not low-battery multiplier",
+    "id": "moochy/s1-50x50-np-energy150-s0",
+    "seed": 0,
+    "stage": 1,
+    "grid": 50,
+    "horizon": 6000,
+    "budget": 10000000,
+    "low_battery_multiplier": 1.0
+  },
+  {
+    "tag": "gamma0999",
+    "gamma": 0.999,
+    "reason": "Longer discounted credit assignment",
+    "id": "moochy/s1-50x50-np-gamma0999-s0",
+    "seed": 0,
+    "stage": 1,
+    "grid": 50,
+    "horizon": 6000,
+    "budget": 10000000,
+    "low_battery_multiplier": 1.0
+  },
+  {
+    "tag": "entropy001",
+    "final_entropy": 0.01,
+    "reason": "Retain more exploration late in training",
+    "id": "moochy/s1-50x50-np-entropy001-s0",
+    "seed": 0,
+    "stage": 1,
+    "grid": 50,
+    "horizon": 6000,
+    "budget": 10000000,
+    "low_battery_multiplier": 1.0
+  },
+  {
+    "tag": "rollout1024",
+    "rollout": 1024,
+    "reason": "Longer rollout segments; total rollout becomes 8192 transitions",
+    "id": "moochy/s1-50x50-np-rollout1024-s0",
+    "seed": 0,
+    "stage": 1,
+    "grid": 50,
+    "horizon": 6000,
+    "budget": 10000000,
+    "low_battery_multiplier": 1.0
+  }
+]

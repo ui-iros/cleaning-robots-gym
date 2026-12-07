@@ -1,0 +1,1364 @@
+[
+  {
+    "id": "chevin77/s1-50x50-costexp-move001-s0-10m",
+    "grid": 50,
+    "variant": "move001",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "config_change": {
+      "move_cost": 0.001
+    },
+    "final_entropy": 0.01,
+    "hours": 0.8078888294469444,
+    "final": {
+      "timesteps": 10000384,
+      "ent_coef": 0.010000000000000002,
+      "total_reward": -3918.496927826664,
+      "success_rate": 0.0,
+      "remaining_dirt": 150.0,
+      "depletions": 0.0
+    },
+    "checkpoints": 10,
+    "checkpoint_files_present": true,
+    "full_clean_recordings": 0,
+    "best_recorded": {
+      "timesteps": "10000384",
+      "ent_coef": "0.010000000000000002",
+      "total_reward": "-3918.496927826664",
+      "success_rate": "0.0",
+      "remaining_dirt": "150.0",
+      "depletions": "0.0"
+    },
+    "tail": [
+      {
+        "timesteps": "6000640",
+        "ent_coef": "0.01799872",
+        "total_reward": "-30427.70849986426",
+        "success_rate": "0.0",
+        "remaining_dirt": "2001.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "7000064",
+        "ent_coef": "0.015999872",
+        "total_reward": "-23724.15901951249",
+        "success_rate": "0.0",
+        "remaining_dirt": "1635.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "8001536",
+        "ent_coef": "0.013996928000000002",
+        "total_reward": "-8305.472573376197",
+        "success_rate": "0.0",
+        "remaining_dirt": "440.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "9000960",
+        "ent_coef": "0.011998080000000001",
+        "total_reward": "-5717.74903234466",
+        "success_rate": "0.0",
+        "remaining_dirt": "353.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "10000384",
+        "ent_coef": "0.010000000000000002",
+        "total_reward": "-3918.496927826664",
+        "success_rate": "0.0",
+        "remaining_dirt": "150.0",
+        "depletions": "0.0"
+      }
+    ],
+    "native": {
+      "initial_battery": 100.0,
+      "horizon": 6000,
+      "initial_dirt": 2423.0,
+      "final_dirt": 150.0,
+      "first_full_clean_step": null,
+      "last_clean_step": 5435,
+      "depletions": 0,
+      "first_depletion_steps": [],
+      "low_battery_steps": 273,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 915,
+        "S": 964,
+        "E": 939,
+        "W": 909,
+        "Clean": 2273,
+        "Charge": 0,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 0,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 111,
+      "remaining_never_visited": 110,
+      "remaining_never_seen": 22,
+      "visited_cleanable_cells": 1872
+    },
+    "standard_b100": {
+      "initial_battery": 100.0,
+      "horizon": 10000,
+      "initial_dirt": 2423.0,
+      "final_dirt": 140.0,
+      "first_full_clean_step": null,
+      "last_clean_step": 6979,
+      "depletions": 2284,
+      "first_depletion_steps": [
+        7717,
+        7718,
+        7719,
+        7720,
+        7721,
+        7722,
+        7723,
+        7724,
+        7725,
+        7726
+      ],
+      "low_battery_steps": 4273,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 1382,
+        "S": 1384,
+        "E": 3634,
+        "W": 1317,
+        "Clean": 2283,
+        "Charge": 0,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 0,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 104,
+      "remaining_never_visited": 103,
+      "remaining_never_seen": 20,
+      "visited_cleanable_cells": 1933
+    }
+  },
+  {
+    "id": "chevin77/s1-50x50-costexp-entropy015-s0-10m",
+    "grid": 50,
+    "variant": "entropy015",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "config_change": {},
+    "final_entropy": 0.015,
+    "hours": 1.01957520165,
+    "final": {
+      "timesteps": 10000384,
+      "ent_coef": 0.015,
+      "total_reward": -3109.846955359467,
+      "success_rate": 0.0,
+      "remaining_dirt": 75.0,
+      "depletions": 0.0
+    },
+    "checkpoints": 10,
+    "checkpoint_files_present": true,
+    "full_clean_recordings": 0,
+    "best_recorded": {
+      "timesteps": "10000384",
+      "ent_coef": "0.015",
+      "total_reward": "-3109.846955359467",
+      "success_rate": "0.0",
+      "remaining_dirt": "75.0",
+      "depletions": "0.0"
+    },
+    "tail": [
+      {
+        "timesteps": "6000640",
+        "ent_coef": "0.020999039999999997",
+        "total_reward": "-33633.0398048669",
+        "success_rate": "0.0",
+        "remaining_dirt": "2165.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "7000064",
+        "ent_coef": "0.019499904",
+        "total_reward": "-4307.7122801389205",
+        "success_rate": "0.0",
+        "remaining_dirt": "191.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "8001536",
+        "ent_coef": "0.017997696",
+        "total_reward": "-3538.1590069499534",
+        "success_rate": "0.0",
+        "remaining_dirt": "112.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "9000960",
+        "ent_coef": "0.01649856",
+        "total_reward": "-3871.692043571251",
+        "success_rate": "0.0",
+        "remaining_dirt": "170.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "10000384",
+        "ent_coef": "0.015",
+        "total_reward": "-3109.846955359467",
+        "success_rate": "0.0",
+        "remaining_dirt": "75.0",
+        "depletions": "0.0"
+      }
+    ],
+    "native": {
+      "initial_battery": 100.0,
+      "horizon": 6000,
+      "initial_dirt": 2423.0,
+      "final_dirt": 75.0,
+      "first_full_clean_step": null,
+      "last_clean_step": 5157,
+      "depletions": 0,
+      "first_depletion_steps": [],
+      "low_battery_steps": 348,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 912,
+        "S": 916,
+        "E": 936,
+        "W": 888,
+        "Clean": 2348,
+        "Charge": 0,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 0,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 62,
+      "remaining_never_visited": 62,
+      "remaining_never_seen": 2,
+      "visited_cleanable_cells": 1944
+    },
+    "standard_b100": {
+      "initial_battery": 100.0,
+      "horizon": 10000,
+      "initial_dirt": 2423.0,
+      "final_dirt": 74.0,
+      "first_full_clean_step": null,
+      "last_clean_step": 6232,
+      "depletions": 2350,
+      "first_depletion_steps": [
+        7651,
+        7652,
+        7653,
+        7654,
+        7655,
+        7656,
+        7657,
+        7658,
+        7659,
+        7660
+      ],
+      "low_battery_steps": 4348,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 1291,
+        "S": 3681,
+        "E": 1364,
+        "W": 1315,
+        "Clean": 2349,
+        "Charge": 0,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 0,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 61,
+      "remaining_never_visited": 61,
+      "remaining_never_seen": 2,
+      "visited_cleanable_cells": 1954
+    }
+  },
+  {
+    "id": "chevin77/s1-50x50-costexp-entropy020-s0-10m",
+    "grid": 50,
+    "variant": "entropy020",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "config_change": {},
+    "final_entropy": 0.02,
+    "hours": 0.9735720742183334,
+    "final": {
+      "timesteps": 10000384,
+      "ent_coef": 0.02,
+      "total_reward": -16875.617130445695,
+      "success_rate": 0.0,
+      "remaining_dirt": 920.0,
+      "depletions": 0.0
+    },
+    "checkpoints": 10,
+    "checkpoint_files_present": true,
+    "full_clean_recordings": 0,
+    "best_recorded": {
+      "timesteps": "8001536",
+      "ent_coef": "0.021998464000000002",
+      "total_reward": "-9678.295152365521",
+      "success_rate": "0.0",
+      "remaining_dirt": "696.0",
+      "depletions": "0.0"
+    },
+    "tail": [
+      {
+        "timesteps": "6000640",
+        "ent_coef": "0.023999359999999997",
+        "total_reward": "-25238.10543304067",
+        "success_rate": "0.0",
+        "remaining_dirt": "1708.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "7000064",
+        "ent_coef": "0.022999936",
+        "total_reward": "-16719.040977013203",
+        "success_rate": "0.0",
+        "remaining_dirt": "1202.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "8001536",
+        "ent_coef": "0.021998464000000002",
+        "total_reward": "-9678.295152365521",
+        "success_rate": "0.0",
+        "remaining_dirt": "696.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "9000960",
+        "ent_coef": "0.02099904",
+        "total_reward": "-16269.132145145832",
+        "success_rate": "0.0",
+        "remaining_dirt": "1174.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "10000384",
+        "ent_coef": "0.02",
+        "total_reward": "-16875.617130445695",
+        "success_rate": "0.0",
+        "remaining_dirt": "920.0",
+        "depletions": "0.0"
+      }
+    ],
+    "native": {
+      "initial_battery": 100.0,
+      "horizon": 6000,
+      "initial_dirt": 2423.0,
+      "final_dirt": 920.0,
+      "first_full_clean_step": null,
+      "last_clean_step": 5999,
+      "depletions": 0,
+      "first_depletion_steps": [],
+      "low_battery_steps": 0,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 1075,
+        "S": 1090,
+        "E": 1184,
+        "W": 1148,
+        "Clean": 1503,
+        "Charge": 0,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 0,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 569,
+      "remaining_never_visited": 568,
+      "remaining_never_seen": 352,
+      "visited_cleanable_cells": 1094
+    },
+    "standard_b100": {
+      "initial_battery": 100.0,
+      "horizon": 10000,
+      "initial_dirt": 2423.0,
+      "final_dirt": 217.0,
+      "first_full_clean_step": null,
+      "last_clean_step": 7782,
+      "depletions": 2207,
+      "first_depletion_steps": [
+        7794,
+        7795,
+        7796,
+        7797,
+        7798,
+        7799,
+        7800,
+        7801,
+        7802,
+        7803
+      ],
+      "low_battery_steps": 3655,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 1340,
+        "S": 3548,
+        "E": 1466,
+        "W": 1440,
+        "Clean": 2206,
+        "Charge": 0,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 0,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 151,
+      "remaining_never_visited": 150,
+      "remaining_never_seen": 29,
+      "visited_cleanable_cells": 1734
+    }
+  },
+  {
+    "id": "chevin77/s1-50x50-costexp-relocation120-s0-10m",
+    "grid": 50,
+    "variant": "relocation120",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "config_change": {
+      "relocation_cost": 120.0
+    },
+    "final_entropy": 0.01,
+    "hours": 0.9513710955305555,
+    "final": {
+      "timesteps": 10000384,
+      "ent_coef": 0.010000000000000002,
+      "total_reward": -3087.677996524901,
+      "success_rate": 0.0,
+      "remaining_dirt": 60.0,
+      "depletions": 0.0
+    },
+    "checkpoints": 10,
+    "checkpoint_files_present": true,
+    "full_clean_recordings": 0,
+    "best_recorded": {
+      "timesteps": "10000384",
+      "ent_coef": "0.010000000000000002",
+      "total_reward": "-3087.677996524901",
+      "success_rate": "0.0",
+      "remaining_dirt": "60.0",
+      "depletions": "0.0"
+    },
+    "tail": [
+      {
+        "timesteps": "6000640",
+        "ent_coef": "0.01799872",
+        "total_reward": "-5578.799369152839",
+        "success_rate": "0.0",
+        "remaining_dirt": "351.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "7000064",
+        "ent_coef": "0.015999872",
+        "total_reward": "-10891.942881582205",
+        "success_rate": "0.0",
+        "remaining_dirt": "807.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "8001536",
+        "ent_coef": "0.013996928000000002",
+        "total_reward": "-2963.885348837026",
+        "success_rate": "0.0",
+        "remaining_dirt": "81.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "9000960",
+        "ent_coef": "0.011998080000000001",
+        "total_reward": "-2887.3740376905375",
+        "success_rate": "0.0",
+        "remaining_dirt": "78.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "10000384",
+        "ent_coef": "0.010000000000000002",
+        "total_reward": "-3087.677996524901",
+        "success_rate": "0.0",
+        "remaining_dirt": "60.0",
+        "depletions": "0.0"
+      }
+    ],
+    "native": {
+      "initial_battery": 100.0,
+      "horizon": 6000,
+      "initial_dirt": 2423.0,
+      "final_dirt": 60.0,
+      "first_full_clean_step": null,
+      "last_clean_step": 5958,
+      "depletions": 0,
+      "first_depletion_steps": [],
+      "low_battery_steps": 302,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 885,
+        "S": 934,
+        "E": 927,
+        "W": 891,
+        "Clean": 2363,
+        "Charge": 0,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 0,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 44,
+      "remaining_never_visited": 44,
+      "remaining_never_seen": 6,
+      "visited_cleanable_cells": 1978
+    },
+    "standard_b100": {
+      "initial_battery": 100.0,
+      "horizon": 10000,
+      "initial_dirt": 2423.0,
+      "final_dirt": 39.0,
+      "first_full_clean_step": null,
+      "last_clean_step": 6537,
+      "depletions": 0,
+      "first_depletion_steps": [],
+      "low_battery_steps": 4302,
+      "stay_with_dirt": 3105,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 1128,
+        "S": 1129,
+        "E": 1130,
+        "W": 1124,
+        "Clean": 2384,
+        "Charge": 0,
+        "Stay": 3105
+      },
+      "dock_charge_actions_before_first_depletion": 0,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 29,
+      "remaining_never_visited": 29,
+      "remaining_never_seen": 3,
+      "visited_cleanable_cells": 2057
+    }
+  },
+  {
+    "id": "chevin77/s1-50x50-costexp-charge10-s0-10m",
+    "grid": 50,
+    "variant": "charge10",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "config_change": {
+      "charge_gain": [
+        10.0,
+        10.0
+      ]
+    },
+    "final_entropy": 0.01,
+    "hours": 0.6067284865411111,
+    "final": {
+      "timesteps": 10000384,
+      "ent_coef": 0.010000000000000002,
+      "total_reward": -2883.5245549317383,
+      "success_rate": 0.0,
+      "remaining_dirt": 55.0,
+      "depletions": 0.0
+    },
+    "checkpoints": 10,
+    "checkpoint_files_present": true,
+    "full_clean_recordings": 0,
+    "best_recorded": {
+      "timesteps": "10000384",
+      "ent_coef": "0.010000000000000002",
+      "total_reward": "-2883.5245549317383",
+      "success_rate": "0.0",
+      "remaining_dirt": "55.0",
+      "depletions": "0.0"
+    },
+    "tail": [
+      {
+        "timesteps": "6000640",
+        "ent_coef": "0.01799872",
+        "total_reward": "-33415.89047180045",
+        "success_rate": "0.0",
+        "remaining_dirt": "2154.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "7000064",
+        "ent_coef": "0.015999872",
+        "total_reward": "-4280.368662122308",
+        "success_rate": "0.0",
+        "remaining_dirt": "96.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "8001536",
+        "ent_coef": "0.013996928000000002",
+        "total_reward": "-5300.049004276512",
+        "success_rate": "0.0",
+        "remaining_dirt": "288.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "9000960",
+        "ent_coef": "0.011998080000000001",
+        "total_reward": "-6075.534513498861",
+        "success_rate": "0.0",
+        "remaining_dirt": "386.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "10000384",
+        "ent_coef": "0.010000000000000002",
+        "total_reward": "-2883.5245549317383",
+        "success_rate": "0.0",
+        "remaining_dirt": "55.0",
+        "depletions": "0.0"
+      }
+    ],
+    "native": {
+      "initial_battery": 100.0,
+      "horizon": 6000,
+      "initial_dirt": 2423.0,
+      "final_dirt": 55.0,
+      "first_full_clean_step": null,
+      "last_clean_step": 5853,
+      "depletions": 0,
+      "first_depletion_steps": [],
+      "low_battery_steps": 351,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 912,
+        "S": 957,
+        "E": 883,
+        "W": 880,
+        "Clean": 2368,
+        "Charge": 0,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 0,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 46,
+      "remaining_never_visited": 46,
+      "remaining_never_seen": 2,
+      "visited_cleanable_cells": 1996
+    },
+    "standard_b100": {
+      "initial_battery": 100.0,
+      "horizon": 10000,
+      "initial_dirt": 2423.0,
+      "final_dirt": 47.0,
+      "first_full_clean_step": null,
+      "last_clean_step": 7031,
+      "depletions": 2377,
+      "first_depletion_steps": [
+        7624,
+        7625,
+        7626,
+        7627,
+        7628,
+        7629,
+        7630,
+        7631,
+        7632,
+        7633
+      ],
+      "low_battery_steps": 4351,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 1312,
+        "S": 3727,
+        "E": 1316,
+        "W": 1269,
+        "Clean": 2376,
+        "Charge": 0,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 0,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 38,
+      "remaining_never_visited": 38,
+      "remaining_never_seen": 2,
+      "visited_cleanable_cells": 2095
+    }
+  },
+  {
+    "id": "moochy/s1-7x7-costexp-move001-s0-10m",
+    "grid": 7,
+    "variant": "move001",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 500,
+    "config_change": {
+      "move_cost": 0.001
+    },
+    "final_entropy": 0.01,
+    "hours": 0.8068928142816666,
+    "final": {
+      "timesteps": 10000384,
+      "ent_coef": 0.010000000000000002,
+      "total_reward": -22.713720930233,
+      "success_rate": 1.0,
+      "remaining_dirt": 0.0,
+      "depletions": 0.0
+    },
+    "checkpoints": 10,
+    "checkpoint_files_present": true,
+    "full_clean_recordings": 161,
+    "best_recorded": {
+      "timesteps": "1501184",
+      "ent_coef": "0.026997632",
+      "total_reward": "-109.95050387596997",
+      "success_rate": "1.0",
+      "remaining_dirt": "0.0",
+      "depletions": "1.0"
+    },
+    "tail": [
+      {
+        "timesteps": "9801728",
+        "ent_coef": "0.010396544000000004",
+        "total_reward": "-21.977720930232884",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "9850880",
+        "ent_coef": "0.010298240000000004",
+        "total_reward": "-21.98272093023289",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "9900032",
+        "ent_coef": "0.010199936000000003",
+        "total_reward": "-21.988720930232898",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "9951232",
+        "ent_coef": "0.010097536",
+        "total_reward": "-22.25372093023292",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "10000384",
+        "ent_coef": "0.010000000000000002",
+        "total_reward": "-22.713720930233",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      }
+    ],
+    "native": {
+      "initial_battery": 100.0,
+      "horizon": 500,
+      "initial_dirt": 36.0,
+      "final_dirt": 0.0,
+      "first_full_clean_step": 84,
+      "last_clean_step": 84,
+      "depletions": 0,
+      "first_depletion_steps": [],
+      "low_battery_steps": 17,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 97,
+        "S": 97,
+        "E": 96,
+        "W": 90,
+        "Clean": 36,
+        "Charge": 77,
+        "Stay": 7
+      },
+      "dock_charge_actions_before_first_depletion": 77,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 0,
+      "remaining_never_visited": 0,
+      "remaining_never_seen": 0,
+      "visited_cleanable_cells": 39
+    },
+    "standard_b100": {
+      "initial_battery": 100.0,
+      "horizon": 500,
+      "initial_dirt": 36.0,
+      "final_dirt": 0.0,
+      "first_full_clean_step": 84,
+      "last_clean_step": 84,
+      "depletions": 0,
+      "first_depletion_steps": [],
+      "low_battery_steps": 17,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 97,
+        "S": 97,
+        "E": 96,
+        "W": 90,
+        "Clean": 36,
+        "Charge": 77,
+        "Stay": 7
+      },
+      "dock_charge_actions_before_first_depletion": 77,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 0,
+      "remaining_never_visited": 0,
+      "remaining_never_seen": 0,
+      "visited_cleanable_cells": 39
+    }
+  },
+  {
+    "id": "moochy/s1-7x7-costexp-entropy015-s0-10m",
+    "grid": 7,
+    "variant": "entropy015",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 500,
+    "config_change": {},
+    "final_entropy": 0.015,
+    "hours": 0.8417789256180556,
+    "final": {
+      "timesteps": 10000384,
+      "ent_coef": 0.015,
+      "total_reward": -25.55403100775158,
+      "success_rate": 1.0,
+      "remaining_dirt": 0.0,
+      "depletions": 0.0
+    },
+    "checkpoints": 10,
+    "checkpoint_files_present": true,
+    "full_clean_recordings": 154,
+    "best_recorded": {
+      "timesteps": "1900544",
+      "ent_coef": "0.027149184",
+      "total_reward": "-38.577286821706096",
+      "success_rate": "1.0",
+      "remaining_dirt": "0.0",
+      "depletions": "0.0"
+    },
+    "tail": [
+      {
+        "timesteps": "9801728",
+        "ent_coef": "0.015297408",
+        "total_reward": "-25.55403100775158",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "9850880",
+        "ent_coef": "0.01522368",
+        "total_reward": "-25.55403100775158",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "9900032",
+        "ent_coef": "0.015149952",
+        "total_reward": "-25.55403100775158",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "9951232",
+        "ent_coef": "0.015073152",
+        "total_reward": "-24.424031007751655",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "10000384",
+        "ent_coef": "0.015",
+        "total_reward": "-25.55403100775158",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      }
+    ],
+    "native": {
+      "initial_battery": 100.0,
+      "horizon": 500,
+      "initial_dirt": 36.0,
+      "final_dirt": 0.0,
+      "first_full_clean_step": 85,
+      "last_clean_step": 85,
+      "depletions": 0,
+      "first_depletion_steps": [],
+      "low_battery_steps": 12,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 97,
+        "S": 97,
+        "E": 96,
+        "W": 96,
+        "Clean": 36,
+        "Charge": 78,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 78,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 0,
+      "remaining_never_visited": 0,
+      "remaining_never_seen": 0,
+      "visited_cleanable_cells": 39
+    },
+    "standard_b100": {
+      "initial_battery": 100.0,
+      "horizon": 500,
+      "initial_dirt": 36.0,
+      "final_dirt": 0.0,
+      "first_full_clean_step": 85,
+      "last_clean_step": 85,
+      "depletions": 0,
+      "first_depletion_steps": [],
+      "low_battery_steps": 12,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 97,
+        "S": 97,
+        "E": 96,
+        "W": 96,
+        "Clean": 36,
+        "Charge": 78,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 78,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 0,
+      "remaining_never_visited": 0,
+      "remaining_never_seen": 0,
+      "visited_cleanable_cells": 39
+    }
+  },
+  {
+    "id": "moochy/s1-7x7-costexp-entropy020-s0-10m",
+    "grid": 7,
+    "variant": "entropy020",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 500,
+    "config_change": {},
+    "final_entropy": 0.02,
+    "hours": 0.9371068598869444,
+    "final": {
+      "timesteps": 10000384,
+      "ent_coef": 0.02,
+      "total_reward": -25.55403100775158,
+      "success_rate": 1.0,
+      "remaining_dirt": 0.0,
+      "depletions": 0.0
+    },
+    "checkpoints": 10,
+    "checkpoint_files_present": true,
+    "full_clean_recordings": 162,
+    "best_recorded": {
+      "timesteps": "1251328",
+      "ent_coef": "0.028748672",
+      "total_reward": "-110.805310077518",
+      "success_rate": "1.0",
+      "remaining_dirt": "0.0",
+      "depletions": "1.0"
+    },
+    "tail": [
+      {
+        "timesteps": "9801728",
+        "ent_coef": "0.020198272000000003",
+        "total_reward": "-25.55403100775158",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "9850880",
+        "ent_coef": "0.02014912",
+        "total_reward": "-25.55403100775158",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "9900032",
+        "ent_coef": "0.020099968000000003",
+        "total_reward": "-25.55403100775158",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "9951232",
+        "ent_coef": "0.020048768",
+        "total_reward": "-25.55403100775158",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "10000384",
+        "ent_coef": "0.02",
+        "total_reward": "-25.55403100775158",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      }
+    ],
+    "native": {
+      "initial_battery": 100.0,
+      "horizon": 500,
+      "initial_dirt": 36.0,
+      "final_dirt": 0.0,
+      "first_full_clean_step": 85,
+      "last_clean_step": 85,
+      "depletions": 0,
+      "first_depletion_steps": [],
+      "low_battery_steps": 12,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 97,
+        "S": 97,
+        "E": 96,
+        "W": 96,
+        "Clean": 36,
+        "Charge": 78,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 78,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 0,
+      "remaining_never_visited": 0,
+      "remaining_never_seen": 0,
+      "visited_cleanable_cells": 39
+    },
+    "standard_b100": {
+      "initial_battery": 100.0,
+      "horizon": 500,
+      "initial_dirt": 36.0,
+      "final_dirt": 0.0,
+      "first_full_clean_step": 85,
+      "last_clean_step": 85,
+      "depletions": 0,
+      "first_depletion_steps": [],
+      "low_battery_steps": 12,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 97,
+        "S": 97,
+        "E": 96,
+        "W": 96,
+        "Clean": 36,
+        "Charge": 78,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 78,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 0,
+      "remaining_never_visited": 0,
+      "remaining_never_seen": 0,
+      "visited_cleanable_cells": 39
+    }
+  },
+  {
+    "id": "moochy/s1-7x7-costexp-relocation120-s0-10m",
+    "grid": 7,
+    "variant": "relocation120",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 500,
+    "config_change": {
+      "relocation_cost": 120.0
+    },
+    "final_entropy": 0.01,
+    "hours": 0.7979528738775,
+    "final": {
+      "timesteps": 10000384,
+      "ent_coef": 0.010000000000000002,
+      "total_reward": -24.3137209302322,
+      "success_rate": 1.0,
+      "remaining_dirt": 0.0,
+      "depletions": 0.0
+    },
+    "checkpoints": 10,
+    "checkpoint_files_present": true,
+    "full_clean_recordings": 162,
+    "best_recorded": {
+      "timesteps": "1101824",
+      "ent_coef": "0.027796352",
+      "total_reward": "-62.38821705426427",
+      "success_rate": "1.0",
+      "remaining_dirt": "0.0",
+      "depletions": "0.0"
+    },
+    "tail": [
+      {
+        "timesteps": "9801728",
+        "ent_coef": "0.010396544000000004",
+        "total_reward": "-22.873720930232295",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "9850880",
+        "ent_coef": "0.010298240000000004",
+        "total_reward": "-22.808720930232298",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "9900032",
+        "ent_coef": "0.010199936000000003",
+        "total_reward": "-23.188720930232275",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "9951232",
+        "ent_coef": "0.010097536",
+        "total_reward": "-24.3137209302322",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "10000384",
+        "ent_coef": "0.010000000000000002",
+        "total_reward": "-24.3137209302322",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      }
+    ],
+    "native": {
+      "initial_battery": 100.0,
+      "horizon": 500,
+      "initial_dirt": 36.0,
+      "final_dirt": 0.0,
+      "first_full_clean_step": 84,
+      "last_clean_step": 84,
+      "depletions": 0,
+      "first_depletion_steps": [],
+      "low_battery_steps": 17,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 97,
+        "S": 97,
+        "E": 96,
+        "W": 96,
+        "Clean": 36,
+        "Charge": 78,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 78,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 0,
+      "remaining_never_visited": 0,
+      "remaining_never_seen": 0,
+      "visited_cleanable_cells": 39
+    },
+    "standard_b100": {
+      "initial_battery": 100.0,
+      "horizon": 500,
+      "initial_dirt": 36.0,
+      "final_dirt": 0.0,
+      "first_full_clean_step": 84,
+      "last_clean_step": 84,
+      "depletions": 0,
+      "first_depletion_steps": [],
+      "low_battery_steps": 17,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 97,
+        "S": 97,
+        "E": 96,
+        "W": 96,
+        "Clean": 36,
+        "Charge": 78,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 78,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 0,
+      "remaining_never_visited": 0,
+      "remaining_never_seen": 0,
+      "visited_cleanable_cells": 39
+    }
+  },
+  {
+    "id": "moochy/s1-7x7-costexp-charge10-s0-10m",
+    "grid": 7,
+    "variant": "charge10",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 500,
+    "config_change": {
+      "charge_gain": [
+        10.0,
+        10.0
+      ]
+    },
+    "final_entropy": 0.01,
+    "hours": 0.845612852121111,
+    "final": {
+      "timesteps": 10000384,
+      "ent_coef": 0.010000000000000002,
+      "total_reward": -18.972790697674146,
+      "success_rate": 1.0,
+      "remaining_dirt": 0.0,
+      "depletions": 0.0
+    },
+    "checkpoints": 10,
+    "checkpoint_files_present": true,
+    "full_clean_recordings": 164,
+    "best_recorded": {
+      "timesteps": "1501184",
+      "ent_coef": "0.026997632",
+      "total_reward": "-27.74496124030969",
+      "success_rate": "1.0",
+      "remaining_dirt": "0.0",
+      "depletions": "0.0"
+    },
+    "tail": [
+      {
+        "timesteps": "9801728",
+        "ent_coef": "0.010396544000000004",
+        "total_reward": "-20.258100775193384",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "9850880",
+        "ent_coef": "0.010298240000000004",
+        "total_reward": "-20.258100775193384",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "9900032",
+        "ent_coef": "0.010199936000000003",
+        "total_reward": "-18.972790697674146",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "9951232",
+        "ent_coef": "0.010097536",
+        "total_reward": "-18.972790697674146",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "10000384",
+        "ent_coef": "0.010000000000000002",
+        "total_reward": "-18.972790697674146",
+        "success_rate": "1.0",
+        "remaining_dirt": "0.0",
+        "depletions": "0.0"
+      }
+    ],
+    "native": {
+      "initial_battery": 100.0,
+      "horizon": 500,
+      "initial_dirt": 36.0,
+      "final_dirt": 0.0,
+      "first_full_clean_step": 81,
+      "last_clean_step": 81,
+      "depletions": 0,
+      "first_depletion_steps": [],
+      "low_battery_steps": 16,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 110,
+        "S": 110,
+        "E": 102,
+        "W": 100,
+        "Clean": 36,
+        "Charge": 42,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 42,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 0,
+      "remaining_never_visited": 0,
+      "remaining_never_seen": 0,
+      "visited_cleanable_cells": 39
+    },
+    "standard_b100": {
+      "initial_battery": 100.0,
+      "horizon": 500,
+      "initial_dirt": 36.0,
+      "final_dirt": 0.0,
+      "first_full_clean_step": 81,
+      "last_clean_step": 81,
+      "depletions": 0,
+      "first_depletion_steps": [],
+      "low_battery_steps": 16,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 110,
+        "S": 110,
+        "E": 102,
+        "W": 100,
+        "Clean": 36,
+        "Charge": 42,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 42,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 0,
+      "remaining_never_visited": 0,
+      "remaining_never_seen": 0,
+      "visited_cleanable_cells": 39
+    }
+  }
+]

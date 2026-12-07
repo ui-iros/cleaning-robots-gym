@@ -1,0 +1,17 @@
+{
+  "jobs": [
+    {
+      "id": "moochy/s1-50x50-sixbranch-control-s0-5m",
+      "label": "control",
+      "parent_sha256": "c9b77d081035ad6b7af755be57315a2502cd38ea32cb28bddbcc4346d4f82e3a"
+    },
+    {
+      "id": "moochy/s1-50x50-sixbranch-branch-s0-5m",
+      "label": "branch",
+      "parent_sha256": "c9b77d081035ad6b7af755be57315a2502cd38ea32cb28bddbcc4346d4f82e3a"
+    }
+  ],
+  "states": 4,
+  "replay_probability": 0.05,
+  "validation": "syntax, exact diagnostic observations, normal reset, 20 replay resets passed"
+}

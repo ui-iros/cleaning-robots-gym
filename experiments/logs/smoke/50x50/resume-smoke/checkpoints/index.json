@@ -1,0 +1,12 @@
+[
+  {
+    "file": "checkpoint_8192.zip",
+    "actual_timesteps": 8192,
+    "scheduled_thresholds": [
+      8192
+    ],
+    "optimizer_updates": 4,
+    "phase": "after_completed_PPO_update",
+    "selection": "diagnostic_only"
+  }
+]

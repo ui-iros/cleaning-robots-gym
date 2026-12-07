@@ -1,0 +1,1217 @@
+{
+  "slow": {
+    "interventions": [
+      {
+        "battery": 0.0,
+        "action": "N",
+        "probability": 0.000103660837339703,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": -0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 0.0,
+        "value": -2.5432510375976562,
+        "next_value": -2.5432510375976562,
+        "one_step_td": -0.05210252321350861
+      },
+      {
+        "battery": 0.0,
+        "action": "S",
+        "probability": 0.9913731217384338,
+        "reward": -66.48187784014969,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": -60.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 0.0,
+        "value": -2.5432510375976562,
+        "next_value": -2.5432510375976562,
+        "one_step_td": -0.6521025232135087
+      },
+      {
+        "battery": 0.0,
+        "action": "E",
+        "probability": 0.007535361219197512,
+        "reward": -66.48187784014969,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": -60.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 0.0,
+        "value": -2.5432510375976562,
+        "next_value": -2.5432510375976562,
+        "one_step_td": -0.6521025232135087
+      },
+      {
+        "battery": 0.0,
+        "action": "W",
+        "probability": 0.0002563971793279052,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": -0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 0.0,
+        "value": -2.5432510375976562,
+        "next_value": -2.5432510375976562,
+        "one_step_td": -0.05210252321350861
+      },
+      {
+        "battery": 0.0,
+        "action": "Clean",
+        "probability": 1.1263741939160354e-08,
+        "reward": -8.576877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": -2.1,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 0.0,
+        "value": -2.5432510375976562,
+        "next_value": -2.5432510375976562,
+        "one_step_td": -0.07305252321350864
+      },
+      {
+        "battery": 0.0,
+        "action": "Charge",
+        "probability": 8.039860404096544e-05,
+        "reward": -6.526877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": -0.05,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 5.0,
+        "value": -2.5432510375976562,
+        "next_value": -2.54052996635437,
+        "one_step_td": -0.04984505732643907
+      },
+      {
+        "battery": 0.0,
+        "action": "Stay",
+        "probability": 0.0006510107778012753,
+        "reward": -6.476877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": -0.0
+        },
+        "next_battery": 0.0,
+        "value": -2.5432510375976562,
+        "next_value": -2.5432510375976562,
+        "one_step_td": -0.05205252321350873
+      },
+      {
+        "battery": 5.0,
+        "action": "N",
+        "probability": 0.0001003059369395487,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": -0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 4.995,
+        "value": -2.54052996635437,
+        "next_value": -2.5405337810516357,
+        "one_step_td": -0.0521199241935042
+      },
+      {
+        "battery": 5.0,
+        "action": "S",
+        "probability": 0.9916203022003174,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 4.995,
+        "value": -2.54052996635437,
+        "next_value": -2.401477575302124,
+        "one_step_td": 0.0862410005272598
+      },
+      {
+        "battery": 5.0,
+        "action": "E",
+        "probability": 0.007408485747873783,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 4.995,
+        "value": -2.54052996635437,
+        "next_value": -2.3683202266693115,
+        "one_step_td": 0.11923256241690838
+      },
+      {
+        "battery": 5.0,
+        "action": "W",
+        "probability": 0.00024004842271097004,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": -0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 4.995,
+        "value": -2.54052996635437,
+        "next_value": -2.5405337810516357,
+        "one_step_td": -0.0521199241935042
+      },
+      {
+        "battery": 5.0,
+        "action": "Clean",
+        "probability": 1.0861358035185731e-08,
+        "reward": -8.576877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": -2.1,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 4.99,
+        "value": -2.54052996635437,
+        "next_value": -2.540536880493164,
+        "one_step_td": -0.07307300813782502
+      },
+      {
+        "battery": 5.0,
+        "action": "Charge",
+        "probability": 6.627440598094836e-05,
+        "reward": -6.526877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": -0.05,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 10.0,
+        "value": -2.54052996635437,
+        "next_value": -2.5361487865448,
+        "one_step_td": -0.048206854659202936
+      },
+      {
+        "battery": 5.0,
+        "action": "Stay",
+        "probability": 0.0005645094206556678,
+        "reward": -6.476877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": -0.0
+        },
+        "next_battery": 4.9995,
+        "value": -2.54052996635437,
+        "next_value": -2.540530204772949,
+        "one_step_td": -0.05206636579621149
+      },
+      {
+        "battery": 20.0,
+        "action": "N",
+        "probability": 9.127960220212117e-05,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": -0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 19.995,
+        "value": -2.5188496112823486,
+        "next_value": -2.51886248588562,
+        "one_step_td": -0.05223734057534024
+      },
+      {
+        "battery": 20.0,
+        "action": "S",
+        "probability": 0.992324948310852,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 19.995,
+        "value": -2.5188496112823486,
+        "next_value": -2.281965970993042,
+        "one_step_td": 0.18347469174277498
+      },
+      {
+        "battery": 20.0,
+        "action": "E",
+        "probability": 0.006981690879911184,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 19.995,
+        "value": -2.5188496112823486,
+        "next_value": -2.254983425140381,
+        "one_step_td": 0.21032232486617275
+      },
+      {
+        "battery": 20.0,
+        "action": "W",
+        "probability": 0.0001980071683647111,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": -0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 19.995,
+        "value": -2.5188496112823486,
+        "next_value": -2.51886248588562,
+        "one_step_td": -0.05223734057534024
+      },
+      {
+        "battery": 20.0,
+        "action": "Clean",
+        "probability": 9.9658485908094e-09,
+        "reward": -8.576877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": -2.1,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 19.99,
+        "value": -2.5188496112823486,
+        "next_value": -2.5188753604888916,
+        "one_step_td": -0.0732001508055955
+      },
+      {
+        "battery": 20.0,
+        "action": "Charge",
+        "probability": 3.670278601930477e-05,
+        "reward": -6.526877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": -0.05,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 25.0,
+        "value": -2.5188496112823486,
+        "next_value": -2.5025293827056885,
+        "one_step_td": -0.03643590291130838
+      },
+      {
+        "battery": 20.0,
+        "action": "Stay",
+        "probability": 0.00036728891427628696,
+        "reward": -6.476877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": -0.0
+        },
+        "next_battery": 19.9995,
+        "value": -2.5188496112823486,
+        "next_value": -2.518850803375244,
+        "one_step_td": -0.052175716477516065
+      },
+      {
+        "battery": 100.0,
+        "action": "N",
+        "probability": 7.25875943317078e-05,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": -0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 99.995,
+        "value": -2.1842572689056396,
+        "next_value": -2.1839237213134766,
+        "one_step_td": -0.053565612202766566
+      },
+      {
+        "battery": 100.0,
+        "action": "S",
+        "probability": 0.9938879609107971,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 99.995,
+        "value": -2.1842572689056396,
+        "next_value": -2.5127127170562744,
+        "one_step_td": -0.3807106629668504
+      },
+      {
+        "battery": 100.0,
+        "action": "E",
+        "probability": 0.005864654667675495,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 99.995,
+        "value": -2.1842572689056396,
+        "next_value": -2.465000867843628,
+        "one_step_td": -0.3332373730002671
+      },
+      {
+        "battery": 100.0,
+        "action": "W",
+        "probability": 0.000111216570076067,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": -0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 99.995,
+        "value": -2.1842572689056396,
+        "next_value": -2.1839237213134766,
+        "one_step_td": -0.053565612202766566
+      },
+      {
+        "battery": 100.0,
+        "action": "Clean",
+        "probability": 1.193739418425821e-08,
+        "reward": -8.576877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": -2.1,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 99.99,
+        "value": -2.1842572689056396,
+        "next_value": -2.1835901737213135,
+        "one_step_td": -0.07418373234856412
+      },
+      {
+        "battery": 100.0,
+        "action": "Charge",
+        "probability": 2.6368516046204604e-06,
+        "reward": -8.526877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": -2.05,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 100.0,
+        "value": -2.1842572689056396,
+        "next_value": -2.1842572689056396,
+        "one_step_td": -0.07434749205696844
+      },
+      {
+        "battery": 100.0,
+        "action": "Stay",
+        "probability": 6.090028182370588e-05,
+        "reward": -6.476877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": -0.0
+        },
+        "next_battery": 99.9995,
+        "value": -2.1842572689056396,
+        "next_value": -2.1842238903045654,
+        "one_step_td": -0.05381428034890012
+      }
+    ],
+    "sampled_frozen_policy": [
+      {
+        "seed": 0,
+        "first_charge": null,
+        "actions": {
+          "S": 9902,
+          "E": 87,
+          "Stay": 9,
+          "W": 2
+        },
+        "depletions": 9989,
+        "final_dirt": 2423.0
+      },
+      {
+        "seed": 1,
+        "first_charge": 3456,
+        "actions": {
+          "S": 9113,
+          "E": 378,
+          "W": 56,
+          "Stay": 15,
+          "N": 61,
+          "Charge": 1,
+          "Clean": 376
+        },
+        "depletions": 9351,
+        "final_dirt": 2048.0
+      },
+      {
+        "seed": 2,
+        "first_charge": null,
+        "actions": {
+          "S": 9918,
+          "Stay": 7,
+          "E": 68,
+          "W": 5,
+          "N": 2
+        },
+        "depletions": 9986,
+        "final_dirt": 2423.0
+      },
+      {
+        "seed": 3,
+        "first_charge": null,
+        "actions": {
+          "S": 9918,
+          "Stay": 4,
+          "E": 74,
+          "W": 1,
+          "N": 3
+        },
+        "depletions": 9992,
+        "final_dirt": 2423.0
+      },
+      {
+        "seed": 4,
+        "first_charge": null,
+        "actions": {
+          "S": 9926,
+          "E": 68,
+          "W": 4,
+          "N": 1,
+          "Stay": 1
+        },
+        "depletions": 9994,
+        "final_dirt": 2423.0
+      }
+    ]
+  },
+  "faster": {
+    "interventions": [
+      {
+        "battery": 0.0,
+        "action": "N",
+        "probability": 0.00013690412743017077,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": -0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 0.0,
+        "value": -17.317289352416992,
+        "next_value": -17.317289352416992,
+        "one_step_td": 0.02176766836058519
+      },
+      {
+        "battery": 0.0,
+        "action": "S",
+        "probability": 0.9817699790000916,
+        "reward": -66.48187784014969,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": -60.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 0.0,
+        "value": -17.317289352416992,
+        "next_value": -17.317289352416992,
+        "one_step_td": -0.5782323316394127
+      },
+      {
+        "battery": 0.0,
+        "action": "E",
+        "probability": 0.016420602798461914,
+        "reward": -66.48187784014969,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": -60.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 0.0,
+        "value": -17.317289352416992,
+        "next_value": -17.317289352416992,
+        "one_step_td": -0.5782323316394127
+      },
+      {
+        "battery": 0.0,
+        "action": "W",
+        "probability": 0.0004094111209269613,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": -0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 0.0,
+        "value": -17.317289352416992,
+        "next_value": -17.317289352416992,
+        "one_step_td": 0.02176766836058519
+      },
+      {
+        "battery": 0.0,
+        "action": "Clean",
+        "probability": 1.48563081836528e-08,
+        "reward": -8.576877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": -2.1,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 0.0,
+        "value": -17.317289352416992,
+        "next_value": -17.317289352416992,
+        "one_step_td": 0.0008176683605860546
+      },
+      {
+        "battery": 0.0,
+        "action": "Charge",
+        "probability": 0.0002522582944948226,
+        "reward": -6.526877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": -0.05,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 5.0,
+        "value": -17.317289352416992,
+        "next_value": -17.315027236938477,
+        "one_step_td": 0.02356847326171163
+      },
+      {
+        "battery": 0.0,
+        "action": "Stay",
+        "probability": 0.0010108521673828363,
+        "reward": -6.476877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": -0.0
+        },
+        "next_battery": 0.0,
+        "value": -17.317289352416992,
+        "next_value": -17.317289352416992,
+        "one_step_td": 0.02181766836058685
+      },
+      {
+        "battery": 5.0,
+        "action": "N",
+        "probability": 0.00013224723807070404,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": -0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 4.995,
+        "value": -17.315027236938477,
+        "next_value": -17.31502914428711,
+        "one_step_td": 0.021754459971305096
+      },
+      {
+        "battery": 5.0,
+        "action": "S",
+        "probability": 0.9822936654090881,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 4.995,
+        "value": -17.315027236938477,
+        "next_value": -17.102415084838867,
+        "one_step_td": 0.23330544912230522
+      },
+      {
+        "battery": 5.0,
+        "action": "E",
+        "probability": 0.01610545814037323,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 4.995,
+        "value": -17.315027236938477,
+        "next_value": -17.14066505432129,
+        "one_step_td": 0.1952467294872946
+      },
+      {
+        "battery": 5.0,
+        "action": "W",
+        "probability": 0.00038287555798888206,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": -0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 4.995,
+        "value": -17.315027236938477,
+        "next_value": -17.31502914428711,
+        "one_step_td": 0.021754459971305096
+      },
+      {
+        "battery": 5.0,
+        "action": "Clean",
+        "probability": 1.4335502562801139e-08,
+        "reward": -8.576877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": -2.1,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 4.99,
+        "value": -17.315027236938477,
+        "next_value": -17.315032958984375,
+        "one_step_td": 0.0008006643475262365
+      },
+      {
+        "battery": 5.0,
+        "action": "Charge",
+        "probability": 0.00020804934320040047,
+        "reward": -6.526877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": -0.05,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 10.0,
+        "value": -17.315027236938477,
+        "next_value": -17.311248779296875,
+        "one_step_td": 0.02506592313659084
+      },
+      {
+        "battery": 5.0,
+        "action": "Stay",
+        "probability": 0.0008777061593718827,
+        "reward": -6.476877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": -0.0
+        },
+        "next_battery": 4.9995,
+        "value": -17.315027236938477,
+        "next_value": -17.315027236938477,
+        "one_step_td": 0.02180635778319484
+      },
+      {
+        "battery": 20.0,
+        "action": "N",
+        "probability": 0.00011953792272834107,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": -0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 19.995,
+        "value": -17.29619598388672,
+        "next_value": -17.296207427978516,
+        "one_step_td": 0.02165081464659835
+      },
+      {
+        "battery": 20.0,
+        "action": "S",
+        "probability": 0.9838569164276123,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 19.995,
+        "value": -17.29619598388672,
+        "next_value": -16.91884994506836,
+        "one_step_td": 0.39712151014220254
+      },
+      {
+        "battery": 20.0,
+        "action": "E",
+        "probability": 0.015024333260953426,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 19.995,
+        "value": -17.29619598388672,
+        "next_value": -17.014062881469727,
+        "one_step_td": 0.30238463842284347
+      },
+      {
+        "battery": 20.0,
+        "action": "W",
+        "probability": 0.00031369467615149915,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": -0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 19.995,
+        "value": -17.29619598388672,
+        "next_value": -17.296207427978516,
+        "one_step_td": 0.02165081464659835
+      },
+      {
+        "battery": 20.0,
+        "action": "Clean",
+        "probability": 1.3155265321529441e-08,
+        "reward": -8.576877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": -2.1,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 19.99,
+        "value": -17.29619598388672,
+        "next_value": -17.29621696472168,
+        "one_step_td": 0.0006913255871481283
+      },
+      {
+        "battery": 20.0,
+        "action": "Charge",
+        "probability": 0.00011462777183623984,
+        "reward": -6.526877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": -0.05,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 25.0,
+        "value": -17.29619598388672,
+        "next_value": -17.28181266784668,
+        "one_step_td": 0.035523600977775516
+      },
+      {
+        "battery": 20.0,
+        "action": "Stay",
+        "probability": 0.0005709177348762751,
+        "reward": -6.476877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": -0.0
+        },
+        "next_battery": 19.9995,
+        "value": -17.29619598388672,
+        "next_value": -17.29619789123535,
+        "one_step_td": 0.02171030370604754
+      },
+      {
+        "battery": 100.0,
+        "action": "N",
+        "probability": 8.945319859776646e-05,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": -0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 99.995,
+        "value": -13.76612377166748,
+        "next_value": -13.766386985778809,
+        "one_step_td": 0.0037499424160696293
+      },
+      {
+        "battery": 100.0,
+        "action": "S",
+        "probability": 0.9883303642272949,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 99.995,
+        "value": -13.76612377166748,
+        "next_value": -11.328721046447754,
+        "one_step_td": 2.4292275520504685
+      },
+      {
+        "battery": 100.0,
+        "action": "E",
+        "probability": 0.011325602419674397,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 99.995,
+        "value": -13.76612377166748,
+        "next_value": -11.279565811157227,
+        "one_step_td": 2.4781370111645433
+      },
+      {
+        "battery": 100.0,
+        "action": "W",
+        "probability": 0.00016130854783114046,
+        "reward": -6.481877840149693,
+        "reward_parts": {
+          "move": -0.005,
+          "blocked_move": -0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 99.995,
+        "value": -13.76612377166748,
+        "next_value": -13.766386985778809,
+        "one_step_td": 0.0037499424160696293
+      },
+      {
+        "battery": 100.0,
+        "action": "Clean",
+        "probability": 1.5419907128944033e-08,
+        "reward": -8.576877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": -2.1,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 99.99,
+        "value": -13.76612377166748,
+        "next_value": -13.766648292541504,
+        "one_step_td": -0.0174600578128139
+      },
+      {
+        "battery": 100.0,
+        "action": "Charge",
+        "probability": 6.810379545640899e-06,
+        "reward": -8.526877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": -2.05,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": 0.0
+        },
+        "next_battery": 100.0,
+        "value": -13.76612377166748,
+        "next_value": -13.76612377166748,
+        "one_step_td": -0.01643815954315997
+      },
+      {
+        "battery": 100.0,
+        "action": "Stay",
+        "probability": 8.653539407532662e-05,
+        "reward": -6.476877840149693,
+        "reward_parts": {
+          "move": 0.0,
+          "blocked_move": 0.0,
+          "clean": 0.0,
+          "charge": 0.0,
+          "relocation": 0.0,
+          "global_cleanliness": -6.476877840149693,
+          "stay": -0.0
+        },
+        "next_battery": 99.9995,
+        "value": -13.76612377166748,
+        "next_value": -13.76615047454834,
+        "one_step_td": 0.004035271090385706
+      }
+    ],
+    "sampled_frozen_policy": [
+      {
+        "seed": 0,
+        "first_charge": 2641,
+        "actions": {
+          "S": 6952,
+          "E": 755,
+          "Stay": 124,
+          "Charge": 5,
+          "Clean": 1499,
+          "W": 322,
+          "N": 343
+        },
+        "depletions": 6821,
+        "final_dirt": 925.0
+      },
+      {
+        "seed": 1,
+        "first_charge": 876,
+        "actions": {
+          "S": 5213,
+          "E": 1158,
+          "Stay": 285,
+          "W": 661,
+          "Charge": 9,
+          "Clean": 2010,
+          "N": 664
+        },
+        "depletions": 4726,
+        "final_dirt": 415.0
+      },
+      {
+        "seed": 2,
+        "first_charge": null,
+        "actions": {
+          "S": 9819,
+          "E": 162,
+          "Stay": 12,
+          "W": 5,
+          "N": 2
+        },
+        "depletions": 9981,
+        "final_dirt": 2423.0
+      },
+      {
+        "seed": 3,
+        "first_charge": 3035,
+        "actions": {
+          "S": 7807,
+          "Stay": 69,
+          "E": 665,
+          "W": 183,
+          "Charge": 4,
+          "Clean": 1093,
+          "N": 179
+        },
+        "depletions": 8004,
+        "final_dirt": 1331.0
+      },
+      {
+        "seed": 4,
+        "first_charge": 7324,
+        "actions": {
+          "S": 8645,
+          "E": 354,
+          "W": 104,
+          "Stay": 25,
+          "N": 115,
+          "Charge": 2,
+          "Clean": 755
+        },
+        "depletions": 8720,
+        "final_dirt": 1668.0
+      }
+    ]
+  }
+}

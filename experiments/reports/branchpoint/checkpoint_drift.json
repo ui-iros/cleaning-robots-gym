@@ -1,0 +1,242 @@
+{
+  "parent": {
+    "changed_parent_states": 0,
+    "first_changed_states": [],
+    "first_route_divergence": null,
+    "points": [
+      {
+        "step": 10000,
+        "dirt": 26.0,
+        "actions": {
+          "S": 1977,
+          "Clean": 2397,
+          "E": 1868,
+          "W": 1819,
+          "N": 1939
+        },
+        "depletions": 0
+      },
+      {
+        "step": 20000,
+        "dirt": 11.0,
+        "actions": {
+          "S": 3459,
+          "Clean": 2412,
+          "E": 3301,
+          "W": 3295,
+          "N": 3458,
+          "Stay": 4075
+        },
+        "depletions": 0
+      },
+      {
+        "step": 30000,
+        "dirt": 11.0,
+        "actions": {
+          "S": 3459,
+          "Clean": 2412,
+          "E": 3301,
+          "W": 3295,
+          "N": 3458,
+          "Stay": 14075
+        },
+        "depletions": 0
+      }
+    ]
+  },
+  "0.5M": {
+    "changed_parent_states": 54,
+    "first_changed_states": [
+      38,
+      1167,
+      2527,
+      2928,
+      3158,
+      3414,
+      3966,
+      4584,
+      4706,
+      4791
+    ],
+    "first_route_divergence": {
+      "step": 38,
+      "pos": [
+        12,
+        1
+      ],
+      "battery": 99.71499999999997,
+      "parent": "E",
+      "current": "S"
+    },
+    "points": [
+      {
+        "step": 10000,
+        "dirt": 17.0,
+        "actions": {
+          "S": 1970,
+          "Clean": 2406,
+          "E": 1849,
+          "W": 1805,
+          "N": 1970
+        },
+        "depletions": 0
+      },
+      {
+        "step": 20000,
+        "dirt": 10.0,
+        "actions": {
+          "S": 3464,
+          "Clean": 2413,
+          "E": 3281,
+          "W": 3275,
+          "N": 3463,
+          "Stay": 4104
+        },
+        "depletions": 0
+      },
+      {
+        "step": 30000,
+        "dirt": 10.0,
+        "actions": {
+          "S": 3464,
+          "Clean": 2413,
+          "E": 3281,
+          "W": 3275,
+          "N": 3463,
+          "Stay": 14104
+        },
+        "depletions": 0
+      }
+    ]
+  },
+  "1M": {
+    "changed_parent_states": 73,
+    "first_changed_states": [
+      1167,
+      2928,
+      2983,
+      3158,
+      3414,
+      3449,
+      3805,
+      4584,
+      4706,
+      5291
+    ],
+    "first_route_divergence": {
+      "step": 1167,
+      "pos": [
+        16,
+        46
+      ],
+      "battery": 90.57999999999836,
+      "parent": "N",
+      "current": "E"
+    },
+    "points": [
+      {
+        "step": 10000,
+        "dirt": 34.0,
+        "actions": {
+          "S": 1971,
+          "Clean": 2389,
+          "E": 1861,
+          "W": 1813,
+          "N": 1966
+        },
+        "depletions": 0
+      },
+      {
+        "step": 20000,
+        "dirt": 19.0,
+        "actions": {
+          "S": 3462,
+          "Clean": 2404,
+          "E": 3293,
+          "W": 3287,
+          "N": 3461,
+          "Stay": 4093
+        },
+        "depletions": 0
+      },
+      {
+        "step": 30000,
+        "dirt": 19.0,
+        "actions": {
+          "S": 3462,
+          "Clean": 2404,
+          "E": 3293,
+          "W": 3287,
+          "N": 3461,
+          "Stay": 14093
+        },
+        "depletions": 0
+      }
+    ]
+  },
+  "5M": {
+    "changed_parent_states": 168,
+    "first_changed_states": [
+      1167,
+      1285,
+      2983,
+      3176,
+      3414,
+      4524,
+      4622,
+      4706,
+      4736,
+      4965
+    ],
+    "first_route_divergence": {
+      "step": 1167,
+      "pos": [
+        16,
+        46
+      ],
+      "battery": 90.57999999999836,
+      "parent": "N",
+      "current": "E"
+    },
+    "points": [
+      {
+        "step": 10000,
+        "dirt": 112.0,
+        "actions": {
+          "S": 2012,
+          "Clean": 2311,
+          "E": 1857,
+          "W": 1853,
+          "N": 1967
+        },
+        "depletions": 0
+      },
+      {
+        "step": 20000,
+        "dirt": 98.0,
+        "actions": {
+          "S": 3496,
+          "Clean": 2325,
+          "E": 3329,
+          "W": 3323,
+          "N": 3495,
+          "Stay": 4032
+        },
+        "depletions": 0
+      },
+      {
+        "step": 30000,
+        "dirt": 98.0,
+        "actions": {
+          "S": 3496,
+          "Clean": 2325,
+          "E": 3329,
+          "W": 3323,
+          "N": 3495,
+          "Stay": 14032
+        },
+        "depletions": 0
+      }
+    ]
+  }
+}

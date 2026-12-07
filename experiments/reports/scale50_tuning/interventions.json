@@ -1,0 +1,93 @@
+{
+  "start_step": 6896,
+  "start_pos": [
+    2,
+    7
+  ],
+  "start_battery": 7.209999999998075,
+  "note": "Artificial frozen-policy probes only. No retraining, checkpoint selection, or production action mask.",
+  "results": [
+    {
+      "mode": "unchanged",
+      "additional_steps": 4000,
+      "remaining": 39.0,
+      "battery": 3.2099999999970907,
+      "depletions": 0,
+      "first_depletion_after_intervention": null,
+      "away_charges": 0,
+      "blocked": 0,
+      "actions": {
+        "Stay": 4000
+      }
+    },
+    {
+      "mode": "exclude_stay_diagnostic",
+      "additional_steps": 4000,
+      "remaining": 39.0,
+      "battery": 0.0,
+      "depletions": 3280,
+      "first_depletion_after_intervention": 721,
+      "away_charges": 0,
+      "blocked": 0,
+      "actions": {
+        "W": 153,
+        "S": 3474,
+        "E": 196,
+        "N": 177
+      }
+    },
+    {
+      "mode": "restore_battery_only",
+      "additional_steps": 4000,
+      "remaining": 15.0,
+      "battery": 59.759999999982774,
+      "depletions": 0,
+      "first_depletion_after_intervention": null,
+      "away_charges": 0,
+      "blocked": 0,
+      "actions": {
+        "S": 1096,
+        "E": 911,
+        "N": 1082,
+        "Clean": 24,
+        "W": 887
+      }
+    },
+    {
+      "mode": "guide_dock_and_charge",
+      "additional_steps": 4000,
+      "remaining": 25.0,
+      "battery": 60.11999999998256,
+      "depletions": 0,
+      "first_depletion_after_intervention": null,
+      "away_charges": 0,
+      "blocked": 0,
+      "actions": {
+        "N": 1063,
+        "W": 896,
+        "Charge": 19,
+        "S": 1097,
+        "E": 911,
+        "Clean": 14
+      }
+    },
+    {
+      "mode": "guide_nearest_dirt",
+      "additional_steps": 4000,
+      "remaining": 38.0,
+      "battery": 1.354999999998027,
+      "depletions": 0,
+      "first_depletion_after_intervention": null,
+      "away_charges": 0,
+      "blocked": 0,
+      "actions": {
+        "S": 48,
+        "E": 54,
+        "Clean": 1,
+        "W": 54,
+        "N": 48,
+        "Stay": 3795
+      }
+    }
+  ]
+}

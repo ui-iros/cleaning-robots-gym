@@ -1,0 +1,188 @@
+[
+  {
+    "run": "s1-50x50-small-e1-lr1-s0-5m",
+    "first_depletion": 17614,
+    "first_full_clean": null,
+    "points": [
+      {
+        "step": 10000,
+        "dirt": 54.0,
+        "battery": 38.15499999998745,
+        "depletion_steps": 0,
+        "last_clean": 9568,
+        "visited_cleanable": 2126,
+        "charge_before_depletion": 0,
+        "charge_after_depletion": 0,
+        "actions": {
+          "S": 1962,
+          "Clean": 2369,
+          "E": 1866,
+          "W": 1841,
+          "N": 1962
+        }
+      },
+      {
+        "step": 15000,
+        "dirt": 37.0,
+        "battery": 13.06999999998697,
+        "depletion_steps": 0,
+        "last_clean": 12675,
+        "visited_cleanable": 2174,
+        "charge_before_depletion": 0,
+        "charge_after_depletion": 0,
+        "actions": {
+          "S": 3212,
+          "Clean": 2386,
+          "E": 3098,
+          "W": 3096,
+          "N": 3208
+        }
+      },
+      {
+        "step": 20000,
+        "dirt": 37.0,
+        "battery": 0.0,
+        "depletion_steps": 2387,
+        "last_clean": 12675,
+        "visited_cleanable": 2174,
+        "charge_before_depletion": 0,
+        "charge_after_depletion": 0,
+        "actions": {
+          "S": 6280,
+          "Clean": 2386,
+          "E": 3754,
+          "W": 3735,
+          "N": 3845
+        }
+      },
+      {
+        "step": 25000,
+        "dirt": 37.0,
+        "battery": 0.0,
+        "depletion_steps": 7387,
+        "last_clean": 12675,
+        "visited_cleanable": 2174,
+        "charge_before_depletion": 0,
+        "charge_after_depletion": 0,
+        "actions": {
+          "S": 11280,
+          "Clean": 2386,
+          "E": 3754,
+          "W": 3735,
+          "N": 3845
+        }
+      },
+      {
+        "step": 30000,
+        "dirt": 37.0,
+        "battery": 0.0,
+        "depletion_steps": 12387,
+        "last_clean": 12675,
+        "visited_cleanable": 2174,
+        "charge_before_depletion": 0,
+        "charge_after_depletion": 0,
+        "actions": {
+          "S": 16280,
+          "Clean": 2386,
+          "E": 3754,
+          "W": 3735,
+          "N": 3845
+        }
+      }
+    ],
+    "note": "Frozen last model; only evaluation horizon extended. Depletion counter counts steps with battery zero away from dock, including repeated relocations, not independent episodes."
+  },
+  {
+    "run": "s1-50x50-small-e1-lr3-s0-5m",
+    "first_depletion": 17614,
+    "first_full_clean": null,
+    "points": [
+      {
+        "step": 10000,
+        "dirt": 54.0,
+        "battery": 38.15499999998723,
+        "depletion_steps": 0,
+        "last_clean": 9705,
+        "visited_cleanable": 2069,
+        "charge_before_depletion": 0,
+        "charge_after_depletion": 0,
+        "actions": {
+          "S": 1972,
+          "Clean": 2369,
+          "E": 1851,
+          "W": 1836,
+          "N": 1972
+        }
+      },
+      {
+        "step": 15000,
+        "dirt": 37.0,
+        "battery": 13.06999999998675,
+        "depletion_steps": 0,
+        "last_clean": 13946,
+        "visited_cleanable": 2131,
+        "charge_before_depletion": 0,
+        "charge_after_depletion": 0,
+        "actions": {
+          "S": 3252,
+          "Clean": 2386,
+          "E": 3091,
+          "W": 3068,
+          "N": 3203
+        }
+      },
+      {
+        "step": 20000,
+        "dirt": 37.0,
+        "battery": 0.0,
+        "depletion_steps": 2387,
+        "last_clean": 13946,
+        "visited_cleanable": 2132,
+        "charge_before_depletion": 0,
+        "charge_after_depletion": 0,
+        "actions": {
+          "S": 6275,
+          "Clean": 2386,
+          "E": 3754,
+          "W": 3705,
+          "N": 3880
+        }
+      },
+      {
+        "step": 25000,
+        "dirt": 37.0,
+        "battery": 0.0,
+        "depletion_steps": 7387,
+        "last_clean": 13946,
+        "visited_cleanable": 2132,
+        "charge_before_depletion": 0,
+        "charge_after_depletion": 0,
+        "actions": {
+          "S": 11275,
+          "Clean": 2386,
+          "E": 3754,
+          "W": 3705,
+          "N": 3880
+        }
+      },
+      {
+        "step": 30000,
+        "dirt": 37.0,
+        "battery": 0.0,
+        "depletion_steps": 12387,
+        "last_clean": 13946,
+        "visited_cleanable": 2132,
+        "charge_before_depletion": 0,
+        "charge_after_depletion": 0,
+        "actions": {
+          "S": 16275,
+          "Clean": 2386,
+          "E": 3754,
+          "W": 3705,
+          "N": 3880
+        }
+      }
+    ],
+    "note": "Frozen last model; only evaluation horizon extended. Depletion counter counts steps with battery zero away from dock, including repeated relocations, not independent episodes."
+  }
+]

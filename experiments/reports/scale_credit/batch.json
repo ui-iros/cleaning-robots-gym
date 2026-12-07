@@ -1,0 +1,162 @@
+[
+  {
+    "id": "chevin77/s1-50x50-credit-lambda1-s0-10m",
+    "grid": 50,
+    "variant": "lambda1",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "config_change": {},
+    "final_entropy": 0.01,
+    "ppo_changes": {
+      "--gamma": "0.995",
+      "--gae-lambda": "1.0",
+      "--rollout-steps": "256",
+      "--reward-scale": "0.01"
+    }
+  },
+  {
+    "id": "chevin77/s1-50x50-credit-credit999-s0-10m",
+    "grid": 50,
+    "variant": "credit999",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "config_change": {},
+    "final_entropy": 0.01,
+    "ppo_changes": {
+      "--gamma": "0.999",
+      "--gae-lambda": "0.999",
+      "--rollout-steps": "256",
+      "--reward-scale": "0.01"
+    }
+  },
+  {
+    "id": "chevin77/s1-50x50-credit-creditlong-s0-10m",
+    "grid": 50,
+    "variant": "creditlong",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "config_change": {},
+    "final_entropy": 0.01,
+    "ppo_changes": {
+      "--gamma": "0.999",
+      "--gae-lambda": "0.999",
+      "--rollout-steps": "1024",
+      "--reward-scale": "0.01"
+    }
+  },
+  {
+    "id": "chevin77/s1-50x50-credit-scale003-s0-10m",
+    "grid": 50,
+    "variant": "scale003",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "config_change": {},
+    "final_entropy": 0.01,
+    "ppo_changes": {
+      "--gamma": "0.995",
+      "--gae-lambda": "0.995",
+      "--rollout-steps": "256",
+      "--reward-scale": "0.003"
+    }
+  },
+  {
+    "id": "chevin77/s1-50x50-credit-scale003long-s0-10m",
+    "grid": 50,
+    "variant": "scale003long",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "config_change": {},
+    "final_entropy": 0.01,
+    "ppo_changes": {
+      "--gamma": "0.999",
+      "--gae-lambda": "0.999",
+      "--rollout-steps": "1024",
+      "--reward-scale": "0.003"
+    }
+  },
+  {
+    "id": "moochy/s1-7x7-credit-lambda1-s0-10m",
+    "grid": 7,
+    "variant": "lambda1",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 500,
+    "config_change": {},
+    "final_entropy": 0.01,
+    "ppo_changes": {
+      "--gamma": "0.995",
+      "--gae-lambda": "1.0",
+      "--rollout-steps": "256",
+      "--reward-scale": "0.01"
+    }
+  },
+  {
+    "id": "moochy/s1-7x7-credit-credit999-s0-10m",
+    "grid": 7,
+    "variant": "credit999",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 500,
+    "config_change": {},
+    "final_entropy": 0.01,
+    "ppo_changes": {
+      "--gamma": "0.999",
+      "--gae-lambda": "0.999",
+      "--rollout-steps": "256",
+      "--reward-scale": "0.01"
+    }
+  },
+  {
+    "id": "moochy/s1-7x7-credit-creditlong-s0-10m",
+    "grid": 7,
+    "variant": "creditlong",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 500,
+    "config_change": {},
+    "final_entropy": 0.01,
+    "ppo_changes": {
+      "--gamma": "0.999",
+      "--gae-lambda": "0.999",
+      "--rollout-steps": "1024",
+      "--reward-scale": "0.01"
+    }
+  },
+  {
+    "id": "moochy/s1-7x7-credit-scale003-s0-10m",
+    "grid": 7,
+    "variant": "scale003",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 500,
+    "config_change": {},
+    "final_entropy": 0.01,
+    "ppo_changes": {
+      "--gamma": "0.995",
+      "--gae-lambda": "0.995",
+      "--rollout-steps": "256",
+      "--reward-scale": "0.003"
+    }
+  },
+  {
+    "id": "moochy/s1-7x7-credit-scale003long-s0-10m",
+    "grid": 7,
+    "variant": "scale003long",
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 500,
+    "config_change": {},
+    "final_entropy": 0.01,
+    "ppo_changes": {
+      "--gamma": "0.999",
+      "--gae-lambda": "0.999",
+      "--rollout-steps": "1024",
+      "--reward-scale": "0.003"
+    }
+  }
+]

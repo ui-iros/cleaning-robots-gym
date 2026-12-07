@@ -1,0 +1,40 @@
+{
+  "initial_battery": 100.0,
+  "horizon": 10000,
+  "initial_dirt": 2423.0,
+  "final_dirt": 599.0,
+  "first_full_clean_step": null,
+  "last_clean_step": 5714,
+  "depletions": 1825,
+  "first_depletion_steps": [
+    8176,
+    8177,
+    8178,
+    8179,
+    8180,
+    8181,
+    8182,
+    8183,
+    8184,
+    8185
+  ],
+  "low_battery_steps": 3824,
+  "stay_with_dirt": 0,
+  "blocked": 0,
+  "away_charge": 0,
+  "actions": {
+    "N": 1495,
+    "S": 3348,
+    "E": 1667,
+    "W": 1666,
+    "Clean": 1824,
+    "Charge": 0,
+    "Stay": 0
+  },
+  "dock_charge_actions_before_first_depletion": 0,
+  "dock_charge_actions_after_first_depletion": 0,
+  "remaining_cells": 416,
+  "remaining_never_visited": 366,
+  "remaining_never_seen": 103,
+  "visited_cleanable_cells": 1459
+}

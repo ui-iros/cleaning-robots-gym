@@ -1,0 +1,91 @@
+{
+  "start": {
+    "step": 15926,
+    "pos": [
+      2,
+      7
+    ],
+    "battery": 8.314999999986048,
+    "dirt": 11.0
+  },
+  "gamma": 0.995,
+  "horizon": 10000,
+  "results": [
+    {
+      "mode": "stay",
+      "total_reward": -294.0390269981211,
+      "discounted_return": -5.880780539962501,
+      "scaled_discounted_return": -0.05880780539962501,
+      "reward_components": {
+        "move": 0.0,
+        "blocked_move": 0.0,
+        "clean": 0.0,
+        "charge": 0.0,
+        "relocation": 0.0,
+        "global_cleanliness": -5.880780539962501,
+        "stay": 0.0
+      },
+      "actions": {
+        "Stay": 10000
+      },
+      "final_dirt": 11.0,
+      "battery": 3.3149999999876516,
+      "depletions": 0,
+      "first_zero": null
+    },
+    {
+      "mode": "dock_then_policy",
+      "total_reward": -92.7565116279195,
+      "discounted_return": -3.5379607650336684,
+      "scaled_discounted_return": -0.03537960765033669,
+      "reward_components": {
+        "move": -0.9084902277241939,
+        "blocked_move": 0.0,
+        "clean": 3.7223018563617183,
+        "charge": -0.8771150507542695,
+        "relocation": 0.0,
+        "global_cleanliness": -5.474657342916877,
+        "stay": 0.0
+      },
+      "actions": {
+        "N": 2705,
+        "W": 2264,
+        "Charge": 19,
+        "S": 2704,
+        "E": 2299,
+        "Clean": 9
+      },
+      "final_dirt": 2.0,
+      "battery": 50.085000000025516,
+      "depletions": 0,
+      "first_zero": null
+    },
+    {
+      "mode": "nearest_dirt",
+      "total_reward": 52.43255546645285,
+      "discounted_return": 43.170608850350234,
+      "scaled_discounted_return": 0.43170608850350234,
+      "reward_components": {
+        "move": -0.26106978234773914,
+        "blocked_move": 0.0,
+        "clean": 44.46147282452441,
+        "charge": 0.0,
+        "relocation": 0.0,
+        "global_cleanliness": -1.0297941918264344,
+        "stay": 0.0
+      },
+      "actions": {
+        "N": 4,
+        "W": 7,
+        "Clean": 11,
+        "S": 31,
+        "E": 20,
+        "Stay": 9927
+      },
+      "final_dirt": 0.0,
+      "battery": 2.9314999999878193,
+      "depletions": 0,
+      "first_zero": 73
+    }
+  ]
+}

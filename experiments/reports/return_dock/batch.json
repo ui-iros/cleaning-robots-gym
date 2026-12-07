@@ -1,0 +1,41 @@
+[
+  {
+    "id": "chevin77/s1-50x50-return-charge20-s0-10m",
+    "variant": "charge20",
+    "grid": 50,
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "config_change": {
+      "charge_gain": [
+        20.0,
+        20.0
+      ]
+    }
+  },
+  {
+    "id": "chevin77/s1-50x50-return-battery-uniform-s0-10m",
+    "variant": "battery_uniform",
+    "grid": 50,
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "config_change": {
+      "initial_battery": [
+        20.0,
+        100.0
+      ]
+    }
+  },
+  {
+    "id": "chevin77/s1-50x50-return-lowbattery-50-s0-10m",
+    "variant": "lowbattery_50",
+    "grid": 50,
+    "seed": 0,
+    "budget": 10000000,
+    "horizon": 6000,
+    "config_change": {
+      "low_battery_threshold": 0.5
+    }
+  }
+]

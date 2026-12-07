@@ -1,0 +1,1081 @@
+{
+  "horizon": 2000,
+  "gamma": 0.995,
+  "reward_scale": 0.01,
+  "note": "Earliest closest encounters; forced routes are diagnostic only; continuation is greedy, not sampled on-policy critic target.",
+  "rows": [
+    {
+      "target": [
+        1,
+        3
+      ],
+      "distance": 2,
+      "step": 1,
+      "pos": [
+        1,
+        1
+      ],
+      "battery": 100.0,
+      "dirt": 2423.0,
+      "observation": [
+        -1.0,
+        -1.0,
+        1.0,
+        -0.6000000238418579,
+        -1.0,
+        -0.20000000298023224,
+        0.20000000298023224,
+        -1.0,
+        -1.0,
+        -1.0,
+        0.20000000298023224,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "greedy": "S",
+      "critic": -4.619576454162598,
+      "branches": [
+        {
+          "action": "N",
+          "probability": 7.23370467312634e-05,
+          "one_step_bootstrap": -4.660539174443367,
+          "return_scaled": -6.412098945474481,
+          "final_dirt": 1227.0,
+          "depletions": 0,
+          "battery": 84.01999999999754
+        },
+        {
+          "action": "S",
+          "probability": 0.9946317672729492,
+          "one_step_bootstrap": -4.635354261761788,
+          "return_scaled": -6.379177509004733,
+          "final_dirt": 1227.0,
+          "depletions": 0,
+          "battery": 84.01999999999754
+        },
+        {
+          "action": "E",
+          "probability": 0.005136832594871521,
+          "one_step_bootstrap": -4.459976041680458,
+          "return_scaled": -6.4004843817991945,
+          "final_dirt": 1227.0,
+          "depletions": 0,
+          "battery": 84.01999999999754
+        },
+        {
+          "action": "W",
+          "probability": 9.9599186796695e-05,
+          "one_step_bootstrap": -4.660539174443367,
+          "return_scaled": -6.412098945474481,
+          "final_dirt": 1227.0,
+          "depletions": 0,
+          "battery": 84.01999999999754
+        },
+        {
+          "action": "Clean",
+          "probability": 1.1885168405001423e-08,
+          "one_step_bootstrap": -4.680731473046425,
+          "return_scaled": -6.433048945474482,
+          "final_dirt": 1227.0,
+          "depletions": 0,
+          "battery": 84.01499999999753
+        },
+        {
+          "action": "Charge",
+          "probability": 2.3725483515590895e-06,
+          "one_step_bootstrap": -4.681747350293282,
+          "return_scaled": -6.4325489454744815,
+          "final_dirt": 1227.0,
+          "depletions": 0,
+          "battery": 84.02499999999753
+        },
+        {
+          "action": "Stay",
+          "probability": 5.715143561246805e-05,
+          "one_step_bootstrap": -4.661171437817695,
+          "return_scaled": -6.412048945474481,
+          "final_dirt": 1227.0,
+          "depletions": 0,
+          "battery": 84.02449999999753
+        }
+      ],
+      "forced_route_actions": [
+        "E",
+        "E",
+        "Clean"
+      ],
+      "forced_route_then_policy": {
+        "return_scaled": -6.444588678653309,
+        "final_dirt": 1228.0,
+        "depletions": 0,
+        "battery": 84.02499999999755
+      }
+    },
+    {
+      "target": [
+        1,
+        4
+      ],
+      "distance": 2,
+      "step": 3950,
+      "pos": [
+        2,
+        5
+      ],
+      "battery": 69.94499999999803,
+      "dirt": 361.0,
+      "observation": [
+        -0.9591836929321289,
+        -0.8367347121238708,
+        0.39890000224113464,
+        -0.20000000298023224,
+        -0.20000000298023224,
+        -0.20000000298023224,
+        0.20000000298023224,
+        -1.0,
+        0.20000000298023224,
+        -0.20000000298023224,
+        -1.0,
+        -0.20000000298023224,
+        -0.3333333432674408,
+        0.3333333432674408
+      ],
+      "greedy": "S",
+      "critic": -0.3472574055194855,
+      "branches": [
+        {
+          "action": "N",
+          "probability": 0.023765219375491142,
+          "one_step_bootstrap": -0.39187018320877043,
+          "return_scaled": 2.1800512557432117,
+          "final_dirt": 55.0,
+          "depletions": 0,
+          "battery": 58.41499999999692
+        },
+        {
+          "action": "S",
+          "probability": 0.9742171764373779,
+          "one_step_bootstrap": -0.18752235391158545,
+          "return_scaled": 2.227609441868875,
+          "final_dirt": 69.0,
+          "depletions": 0,
+          "battery": 58.484999999997356
+        },
+        {
+          "action": "E",
+          "probability": 8.274478022940457e-05,
+          "one_step_bootstrap": -0.321998561480827,
+          "return_scaled": 2.186038051651373,
+          "final_dirt": 69.0,
+          "depletions": 0,
+          "battery": 58.484999999997356
+        },
+        {
+          "action": "W",
+          "probability": 0.0004968509310856462,
+          "one_step_bootstrap": -0.35495999560672725,
+          "return_scaled": 2.206771652286167,
+          "final_dirt": 69.0,
+          "depletions": 0,
+          "battery": 58.484999999997356
+        },
+        {
+          "action": "Clean",
+          "probability": 0.0004093656607437879,
+          "one_step_bootstrap": -0.37564916508514373,
+          "return_scaled": 2.185821652286167,
+          "final_dirt": 69.0,
+          "depletions": 0,
+          "battery": 58.47999999999734
+        },
+        {
+          "action": "Charge",
+          "probability": 0.00011799882486229762,
+          "one_step_bootstrap": -0.4056709447415539,
+          "return_scaled": 2.1563216522861675,
+          "final_dirt": 69.0,
+          "depletions": 0,
+          "battery": 58.48999999999736
+        },
+        {
+          "action": "Stay",
+          "probability": 0.0009106858051382005,
+          "one_step_bootstrap": -0.35514461260158503,
+          "return_scaled": 2.206821652286167,
+          "final_dirt": 69.0,
+          "depletions": 0,
+          "battery": 58.489499999997356
+        }
+      ],
+      "forced_route_actions": [
+        "N",
+        "W",
+        "Clean"
+      ],
+      "forced_route_then_policy": {
+        "return_scaled": 2.1800512557432117,
+        "final_dirt": 55.0,
+        "depletions": 0,
+        "battery": 58.41499999999692
+      }
+    },
+    {
+      "target": [
+        7,
+        15
+      ],
+      "distance": 1,
+      "step": 1420,
+      "pos": [
+        6,
+        15
+      ],
+      "battery": 88.55499999999805,
+      "dirt": 1553.0,
+      "observation": [
+        -0.795918345451355,
+        -0.4285714328289032,
+        0.7710999846458435,
+        -0.20000000298023224,
+        0.6000000238418579,
+        -0.20000000298023224,
+        0.20000000298023224,
+        1.0,
+        0.6000000238418579,
+        -0.20000000298023224,
+        -0.20000000298023224,
+        -0.20000000298023224,
+        -0.3333333432674408,
+        0.3333333432674408
+      ],
+      "greedy": "W",
+      "critic": -2.5605194568634033,
+      "branches": [
+        {
+          "action": "N",
+          "probability": 0.06201624870300293,
+          "one_step_bootstrap": -2.561223521956477,
+          "return_scaled": -2.3626393217921113,
+          "final_dirt": 592.0,
+          "depletions": 0,
+          "battery": 73.74999999999785
+        },
+        {
+          "action": "S",
+          "probability": 0.0014091412303969264,
+          "one_step_bootstrap": -2.5677171225633955,
+          "return_scaled": -2.3168878864881437,
+          "final_dirt": 585.0,
+          "depletions": 0,
+          "battery": 73.71499999999779
+        },
+        {
+          "action": "E",
+          "probability": 1.366293872706592e-05,
+          "one_step_bootstrap": -2.524688745268855,
+          "return_scaled": -2.341155341102834,
+          "final_dirt": 586.0,
+          "depletions": 0,
+          "battery": 73.7199999999978
+        },
+        {
+          "action": "W",
+          "probability": 0.9343205094337463,
+          "one_step_bootstrap": -2.6288615377035476,
+          "return_scaled": -2.2809915053230414,
+          "final_dirt": 586.0,
+          "depletions": 0,
+          "battery": 73.7199999999978
+        },
+        {
+          "action": "Clean",
+          "probability": 0.001279132324270904,
+          "one_step_bootstrap": -2.6083908443060255,
+          "return_scaled": -2.3320988164908507,
+          "final_dirt": 586.0,
+          "depletions": 0,
+          "battery": 73.71499999999779
+        },
+        {
+          "action": "Charge",
+          "probability": 8.067722228588536e-05,
+          "one_step_bootstrap": -2.639729824027095,
+          "return_scaled": -2.3615988164908495,
+          "final_dirt": 586.0,
+          "depletions": 0,
+          "battery": 73.72499999999779
+        },
+        {
+          "action": "Stay",
+          "probability": 0.0008807183476164937,
+          "one_step_bootstrap": -2.589137780150447,
+          "return_scaled": -2.311098816490851,
+          "final_dirt": 586.0,
+          "depletions": 0,
+          "battery": 73.72449999999779
+        }
+      ],
+      "forced_route_actions": [
+        "S",
+        "Clean"
+      ],
+      "forced_route_then_policy": {
+        "return_scaled": -2.3168878864881437,
+        "final_dirt": 585.0,
+        "depletions": 0,
+        "battery": 73.71499999999779
+      }
+    },
+    {
+      "target": [
+        13,
+        22
+      ],
+      "distance": 1,
+      "step": 652,
+      "pos": [
+        12,
+        22
+      ],
+      "battery": 94.72999999999907,
+      "dirt": 2020.0,
+      "observation": [
+        -0.5510203838348389,
+        -0.1428571492433548,
+        0.894599974155426,
+        -0.20000000298023224,
+        1.0,
+        -0.20000000298023224,
+        0.20000000298023224,
+        -0.20000000298023224,
+        0.20000000298023224,
+        -0.20000000298023224,
+        0.20000000298023224,
+        0.6000000238418579,
+        -0.6666666865348816,
+        0.3333333432674408
+      ],
+      "greedy": "N",
+      "critic": -3.492544651031494,
+      "branches": [
+        {
+          "action": "N",
+          "probability": 0.9915317893028259,
+          "one_step_bootstrap": -3.4188332890972357,
+          "return_scaled": -3.97146357428853,
+          "final_dirt": 880.0,
+          "depletions": 0,
+          "battery": 79.02999999999714
+        },
+        {
+          "action": "S",
+          "probability": 0.007359217386692762,
+          "one_step_bootstrap": -3.405798879812644,
+          "return_scaled": -4.25851249241489,
+          "final_dirt": 881.0,
+          "depletions": 0,
+          "battery": 79.03499999999715
+        },
+        {
+          "action": "E",
+          "probability": 4.991355126549024e-06,
+          "one_step_bootstrap": -3.5246899151310185,
+          "return_scaled": -4.301589353793389,
+          "final_dirt": 892.0,
+          "depletions": 0,
+          "battery": 79.08999999999726
+        },
+        {
+          "action": "W",
+          "probability": 0.000893762509804219,
+          "one_step_bootstrap": -3.5980806731685857,
+          "return_scaled": -4.279973634351564,
+          "final_dirt": 881.0,
+          "depletions": 0,
+          "battery": 79.03499999999715
+        },
+        {
+          "action": "Clean",
+          "probability": 9.220522042596713e-05,
+          "one_step_bootstrap": -3.548385100029395,
+          "return_scaled": -4.026601470395187,
+          "final_dirt": 880.0,
+          "depletions": 0,
+          "battery": 79.02499999999714
+        },
+        {
+          "action": "Charge",
+          "probability": 3.486962668830529e-05,
+          "one_step_bootstrap": -3.5795781854614477,
+          "return_scaled": -4.056101470395185,
+          "final_dirt": 880.0,
+          "depletions": 0,
+          "battery": 79.03499999999714
+        },
+        {
+          "action": "Stay",
+          "probability": 8.316569437738508e-05,
+          "one_step_bootstrap": -3.528993732832358,
+          "return_scaled": -4.005601470395192,
+          "final_dirt": 880.0,
+          "depletions": 0,
+          "battery": 79.03449999999714
+        }
+      ],
+      "forced_route_actions": [
+        "S",
+        "Clean"
+      ],
+      "forced_route_then_policy": {
+        "return_scaled": -4.25851249241489,
+        "final_dirt": 881.0,
+        "depletions": 0,
+        "battery": 79.03499999999715
+      }
+    },
+    {
+      "target": [
+        13,
+        23
+      ],
+      "distance": 1,
+      "step": 650,
+      "pos": [
+        12,
+        23
+      ],
+      "battery": 94.74499999999907,
+      "dirt": 2021.0,
+      "observation": [
+        -0.5510203838348389,
+        -0.10204081982374191,
+        0.8949000239372253,
+        -0.20000000298023224,
+        -0.20000000298023224,
+        0.20000000298023224,
+        0.20000000298023224,
+        0.20000000298023224,
+        1.0,
+        -0.20000000298023224,
+        0.6000000238418579,
+        0.20000000298023224,
+        -0.6666666865348816,
+        0.3333333432674408
+      ],
+      "greedy": "W",
+      "critic": -3.4868757724761963,
+      "branches": [
+        {
+          "action": "N",
+          "probability": 0.0008563871379010379,
+          "one_step_bootstrap": -3.399303305621531,
+          "return_scaled": -4.276187141723003,
+          "final_dirt": 882.0,
+          "depletions": 0,
+          "battery": 79.04999999999715
+        },
+        {
+          "action": "S",
+          "probability": 0.07003851234912872,
+          "one_step_bootstrap": -3.5809587757543584,
+          "return_scaled": -4.274072765539637,
+          "final_dirt": 884.0,
+          "depletions": 0,
+          "battery": 79.05999999999717
+        },
+        {
+          "action": "E",
+          "probability": 0.003129570512101054,
+          "one_step_bootstrap": -3.5169693033651375,
+          "return_scaled": -4.2740384063619565,
+          "final_dirt": 882.0,
+          "depletions": 0,
+          "battery": 79.04999999999715
+        },
+        {
+          "action": "W",
+          "probability": 0.9246838688850403,
+          "one_step_bootstrap": -3.5200783936933537,
+          "return_scaled": -3.990890407841957,
+          "final_dirt": 880.0,
+          "depletions": 0,
+          "battery": 79.03999999999714
+        },
+        {
+          "action": "Clean",
+          "probability": 0.00014523127174470574,
+          "one_step_bootstrap": -3.5427976288274787,
+          "return_scaled": -4.045957900601487,
+          "final_dirt": 880.0,
+          "depletions": 0,
+          "battery": 79.03499999999713
+        },
+        {
+          "action": "Charge",
+          "probability": 2.6287818400305696e-05,
+          "one_step_bootstrap": -3.5739643821195624,
+          "return_scaled": -4.075457900601489,
+          "final_dirt": 880.0,
+          "depletions": 0,
+          "battery": 79.04499999999713
+        },
+        {
+          "action": "Stay",
+          "probability": 0.001120148110203445,
+          "one_step_bootstrap": -3.5233811156229042,
+          "return_scaled": -4.024957900601494,
+          "final_dirt": 880.0,
+          "depletions": 0,
+          "battery": 79.04449999999713
+        }
+      ],
+      "forced_route_actions": [
+        "S",
+        "Clean"
+      ],
+      "forced_route_then_policy": {
+        "return_scaled": -4.274072765539637,
+        "final_dirt": 884.0,
+        "depletions": 0,
+        "battery": 79.05999999999717
+      }
+    },
+    {
+      "target": [
+        15,
+        22
+      ],
+      "distance": 1,
+      "step": 3325,
+      "pos": [
+        15,
+        21
+      ],
+      "battery": 74.30999999999759,
+      "dirt": 609.0,
+      "observation": [
+        -0.4285714328289032,
+        -0.18367347121238708,
+        0.4862000048160553,
+        -0.20000000298023224,
+        -0.20000000298023224,
+        0.20000000298023224,
+        1.0,
+        1.0,
+        -0.20000000298023224,
+        -0.20000000298023224,
+        0.20000000298023224,
+        0.20000000298023224,
+        -0.6666666865348816,
+        0.3333333432674408
+      ],
+      "greedy": "S",
+      "critic": -0.07949851453304291,
+      "branches": [
+        {
+          "action": "N",
+          "probability": 3.321103940834291e-05,
+          "one_step_bootstrap": -0.19342710774048816,
+          "return_scaled": 0.3138623553610727,
+          "final_dirt": 87.0,
+          "depletions": 0,
+          "battery": 61.69999999999887
+        },
+        {
+          "action": "S",
+          "probability": 0.7975308299064636,
+          "one_step_bootstrap": -0.08274078767403614,
+          "return_scaled": 0.34992918331746176,
+          "final_dirt": 87.0,
+          "depletions": 0,
+          "battery": 61.69999999999887
+        },
+        {
+          "action": "E",
+          "probability": 0.0001042725780280307,
+          "one_step_bootstrap": -0.10692193578585636,
+          "return_scaled": 0.3858632984922537,
+          "final_dirt": 85.0,
+          "depletions": 0,
+          "battery": 61.68999999999884
+        },
+        {
+          "action": "W",
+          "probability": 0.19714845716953278,
+          "one_step_bootstrap": -0.1117739291082288,
+          "return_scaled": -1.7556836119706671,
+          "final_dirt": 503.0,
+          "depletions": 0,
+          "battery": 63.780000000005685
+        },
+        {
+          "action": "Clean",
+          "probability": 0.0029253980610519648,
+          "one_step_bootstrap": -0.11520943832501424,
+          "return_scaled": 0.3109005728130058,
+          "final_dirt": 87.0,
+          "depletions": 0,
+          "battery": 61.694999999998856
+        },
+        {
+          "action": "Charge",
+          "probability": 6.814762309659272e-05,
+          "one_step_bootstrap": -0.14588009172781954,
+          "return_scaled": 0.28140057281300546,
+          "final_dirt": 87.0,
+          "depletions": 0,
+          "battery": 61.704999999998876
+        },
+        {
+          "action": "Stay",
+          "probability": 0.0021896695252507925,
+          "one_step_bootstrap": -0.09532131886586201,
+          "return_scaled": 0.3319005728130059,
+          "final_dirt": 87.0,
+          "depletions": 0,
+          "battery": 61.70449999999887
+        }
+      ],
+      "forced_route_actions": [
+        "E",
+        "Clean"
+      ],
+      "forced_route_then_policy": {
+        "return_scaled": 0.3858632984922537,
+        "final_dirt": 85.0,
+        "depletions": 0,
+        "battery": 61.68999999999884
+      }
+    },
+    {
+      "target": [
+        15,
+        23
+      ],
+      "distance": 1,
+      "step": 1947,
+      "pos": [
+        15,
+        24
+      ],
+      "battery": 84.45499999999761,
+      "dirt": 1260.0,
+      "observation": [
+        -0.4285714328289032,
+        -0.06122449040412903,
+        0.6891000270843506,
+        -0.20000000298023224,
+        -0.20000000298023224,
+        -0.20000000298023224,
+        1.0,
+        0.6000000238418579,
+        -0.20000000298023224,
+        -0.20000000298023224,
+        -0.20000000298023224,
+        -0.20000000298023224,
+        -0.6666666865348816,
+        0.3333333432674408
+      ],
+      "greedy": "S",
+      "critic": -1.622683048248291,
+      "branches": [
+        {
+          "action": "N",
+          "probability": 0.0001335491833742708,
+          "one_step_bootstrap": -1.6406733982506425,
+          "return_scaled": -0.3107724386129885,
+          "final_dirt": 563.0,
+          "depletions": 0,
+          "battery": 70.96999999999997
+        },
+        {
+          "action": "S",
+          "probability": 0.9871314764022827,
+          "one_step_bootstrap": -1.5912759642544418,
+          "return_scaled": -0.4916279278005957,
+          "final_dirt": 362.0,
+          "depletions": 0,
+          "battery": 69.96499999999803
+        },
+        {
+          "action": "E",
+          "probability": 3.626281113611185e-06,
+          "one_step_bootstrap": -1.6615291647854478,
+          "return_scaled": -0.5540182535761227,
+          "final_dirt": 363.0,
+          "depletions": 0,
+          "battery": 69.96999999999804
+        },
+        {
+          "action": "W",
+          "probability": 0.01164803933352232,
+          "one_step_bootstrap": -1.6342213122788103,
+          "return_scaled": -0.24593394965035723,
+          "final_dirt": 563.0,
+          "depletions": 0,
+          "battery": 70.96999999999997
+        },
+        {
+          "action": "Clean",
+          "probability": 0.0006662612431682646,
+          "one_step_bootstrap": -1.6675590421620041,
+          "return_scaled": -0.5438523632203449,
+          "final_dirt": 363.0,
+          "depletions": 0,
+          "battery": 69.96499999999803
+        },
+        {
+          "action": "Charge",
+          "probability": 2.9303420888027176e-05,
+          "one_step_bootstrap": -1.6987504670086535,
+          "return_scaled": -0.573352363220345,
+          "final_dirt": 363.0,
+          "depletions": 0,
+          "battery": 69.97499999999803
+        },
+        {
+          "action": "Stay",
+          "probability": 0.00038757931906729937,
+          "one_step_bootstrap": -1.6481656585398348,
+          "return_scaled": -0.5228523632203451,
+          "final_dirt": 363.0,
+          "depletions": 0,
+          "battery": 69.97449999999803
+        }
+      ],
+      "forced_route_actions": [
+        "W",
+        "Clean",
+        "Clean"
+      ],
+      "forced_route_then_policy": {
+        "return_scaled": -0.24593394965035723,
+        "final_dirt": 563.0,
+        "depletions": 0,
+        "battery": 70.96999999999997
+      }
+    },
+    {
+      "target": [
+        16,
+        19
+      ],
+      "distance": 1,
+      "step": 2089,
+      "pos": [
+        17,
+        19
+      ],
+      "battery": 83.3499999999975,
+      "dirt": 1181.0,
+      "observation": [
+        -0.3469387888908386,
+        -0.26530611515045166,
+        0.6669999957084656,
+        -0.20000000298023224,
+        0.20000000298023224,
+        -0.20000000298023224,
+        -0.20000000298023224,
+        0.6000000238418579,
+        1.0,
+        0.20000000298023224,
+        -0.20000000298023224,
+        0.20000000298023224,
+        -0.6666666865348816,
+        0.3333333432674408
+      ],
+      "greedy": "W",
+      "critic": -1.4033563137054443,
+      "branches": [
+        {
+          "action": "N",
+          "probability": 0.03716915473341942,
+          "one_step_bootstrap": -1.4095841352059286,
+          "return_scaled": -0.02244956313604168,
+          "final_dirt": 563.0,
+          "depletions": 0,
+          "battery": 70.26000000000062
+        },
+        {
+          "action": "S",
+          "probability": 5.472094926517457e-05,
+          "one_step_bootstrap": -1.2732295534922522,
+          "return_scaled": -0.48495394291246474,
+          "final_dirt": 369.0,
+          "depletions": 0,
+          "battery": 69.28999999999874
+        },
+        {
+          "action": "E",
+          "probability": 0.00013515939645003527,
+          "one_step_bootstrap": -1.5217425642325322,
+          "return_scaled": -0.07807642171676026,
+          "final_dirt": 312.0,
+          "depletions": 0,
+          "battery": 69.00499999999819
+        },
+        {
+          "action": "W",
+          "probability": 0.9621299505233765,
+          "one_step_bootstrap": -1.4567909012152593,
+          "return_scaled": -0.015418059745319944,
+          "final_dirt": 301.0,
+          "depletions": 0,
+          "battery": 68.94999999999808
+        },
+        {
+          "action": "Clean",
+          "probability": 8.706828521098942e-05,
+          "one_step_bootstrap": -1.4471526808573645,
+          "return_scaled": -0.06790971016614458,
+          "final_dirt": 301.0,
+          "depletions": 0,
+          "battery": 68.94499999999807
+        },
+        {
+          "action": "Charge",
+          "probability": 1.9193294065189548e-05,
+          "one_step_bootstrap": -1.4784086313082618,
+          "return_scaled": -0.09740971016614455,
+          "final_dirt": 301.0,
+          "depletions": 0,
+          "battery": 68.95499999999808
+        },
+        {
+          "action": "Stay",
+          "probability": 0.00040470881504006684,
+          "one_step_bootstrap": -1.4278206202818793,
+          "return_scaled": -0.04690971016614441,
+          "final_dirt": 301.0,
+          "depletions": 0,
+          "battery": 68.95449999999808
+        }
+      ],
+      "forced_route_actions": [
+        "N",
+        "Clean"
+      ],
+      "forced_route_then_policy": {
+        "return_scaled": -0.02244956313604168,
+        "final_dirt": 563.0,
+        "depletions": 0,
+        "battery": 70.26000000000062
+      }
+    },
+    {
+      "target": [
+        16,
+        22
+      ],
+      "distance": 1,
+      "step": 3329,
+      "pos": [
+        16,
+        21
+      ],
+      "battery": 74.27499999999758,
+      "dirt": 606.0,
+      "observation": [
+        -0.3877550959587097,
+        -0.18367347121238708,
+        0.4855000078678131,
+        -0.20000000298023224,
+        -0.20000000298023224,
+        0.20000000298023224,
+        -0.20000000298023224,
+        0.20000000298023224,
+        1.0,
+        0.20000000298023224,
+        -0.20000000298023224,
+        -0.20000000298023224,
+        -0.6666666865348816,
+        0.3333333432674408
+      ],
+      "greedy": "W",
+      "critic": -0.1175461858510971,
+      "branches": [
+        {
+          "action": "N",
+          "probability": 0.015550326555967331,
+          "one_step_bootstrap": -0.1147105458714026,
+          "return_scaled": 0.5788635374461024,
+          "final_dirt": 87.0,
+          "depletions": 0,
+          "battery": 61.67999999999882
+        },
+        {
+          "action": "S",
+          "probability": 7.852400449337438e-05,
+          "one_step_bootstrap": -0.332871954847123,
+          "return_scaled": 0.2392080359745219,
+          "final_dirt": 87.0,
+          "depletions": 0,
+          "battery": 61.67999999999886
+        },
+        {
+          "action": "E",
+          "probability": 0.024998890236020088,
+          "one_step_bootstrap": -0.2509073126651305,
+          "return_scaled": 0.6419140826182829,
+          "final_dirt": 83.0,
+          "depletions": 0,
+          "battery": 61.65999999999883
+        },
+        {
+          "action": "W",
+          "probability": 0.9572603106498718,
+          "one_step_bootstrap": -0.17515704068913637,
+          "return_scaled": 0.27436108822081356,
+          "final_dirt": 87.0,
+          "depletions": 0,
+          "battery": 61.67999999999886
+        },
+        {
+          "action": "Clean",
+          "probability": 0.0002795362670440227,
+          "one_step_bootstrap": -0.15302131389155565,
+          "return_scaled": 0.23579051065374995,
+          "final_dirt": 87.0,
+          "depletions": 0,
+          "battery": 61.674999999998846
+        },
+        {
+          "action": "Charge",
+          "probability": 3.7250782042974606e-05,
+          "one_step_bootstrap": -0.1836573322273749,
+          "return_scaled": 0.20629051065374993,
+          "final_dirt": 87.0,
+          "depletions": 0,
+          "battery": 61.684999999998865
+        },
+        {
+          "action": "Stay",
+          "probability": 0.00179510866291821,
+          "one_step_bootstrap": -0.13310039787068545,
+          "return_scaled": 0.2567905106537497,
+          "final_dirt": 87.0,
+          "depletions": 0,
+          "battery": 61.68449999999886
+        }
+      ],
+      "forced_route_actions": [
+        "E",
+        "Clean"
+      ],
+      "forced_route_then_policy": {
+        "return_scaled": 0.6419140826182829,
+        "final_dirt": 83.0,
+        "depletions": 0,
+        "battery": 61.65999999999883
+      }
+    },
+    {
+      "target": [
+        29,
+        20
+      ],
+      "distance": 1,
+      "step": 2211,
+      "pos": [
+        28,
+        20
+      ],
+      "battery": 82.3499999999973,
+      "dirt": 1103.0,
+      "observation": [
+        0.10204081982374191,
+        -0.22448979318141937,
+        0.6470000147819519,
+        -0.20000000298023224,
+        -0.20000000298023224,
+        0.20000000298023224,
+        0.20000000298023224,
+        -0.20000000298023224,
+        -0.20000000298023224,
+        0.20000000298023224,
+        0.20000000298023224,
+        -0.20000000298023224,
+        -0.6666666865348816,
+        0.6666666865348816
+      ],
+      "greedy": "E",
+      "critic": -1.3129124641418457,
+      "branches": [
+        {
+          "action": "N",
+          "probability": 0.0006669665453955531,
+          "one_step_bootstrap": -1.3499784692461942,
+          "return_scaled": -0.09599249704868737,
+          "final_dirt": 233.0,
+          "depletions": 0,
+          "battery": 67.99999999999798
+        },
+        {
+          "action": "S",
+          "probability": 0.28355610370635986,
+          "one_step_bootstrap": -1.2808996584351515,
+          "return_scaled": -0.3192868787980713,
+          "final_dirt": 236.0,
+          "depletions": 0,
+          "battery": 68.01499999999801
+        },
+        {
+          "action": "E",
+          "probability": 0.713891327381134,
+          "one_step_bootstrap": -1.30225668453531,
+          "return_scaled": -0.17951001434133942,
+          "final_dirt": 237.0,
+          "depletions": 0,
+          "battery": 68.01999999999802
+        },
+        {
+          "action": "W",
+          "probability": 0.00036290884600020945,
+          "one_step_bootstrap": -1.269487641089723,
+          "return_scaled": -0.37672516985815957,
+          "final_dirt": 272.0,
+          "depletions": 0,
+          "battery": 68.19499999999836
+        },
+        {
+          "action": "Clean",
+          "probability": 0.00018857022223528475,
+          "one_step_bootstrap": -1.3552736561949703,
+          "return_scaled": -0.2290984484278833,
+          "final_dirt": 238.0,
+          "depletions": 0,
+          "battery": 68.01999999999802
+        },
+        {
+          "action": "Charge",
+          "probability": 2.1704659957322292e-05,
+          "one_step_bootstrap": -1.3863319969828578,
+          "return_scaled": -0.2585984484278837,
+          "final_dirt": 238.0,
+          "depletions": 0,
+          "battery": 68.02999999999803
+        },
+        {
+          "action": "Stay",
+          "probability": 0.0013124486431479454,
+          "one_step_bootstrap": -1.3357539494688961,
+          "return_scaled": -0.2080984484278831,
+          "final_dirt": 238.0,
+          "depletions": 0,
+          "battery": 68.02949999999802
+        }
+      ],
+      "forced_route_actions": [
+        "S",
+        "Clean"
+      ],
+      "forced_route_then_policy": {
+        "return_scaled": -0.3192868787980713,
+        "final_dirt": 236.0,
+        "depletions": 0,
+        "battery": 68.01499999999801
+      }
+    }
+  ]
+}

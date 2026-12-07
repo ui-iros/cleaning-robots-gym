@@ -1,0 +1,779 @@
+{
+  "protocol": "Frozen argmax last models; 20k-step coverage; 1000-step return probes; scripted starts are out-of-distribution diagnostics. Zero energy holds battery at 100, so also changes battery observations. Relocation is never counted as successful return.",
+  "coverage": [
+    {
+      "model": "creditlong",
+      "mode": "normal",
+      "points": [
+        {
+          "step": 6000,
+          "dirt": 60.0,
+          "depletions": 0,
+          "visited": 2010,
+          "battery": 16.36999999999962
+        },
+        {
+          "step": 10000,
+          "dirt": 53.0,
+          "depletions": 2371,
+          "visited": 2116,
+          "battery": 0.0
+        },
+        {
+          "step": 20000,
+          "dirt": 53.0,
+          "depletions": 12371,
+          "visited": 2116,
+          "battery": 0.0
+        }
+      ],
+      "actions": {
+        "E": 13597,
+        "Clean": 2370,
+        "S": 1440,
+        "N": 1395,
+        "W": 1198
+      },
+      "first_full_clean": null,
+      "last_clean": 6774,
+      "top_positions": [
+        [
+          [
+            1,
+            1
+          ],
+          12371
+        ],
+        [
+          [
+            19,
+            29
+          ],
+          28
+        ],
+        [
+          [
+            20,
+            29
+          ],
+          27
+        ],
+        [
+          [
+            23,
+            29
+          ],
+          27
+        ]
+      ]
+    },
+    {
+      "model": "creditlong",
+      "mode": "zero_energy",
+      "points": [
+        {
+          "step": 6000,
+          "dirt": 791.0,
+          "depletions": 0,
+          "visited": 1129,
+          "battery": 100.0
+        },
+        {
+          "step": 10000,
+          "dirt": 791.0,
+          "depletions": 0,
+          "visited": 1129,
+          "battery": 100.0
+        },
+        {
+          "step": 20000,
+          "dirt": 791.0,
+          "depletions": 0,
+          "visited": 1129,
+          "battery": 100.0
+        }
+      ],
+      "actions": {
+        "E": 8850,
+        "Clean": 1632,
+        "S": 353,
+        "N": 315,
+        "W": 8850
+      },
+      "first_full_clean": null,
+      "last_clean": 2959,
+      "top_positions": [
+        [
+          [
+            39,
+            1
+          ],
+          8523
+        ],
+        [
+          [
+            39,
+            2
+          ],
+          8523
+        ],
+        [
+          [
+            26,
+            17
+          ],
+          7
+        ],
+        [
+          [
+            25,
+            17
+          ],
+          7
+        ]
+      ]
+    }
+  ],
+  "returns": [
+    {
+      "model": "creditlong",
+      "dirt_mode": "original",
+      "start_pos": [
+        2,
+        7
+      ],
+      "start_battery": 1.07,
+      "shortest_path_steps": 7,
+      "minimum_energy": 0.07,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": true,
+      "steps": 68,
+      "actions": {
+        "Clean": 40,
+        "N": 1,
+        "E": 24,
+        "S": 3
+      },
+      "final_pos": [
+        1,
+        1
+      ]
+    },
+    {
+      "model": "creditlong",
+      "dirt_mode": "original",
+      "start_pos": [
+        2,
+        7
+      ],
+      "start_battery": 5.07,
+      "shortest_path_steps": 7,
+      "minimum_energy": 0.07,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": true,
+      "steps": 318,
+      "actions": {
+        "Clean": 190,
+        "N": 9,
+        "E": 57,
+        "S": 47,
+        "W": 15
+      },
+      "final_pos": [
+        1,
+        1
+      ]
+    },
+    {
+      "model": "creditlong",
+      "dirt_mode": "original",
+      "start_pos": [
+        2,
+        7
+      ],
+      "start_battery": 20.07,
+      "shortest_path_steps": 7,
+      "minimum_energy": 0.07,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": false,
+      "steps": 1000,
+      "actions": {
+        "Clean": 615,
+        "N": 84,
+        "E": 110,
+        "S": 107,
+        "W": 84
+      },
+      "final_pos": [
+        25,
+        33
+      ]
+    },
+    {
+      "model": "creditlong",
+      "dirt_mode": "original",
+      "start_pos": [
+        10,
+        10
+      ],
+      "start_battery": 1.18,
+      "shortest_path_steps": 18,
+      "minimum_energy": 0.18,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": true,
+      "steps": 74,
+      "actions": {
+        "Clean": 44,
+        "N": 9,
+        "E": 20,
+        "S": 1
+      },
+      "final_pos": [
+        1,
+        1
+      ]
+    },
+    {
+      "model": "creditlong",
+      "dirt_mode": "original",
+      "start_pos": [
+        10,
+        10
+      ],
+      "start_battery": 5.18,
+      "shortest_path_steps": 18,
+      "minimum_energy": 0.18,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": true,
+      "steps": 324,
+      "actions": {
+        "Clean": 195,
+        "N": 17,
+        "E": 54,
+        "S": 43,
+        "W": 15
+      },
+      "final_pos": [
+        1,
+        1
+      ]
+    },
+    {
+      "model": "creditlong",
+      "dirt_mode": "original",
+      "start_pos": [
+        10,
+        10
+      ],
+      "start_battery": 20.18,
+      "shortest_path_steps": 18,
+      "minimum_energy": 0.18,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": false,
+      "steps": 1000,
+      "actions": {
+        "Clean": 611,
+        "E": 108,
+        "N": 88,
+        "W": 86,
+        "S": 107
+      },
+      "final_pos": [
+        29,
+        32
+      ]
+    },
+    {
+      "model": "creditlong",
+      "dirt_mode": "original",
+      "start_pos": [
+        25,
+        25
+      ],
+      "start_battery": 1.48,
+      "shortest_path_steps": 48,
+      "minimum_energy": 0.48,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": true,
+      "steps": 91,
+      "actions": {
+        "Clean": 57,
+        "N": 13,
+        "W": 2,
+        "E": 16,
+        "S": 3
+      },
+      "final_pos": [
+        1,
+        1
+      ]
+    },
+    {
+      "model": "creditlong",
+      "dirt_mode": "original",
+      "start_pos": [
+        25,
+        25
+      ],
+      "start_battery": 5.48,
+      "shortest_path_steps": 48,
+      "minimum_energy": 0.48,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": true,
+      "steps": 343,
+      "actions": {
+        "Clean": 206,
+        "N": 25,
+        "W": 26,
+        "E": 39,
+        "S": 47
+      },
+      "final_pos": [
+        1,
+        1
+      ]
+    },
+    {
+      "model": "creditlong",
+      "dirt_mode": "original",
+      "start_pos": [
+        25,
+        25
+      ],
+      "start_battery": 20.48,
+      "shortest_path_steps": 48,
+      "minimum_energy": 0.48,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": false,
+      "steps": 1000,
+      "actions": {
+        "Clean": 617,
+        "S": 103,
+        "N": 109,
+        "E": 85,
+        "W": 86
+      },
+      "final_pos": [
+        19,
+        24
+      ]
+    },
+    {
+      "model": "creditlong",
+      "dirt_mode": "original",
+      "start_pos": [
+        48,
+        48
+      ],
+      "start_battery": 1.94,
+      "shortest_path_steps": 94,
+      "minimum_energy": 0.9400000000000001,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": true,
+      "steps": 119,
+      "actions": {
+        "Clean": 76,
+        "S": 5,
+        "W": 21,
+        "N": 13,
+        "E": 4
+      },
+      "final_pos": [
+        1,
+        1
+      ]
+    },
+    {
+      "model": "creditlong",
+      "dirt_mode": "original",
+      "start_pos": [
+        48,
+        48
+      ],
+      "start_battery": 5.94,
+      "shortest_path_steps": 94,
+      "minimum_energy": 0.9400000000000001,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": true,
+      "steps": 363,
+      "actions": {
+        "Clean": 233,
+        "S": 24,
+        "W": 49,
+        "N": 45,
+        "E": 12
+      },
+      "final_pos": [
+        1,
+        1
+      ]
+    },
+    {
+      "model": "creditlong",
+      "dirt_mode": "original",
+      "start_pos": [
+        48,
+        48
+      ],
+      "start_battery": 20.94,
+      "shortest_path_steps": 94,
+      "minimum_energy": 0.9400000000000001,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": false,
+      "steps": 1000,
+      "actions": {
+        "Clean": 613,
+        "S": 99,
+        "W": 92,
+        "N": 103,
+        "E": 93
+      },
+      "final_pos": [
+        44,
+        49
+      ]
+    },
+    {
+      "model": "creditlong",
+      "dirt_mode": "clean",
+      "start_pos": [
+        2,
+        7
+      ],
+      "start_battery": 1.07,
+      "shortest_path_steps": 7,
+      "minimum_energy": 0.07,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": true,
+      "steps": 107,
+      "actions": {
+        "N": 1,
+        "E": 41,
+        "S": 45,
+        "W": 20
+      },
+      "final_pos": [
+        1,
+        1
+      ]
+    },
+    {
+      "model": "creditlong",
+      "dirt_mode": "clean",
+      "start_pos": [
+        2,
+        7
+      ],
+      "start_battery": 5.07,
+      "shortest_path_steps": 7,
+      "minimum_energy": 0.07,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": true,
+      "steps": 508,
+      "actions": {
+        "N": 133,
+        "E": 124,
+        "S": 133,
+        "W": 118
+      },
+      "final_pos": [
+        1,
+        1
+      ]
+    },
+    {
+      "model": "creditlong",
+      "dirt_mode": "clean",
+      "start_pos": [
+        2,
+        7
+      ],
+      "start_battery": 20.07,
+      "shortest_path_steps": 7,
+      "minimum_energy": 0.07,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": false,
+      "steps": 1000,
+      "actions": {
+        "N": 251,
+        "E": 264,
+        "S": 251,
+        "W": 234
+      },
+      "final_pos": [
+        2,
+        37
+      ]
+    },
+    {
+      "model": "creditlong",
+      "dirt_mode": "clean",
+      "start_pos": [
+        10,
+        10
+      ],
+      "start_battery": 1.18,
+      "shortest_path_steps": 18,
+      "minimum_energy": 0.18,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": true,
+      "steps": 118,
+      "actions": {
+        "N": 8,
+        "E": 38,
+        "S": 44,
+        "W": 28
+      },
+      "final_pos": [
+        1,
+        1
+      ]
+    },
+    {
+      "model": "creditlong",
+      "dirt_mode": "clean",
+      "start_pos": [
+        10,
+        10
+      ],
+      "start_battery": 5.18,
+      "shortest_path_steps": 18,
+      "minimum_energy": 0.18,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": true,
+      "steps": 519,
+      "actions": {
+        "N": 138,
+        "E": 136,
+        "S": 130,
+        "W": 115
+      },
+      "final_pos": [
+        1,
+        1
+      ]
+    },
+    {
+      "model": "creditlong",
+      "dirt_mode": "clean",
+      "start_pos": [
+        10,
+        10
+      ],
+      "start_battery": 20.18,
+      "shortest_path_steps": 18,
+      "minimum_energy": 0.18,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": false,
+      "steps": 1000,
+      "actions": {
+        "N": 254,
+        "E": 267,
+        "S": 249,
+        "W": 230
+      },
+      "final_pos": [
+        5,
+        47
+      ]
+    },
+    {
+      "model": "creditlong",
+      "dirt_mode": "clean",
+      "start_pos": [
+        25,
+        25
+      ],
+      "start_battery": 1.48,
+      "shortest_path_steps": 48,
+      "minimum_energy": 0.48,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": true,
+      "steps": 148,
+      "actions": {
+        "N": 44,
+        "E": 42,
+        "S": 39,
+        "W": 23
+      },
+      "final_pos": [
+        1,
+        1
+      ]
+    },
+    {
+      "model": "creditlong",
+      "dirt_mode": "clean",
+      "start_pos": [
+        25,
+        25
+      ],
+      "start_battery": 5.48,
+      "shortest_path_steps": 48,
+      "minimum_energy": 0.48,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": true,
+      "steps": 549,
+      "actions": {
+        "N": 161,
+        "E": 128,
+        "S": 138,
+        "W": 122
+      },
+      "final_pos": [
+        1,
+        1
+      ]
+    },
+    {
+      "model": "creditlong",
+      "dirt_mode": "clean",
+      "start_pos": [
+        25,
+        25
+      ],
+      "start_battery": 20.48,
+      "shortest_path_steps": 48,
+      "minimum_energy": 0.48,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": false,
+      "steps": 1000,
+      "actions": {
+        "N": 266,
+        "E": 246,
+        "S": 264,
+        "W": 224
+      },
+      "final_pos": [
+        23,
+        47
+      ]
+    },
+    {
+      "model": "creditlong",
+      "dirt_mode": "clean",
+      "start_pos": [
+        48,
+        48
+      ],
+      "start_battery": 1.94,
+      "shortest_path_steps": 94,
+      "minimum_energy": 0.9400000000000001,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": true,
+      "steps": 194,
+      "actions": {
+        "W": 60,
+        "N": 47,
+        "E": 42,
+        "S": 45
+      },
+      "final_pos": [
+        1,
+        1
+      ]
+    },
+    {
+      "model": "creditlong",
+      "dirt_mode": "clean",
+      "start_pos": [
+        48,
+        48
+      ],
+      "start_battery": 5.94,
+      "shortest_path_steps": 94,
+      "minimum_energy": 0.9400000000000001,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": true,
+      "steps": 595,
+      "actions": {
+        "W": 161,
+        "N": 178,
+        "E": 124,
+        "S": 132
+      },
+      "final_pos": [
+        1,
+        1
+      ]
+    },
+    {
+      "model": "creditlong",
+      "dirt_mode": "clean",
+      "start_pos": [
+        48,
+        48
+      ],
+      "start_battery": 20.94,
+      "shortest_path_steps": 94,
+      "minimum_energy": 0.9400000000000001,
+      "arrived_step": null,
+      "charged": false,
+      "depleted": false,
+      "steps": 1000,
+      "actions": {
+        "W": 270,
+        "N": 249,
+        "E": 235,
+        "S": 246
+      },
+      "final_pos": [
+        45,
+        13
+      ]
+    }
+  ],
+  "dock_controls": [
+    {
+      "model": "creditlong",
+      "battery": 0.0,
+      "action": "E",
+      "charge_probability": 0.00156031409278512,
+      "battery_after": 0.0
+    },
+    {
+      "model": "creditlong",
+      "battery": 2.0,
+      "action": "E",
+      "charge_probability": 0.0015038459096103907,
+      "battery_after": 1.99
+    },
+    {
+      "model": "creditlong",
+      "battery": 5.0,
+      "action": "E",
+      "charge_probability": 0.001424053218215704,
+      "battery_after": 4.99
+    },
+    {
+      "model": "creditlong",
+      "battery": 20.0,
+      "action": "E",
+      "charge_probability": 0.0011008663568645716,
+      "battery_after": 19.99
+    }
+  ]
+}

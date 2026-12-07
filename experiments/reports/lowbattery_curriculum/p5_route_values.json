@@ -1,0 +1,1695 @@
+{
+  "summary": {
+    "route_steps": 73,
+    "mismatches": 49,
+    "low_probability_steps": 15,
+    "initial_critic": -1.0058085918426514,
+    "oracle_return": 0.4317060885035023,
+    "sampled_return_mean": -0.03793712711419951,
+    "sampled_return_std": 0.06061701034205426,
+    "sampled_final_dirt_mean": 7.35,
+    "sampled_final_dirt_min": 3.0,
+    "sampled_zero_count": 0,
+    "first_steps": [
+      {
+        "step": 1,
+        "pos": [
+          2,
+          7
+        ],
+        "battery": 8.314999999986048,
+        "dirt": 11.0,
+        "oracle": "N",
+        "greedy": "Stay",
+        "oracle_probability": 0.06490758061408997,
+        "oracle_rank": 4,
+        "value_scaled": -1.0058085918426514,
+        "reward_scaled": -0.0003440390269981288,
+        "td_scaled": -0.08454560381581655,
+        "oracle_return_scaled": 0.4317060885035023
+      },
+      {
+        "step": 2,
+        "pos": [
+          1,
+          7
+        ],
+        "battery": 8.309999999986047,
+        "dirt": 11.0,
+        "oracle": "W",
+        "greedy": "S",
+        "oracle_probability": 0.46229422092437744,
+        "oracle_rank": 2,
+        "value_scaled": -1.0954875946044922,
+        "reward_scaled": -0.0003440390269981288,
+        "td_scaled": 0.00897824722120899,
+        "oracle_return_scaled": 0.4342212336989954
+      },
+      {
+        "step": 3,
+        "pos": [
+          1,
+          6
+        ],
+        "battery": 8.304999999986046,
+        "dirt": 11.0,
+        "oracle": "W",
+        "greedy": "S",
+        "oracle_probability": 0.45194679498672485,
+        "oracle_rank": 2,
+        "value_scaled": -1.0916234254837036,
+        "reward_scaled": -0.0003440390269981288,
+        "td_scaled": -0.01776606065442432,
+        "oracle_return_scaled": 0.4367490178150689
+      },
+      {
+        "step": 4,
+        "pos": [
+          1,
+          5
+        ],
+        "battery": 8.299999999986046,
+        "dirt": 11.0,
+        "oracle": "W",
+        "greedy": "W",
+        "oracle_probability": 0.8313559889793396,
+        "oracle_rank": 1,
+        "value_scaled": -1.1146185398101807,
+        "reward_scaled": -0.0003440390269981288,
+        "td_scaled": 0.12618686544487612,
+        "oracle_return_scaled": 0.4392895043638865
+      },
+      {
+        "step": 5,
+        "pos": [
+          1,
+          4
+        ],
+        "battery": 8.294999999986045,
+        "dirt": 11.0,
+        "oracle": "Clean",
+        "greedy": "Clean",
+        "oracle_probability": 0.6430623531341553,
+        "oracle_rank": 1,
+        "value_scaled": -0.9930528998374939,
+        "reward_scaled": 0.048732691793638074,
+        "td_scaled": -0.029178836555284526,
+        "oracle_return_scaled": 0.44184275717676846
+      },
+      {
+        "step": 6,
+        "pos": [
+          1,
+          4
+        ],
+        "battery": 8.284999999986045,
+        "dirt": 10.0,
+        "oracle": "W",
+        "greedy": "W",
+        "oracle_probability": 0.9966360330581665,
+        "oracle_rank": 1,
+        "value_scaled": -1.0763461589813232,
+        "reward_scaled": -0.0003173082063619353,
+        "td_scaled": 0.12284209470053276,
+        "oracle_return_scaled": 0.3950854928473672
+      },
+      {
+        "step": 7,
+        "pos": [
+          1,
+          3
+        ],
+        "battery": 8.279999999986044,
+        "dirt": 10.0,
+        "oracle": "Clean",
+        "greedy": "Clean",
+        "oracle_probability": 0.9893863201141357,
+        "oracle_rank": 1,
+        "value_scaled": -0.9579766392707825,
+        "reward_scaled": 0.04875942261427427,
+        "td_scaled": -0.02398336736947515,
+        "oracle_return_scaled": 0.3973897498027429
+      },
+      {
+        "step": 8,
+        "pos": [
+          1,
+          3
+        ],
+        "battery": 8.269999999986045,
+        "dirt": 9.0,
+        "oracle": "S",
+        "greedy": "W",
+        "oracle_probability": 0.21542896330356598,
+        "oracle_rank": 2,
+        "value_scaled": -1.0358989238739014,
+        "reward_scaled": -0.0002905773857257418,
+        "td_scaled": 0.067000089611707,
+        "oracle_return_scaled": 0.35038223838037047
+      }
+    ]
+  },
+  "route": [
+    {
+      "step": 1,
+      "pos": [
+        2,
+        7
+      ],
+      "battery": 8.314999999986048,
+      "dirt": 11.0,
+      "oracle": "N",
+      "greedy": "Stay",
+      "oracle_probability": 0.06490758061408997,
+      "oracle_rank": 4,
+      "value_scaled": -1.0058085918426514,
+      "reward_scaled": -0.0003440390269981288,
+      "td_scaled": -0.08454560381581655,
+      "oracle_return_scaled": 0.4317060885035023
+    },
+    {
+      "step": 2,
+      "pos": [
+        1,
+        7
+      ],
+      "battery": 8.309999999986047,
+      "dirt": 11.0,
+      "oracle": "W",
+      "greedy": "S",
+      "oracle_probability": 0.46229422092437744,
+      "oracle_rank": 2,
+      "value_scaled": -1.0954875946044922,
+      "reward_scaled": -0.0003440390269981288,
+      "td_scaled": 0.00897824722120899,
+      "oracle_return_scaled": 0.4342212336989954
+    },
+    {
+      "step": 3,
+      "pos": [
+        1,
+        6
+      ],
+      "battery": 8.304999999986046,
+      "dirt": 11.0,
+      "oracle": "W",
+      "greedy": "S",
+      "oracle_probability": 0.45194679498672485,
+      "oracle_rank": 2,
+      "value_scaled": -1.0916234254837036,
+      "reward_scaled": -0.0003440390269981288,
+      "td_scaled": -0.01776606065442432,
+      "oracle_return_scaled": 0.4367490178150689
+    },
+    {
+      "step": 4,
+      "pos": [
+        1,
+        5
+      ],
+      "battery": 8.299999999986046,
+      "dirt": 11.0,
+      "oracle": "W",
+      "greedy": "W",
+      "oracle_probability": 0.8313559889793396,
+      "oracle_rank": 1,
+      "value_scaled": -1.1146185398101807,
+      "reward_scaled": -0.0003440390269981288,
+      "td_scaled": 0.12618686544487612,
+      "oracle_return_scaled": 0.4392895043638865
+    },
+    {
+      "step": 5,
+      "pos": [
+        1,
+        4
+      ],
+      "battery": 8.294999999986045,
+      "dirt": 11.0,
+      "oracle": "Clean",
+      "greedy": "Clean",
+      "oracle_probability": 0.6430623531341553,
+      "oracle_rank": 1,
+      "value_scaled": -0.9930528998374939,
+      "reward_scaled": 0.048732691793638074,
+      "td_scaled": -0.029178836555284526,
+      "oracle_return_scaled": 0.44184275717676846
+    },
+    {
+      "step": 6,
+      "pos": [
+        1,
+        4
+      ],
+      "battery": 8.284999999986045,
+      "dirt": 10.0,
+      "oracle": "W",
+      "greedy": "W",
+      "oracle_probability": 0.9966360330581665,
+      "oracle_rank": 1,
+      "value_scaled": -1.0763461589813232,
+      "reward_scaled": -0.0003173082063619353,
+      "td_scaled": 0.12284209470053276,
+      "oracle_return_scaled": 0.3950854928473672
+    },
+    {
+      "step": 7,
+      "pos": [
+        1,
+        3
+      ],
+      "battery": 8.279999999986044,
+      "dirt": 10.0,
+      "oracle": "Clean",
+      "greedy": "Clean",
+      "oracle_probability": 0.9893863201141357,
+      "oracle_rank": 1,
+      "value_scaled": -0.9579766392707825,
+      "reward_scaled": 0.04875942261427427,
+      "td_scaled": -0.02398336736947515,
+      "oracle_return_scaled": 0.3973897498027429
+    },
+    {
+      "step": 8,
+      "pos": [
+        1,
+        3
+      ],
+      "battery": 8.269999999986045,
+      "dirt": 9.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.21542896330356598,
+      "oracle_rank": 2,
+      "value_scaled": -1.0358989238739014,
+      "reward_scaled": -0.0002905773857257418,
+      "td_scaled": 0.067000089611707,
+      "oracle_return_scaled": 0.35038223838037047
+    },
+    {
+      "step": 9,
+      "pos": [
+        2,
+        3
+      ],
+      "battery": 8.264999999986044,
+      "dirt": 9.0,
+      "oracle": "S",
+      "greedy": "S",
+      "oracle_probability": 0.6295583248138428,
+      "oracle_rank": 1,
+      "value_scaled": -0.9734756350517273,
+      "reward_scaled": -0.0002905773857257418,
+      "td_scaled": -0.117211659524741,
+      "oracle_return_scaled": 0.3524349907196947
+    },
+    {
+      "step": 10,
+      "pos": [
+        3,
+        3
+      ],
+      "battery": 8.259999999986043,
+      "dirt": 9.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.33129504323005676,
+      "oracle_rank": 2,
+      "value_scaled": -1.0958760976791382,
+      "reward_scaled": -0.0002905773857257418,
+      "td_scaled": 0.10397910448521164,
+      "oracle_return_scaled": 0.3544980583974075
+    },
+    {
+      "step": 11,
+      "pos": [
+        4,
+        3
+      ],
+      "battery": 8.254999999986042,
+      "dirt": 9.0,
+      "oracle": "S",
+      "greedy": "S",
+      "oracle_probability": 0.9727388620376587,
+      "oracle_rank": 1,
+      "value_scaled": -0.9965893626213074,
+      "reward_scaled": -0.0002905773857257418,
+      "td_scaled": -0.10262764749318576,
+      "oracle_return_scaled": 0.35657149324938014
+    },
+    {
+      "step": 12,
+      "pos": [
+        5,
+        3
+      ],
+      "battery": 8.249999999986041,
+      "dirt": 9.0,
+      "oracle": "E",
+      "greedy": "W",
+      "oracle_probability": 0.13812042772769928,
+      "oracle_rank": 2,
+      "value_scaled": -1.104448676109314,
+      "reward_scaled": -0.0002905773857257418,
+      "td_scaled": -0.011414753768744346,
+      "oracle_return_scaled": 0.3586553473719657
+    },
+    {
+      "step": 13,
+      "pos": [
+        5,
+        4
+      ],
+      "battery": 8.24499999998604,
+      "dirt": 9.0,
+      "oracle": "S",
+      "greedy": "S",
+      "oracle_probability": 0.5390629768371582,
+      "oracle_rank": 1,
+      "value_scaled": -1.1211787462234497,
+      "reward_scaled": -0.0002905773857257418,
+      "td_scaled": -0.001977381680311918,
+      "oracle_return_scaled": 0.36074967312330797
+    },
+    {
+      "step": 14,
+      "pos": [
+        6,
+        4
+      ],
+      "battery": 8.23999999998604,
+      "dirt": 9.0,
+      "oracle": "S",
+      "greedy": "S",
+      "oracle_probability": 0.9901314973831177,
+      "oracle_rank": 1,
+      "value_scaled": -1.1285080909729004,
+      "reward_scaled": -0.0002905773857257418,
+      "td_scaled": 0.13411589029043702,
+      "oracle_return_scaled": 0.362854523124657
+    },
+    {
+      "step": 15,
+      "pos": [
+        7,
+        4
+      ],
+      "battery": 8.234999999986039,
+      "dirt": 9.0,
+      "oracle": "E",
+      "greedy": "S",
+      "oracle_probability": 0.0050809127278625965,
+      "oracle_rank": 4,
+      "value_scaled": -0.9990971088409424,
+      "reward_scaled": -0.0002905773857257418,
+      "td_scaled": 0.1375577304026464,
+      "oracle_return_scaled": 0.3649699502616912
+    },
+    {
+      "step": 16,
+      "pos": [
+        7,
+        5
+      ],
+      "battery": 8.229999999986038,
+      "dirt": 9.0,
+      "oracle": "E",
+      "greedy": "W",
+      "oracle_probability": 0.0024166491348296404,
+      "oracle_rank": 5,
+      "value_scaled": -0.8655766844749451,
+      "reward_scaled": -0.0002905773857257418,
+      "td_scaled": -0.0007721644380709325,
+      "oracle_return_scaled": 0.3670960076858462
+    },
+    {
+      "step": 17,
+      "pos": [
+        7,
+        6
+      ],
+      "battery": 8.224999999986037,
+      "dirt": 9.0,
+      "oracle": "E",
+      "greedy": "W",
+      "oracle_probability": 0.0024688388220965862,
+      "oracle_rank": 5,
+      "value_scaled": -0.8704103231430054,
+      "reward_scaled": -0.0002905773857257418,
+      "td_scaled": -0.0011958798506876978,
+      "oracle_return_scaled": 0.3692327488156502
+    },
+    {
+      "step": 18,
+      "pos": [
+        7,
+        7
+      ],
+      "battery": 8.219999999986037,
+      "dirt": 9.0,
+      "oracle": "E",
+      "greedy": "W",
+      "oracle_probability": 0.00252048228867352,
+      "oracle_rank": 5,
+      "value_scaled": -0.8756940960884094,
+      "reward_scaled": -0.0002905773857257418,
+      "td_scaled": -0.001659808132948637,
+      "oracle_return_scaled": 0.3713802273380663
+    },
+    {
+      "step": 19,
+      "pos": [
+        7,
+        8
+      ],
+      "battery": 8.214999999986036,
+      "dirt": 9.0,
+      "oracle": "E",
+      "greedy": "W",
+      "oracle_probability": 0.002571586286649108,
+      "oracle_rank": 5,
+      "value_scaled": -0.8814706802368164,
+      "reward_scaled": -0.0002905773857257418,
+      "td_scaled": -0.0021610077956339957,
+      "oracle_return_scaled": 0.3735384972098413
+    },
+    {
+      "step": 20,
+      "pos": [
+        7,
+        9
+      ],
+      "battery": 8.209999999986035,
+      "dirt": 9.0,
+      "oracle": "E",
+      "greedy": "W",
+      "oracle_probability": 0.0026221980806440115,
+      "oracle_rank": 5,
+      "value_scaled": -0.8877800107002258,
+      "reward_scaled": -0.0002905773857257418,
+      "td_scaled": -0.0026943567135950808,
+      "oracle_return_scaled": 0.3757076126588613
+    },
+    {
+      "step": 21,
+      "pos": [
+        7,
+        10
+      ],
+      "battery": 8.204999999986034,
+      "dirt": 9.0,
+      "oracle": "E",
+      "greedy": "W",
+      "oracle_probability": 0.0026724478229880333,
+      "oracle_rank": 5,
+      "value_scaled": -0.8946570754051208,
+      "reward_scaled": -0.0002905773857257418,
+      "td_scaled": -0.003253393445315056,
+      "oracle_return_scaled": 0.37788762818551463
+    },
+    {
+      "step": 22,
+      "pos": [
+        7,
+        11
+      ],
+      "battery": 8.199999999986034,
+      "dirt": 9.0,
+      "oracle": "E",
+      "greedy": "W",
+      "oracle_probability": 0.0027225115336477757,
+      "oracle_rank": 5,
+      "value_scaled": -0.9021305441856384,
+      "reward_scaled": -0.0002905773857257418,
+      "td_scaled": -0.0038277739027163804,
+      "oracle_return_scaled": 0.3800785985640607
+    },
+    {
+      "step": 23,
+      "pos": [
+        7,
+        12
+      ],
+      "battery": 8.194999999986033,
+      "dirt": 9.0,
+      "oracle": "E",
+      "greedy": "W",
+      "oracle_probability": 0.002772635081782937,
+      "oracle_rank": 5,
+      "value_scaled": -0.9102188348770142,
+      "reward_scaled": -0.0002905773857257418,
+      "td_scaled": -0.004404477153124531,
+      "oracle_return_scaled": 0.38228057884400646
+    },
+    {
+      "step": 24,
+      "pos": [
+        7,
+        13
+      ],
+      "battery": 8.189999999986032,
+      "dirt": 9.0,
+      "oracle": "E",
+      "greedy": "W",
+      "oracle_probability": 0.002823122078552842,
+      "oracle_rank": 5,
+      "value_scaled": -0.9189273715019226,
+      "reward_scaled": -0.0002905773857257418,
+      "td_scaled": 0.09816580268353015,
+      "oracle_return_scaled": 0.38449362435148965
+    },
+    {
+      "step": 25,
+      "pos": [
+        7,
+        14
+      ],
+      "battery": 8.184999999986031,
+      "dirt": 9.0,
+      "oracle": "E",
+      "greedy": "W",
+      "oracle_probability": 0.2805940508842468,
+      "oracle_rank": 2,
+      "value_scaled": -0.8245939612388611,
+      "reward_scaled": -0.0002905773857257418,
+      "td_scaled": 0.006504511561093662,
+      "oracle_return_scaled": 0.38671779069066875
+    },
+    {
+      "step": 26,
+      "pos": [
+        7,
+        15
+      ],
+      "battery": 8.17999999998603,
+      "dirt": 9.0,
+      "oracle": "Clean",
+      "greedy": "Clean",
+      "oracle_probability": 0.9993864297866821,
+      "oracle_rank": 1,
+      "value_scaled": -0.8219084143638611,
+      "reward_scaled": 0.048786153434910454,
+      "td_scaled": -0.06288826590856111,
+      "oracle_return_scaled": 0.3889531337451201
+    },
+    {
+      "step": 27,
+      "pos": [
+        7,
+        15
+      ],
+      "battery": 8.16999999998603,
+      "dirt": 8.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.17285753786563873,
+      "oracle_rank": 2,
+      "value_scaled": -0.9382742047309875,
+      "reward_scaled": -0.00026384656508954827,
+      "td_scaled": -0.007098895359835988,
+      "oracle_return_scaled": 0.34187636212081374
+    },
+    {
+      "step": 28,
+      "pos": [
+        8,
+        15
+      ],
+      "battery": 8.16499999998603,
+      "dirt": 8.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.18362201750278473,
+      "oracle_rank": 2,
+      "value_scaled": -0.949858546257019,
+      "reward_scaled": -0.00026384656508954827,
+      "td_scaled": -0.00712352846940556,
+      "oracle_return_scaled": 0.34385950621698824
+    },
+    {
+      "step": 29,
+      "pos": [
+        9,
+        15
+      ],
+      "battery": 8.159999999986029,
+      "dirt": 8.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.1949383169412613,
+      "oracle_rank": 2,
+      "value_scaled": -0.9615258574485779,
+      "reward_scaled": -0.00026384656508954827,
+      "td_scaled": -0.007080493021808021,
+      "oracle_return_scaled": 0.3458526158613847
+    },
+    {
+      "step": 30,
+      "pos": [
+        10,
+        15
+      ],
+      "battery": 8.154999999986028,
+      "dirt": 8.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.2067812830209732,
+      "oracle_rank": 2,
+      "value_scaled": -0.9732085466384888,
+      "reward_scaled": -0.00026384656508954827,
+      "td_scaled": -0.0069618240483620975,
+      "oracle_return_scaled": 0.3478557411321349
+    },
+    {
+      "step": 31,
+      "pos": [
+        11,
+        15
+      ],
+      "battery": 8.149999999986028,
+      "dirt": 8.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.21911272406578064,
+      "oracle_rank": 2,
+      "value_scaled": -0.9848306775093079,
+      "reward_scaled": -0.00026384656508954827,
+      "td_scaled": -0.006759598303637926,
+      "oracle_return_scaled": 0.34986893235901956
+    },
+    {
+      "step": 32,
+      "pos": [
+        12,
+        15
+      ],
+      "battery": 8.144999999986027,
+      "dirt": 8.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.2318798303604126,
+      "oracle_rank": 2,
+      "value_scaled": -0.9963079690933228,
+      "reward_scaled": -0.00026384656508954827,
+      "td_scaled": -0.006465756345591878,
+      "oracle_return_scaled": 0.35189224012473275
+    },
+    {
+      "step": 33,
+      "pos": [
+        13,
+        15
+      ],
+      "battery": 8.139999999986026,
+      "dirt": 8.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.24501413106918335,
+      "oracle_rank": 2,
+      "value_scaled": -1.0075476169586182,
+      "reward_scaled": -0.00026384656508954827,
+      "td_scaled": -0.006074950147471725,
+      "oracle_return_scaled": 0.3539257152661531
+    },
+    {
+      "step": 34,
+      "pos": [
+        14,
+        15
+      ],
+      "battery": 8.134999999986025,
+      "dirt": 8.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.2584301233291626,
+      "oracle_rank": 2,
+      "value_scaled": -1.0184509754180908,
+      "reward_scaled": -0.00026384656508954827,
+      "td_scaled": -0.005582631874881061,
+      "oracle_return_scaled": 0.35596940887562073
+    },
+    {
+      "step": 35,
+      "pos": [
+        15,
+        15
+      ],
+      "battery": 8.129999999986024,
+      "dirt": 8.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.27202561497688293,
+      "oracle_rank": 2,
+      "value_scaled": -1.0289143323898315,
+      "reward_scaled": -0.00026384656508954827,
+      "td_scaled": -0.004986117530665579,
+      "oracle_return_scaled": 0.35802337230222137
+    },
+    {
+      "step": 36,
+      "pos": [
+        16,
+        15
+      ],
+      "battery": 8.124999999986024,
+      "dirt": 8.0,
+      "oracle": "E",
+      "greedy": "W",
+      "oracle_probability": 0.014137320220470428,
+      "oracle_rank": 5,
+      "value_scaled": -1.0388307571411133,
+      "reward_scaled": -0.00026384656508954827,
+      "td_scaled": -0.006442567754588291,
+      "oracle_return_scaled": 0.3600876571530763
+    },
+    {
+      "step": 37,
+      "pos": [
+        16,
+        16
+      ],
+      "battery": 8.119999999986023,
+      "dirt": 8.0,
+      "oracle": "E",
+      "greedy": "W",
+      "oracle_probability": 0.014691210351884365,
+      "oracle_rank": 5,
+      "value_scaled": -1.0502607822418213,
+      "reward_scaled": -0.00026384656508954827,
+      "td_scaled": -0.00566555385669254,
+      "oracle_return_scaled": 0.362162315294639
+    },
+    {
+      "step": 38,
+      "pos": [
+        16,
+        17
+      ],
+      "battery": 8.114999999986022,
+      "dirt": 8.0,
+      "oracle": "E",
+      "greedy": "W",
+      "oracle_probability": 0.01524516474455595,
+      "oracle_rank": 5,
+      "value_scaled": -1.0609673261642456,
+      "reward_scaled": -0.00026384656508954827,
+      "td_scaled": 0.08431798959890802,
+      "oracle_return_scaled": 0.36424739885399854
+    },
+    {
+      "step": 39,
+      "pos": [
+        16,
+        18
+      ],
+      "battery": 8.109999999986021,
+      "dirt": 8.0,
+      "oracle": "E",
+      "greedy": "E",
+      "oracle_probability": 0.731321394443512,
+      "oracle_rank": 1,
+      "value_scaled": -0.9812919497489929,
+      "reward_scaled": -0.00026384656508954827,
+      "td_scaled": 0.011727026354469872,
+      "oracle_return_scaled": 0.36634296022018903
+    },
+    {
+      "step": 40,
+      "pos": [
+        16,
+        19
+      ],
+      "battery": 8.10499999998602,
+      "dirt": 8.0,
+      "oracle": "Clean",
+      "greedy": "Clean",
+      "oracle_probability": 0.9994321465492249,
+      "oracle_rank": 1,
+      "value_scaled": -0.9741719365119934,
+      "reward_scaled": 0.04881288425554665,
+      "td_scaled": -0.06592709584603873,
+      "oracle_return_scaled": 0.3684490520455061
+    },
+    {
+      "step": 41,
+      "pos": [
+        16,
+        19
+      ],
+      "battery": 8.09499999998602,
+      "dirt": 7.0,
+      "oracle": "E",
+      "greedy": "W",
+      "oracle_probability": 0.017259003594517708,
+      "oracle_rank": 5,
+      "value_scaled": -1.0943838357925415,
+      "reward_scaled": -0.00023711574445335474,
+      "td_scaled": -0.0028829683102187253,
+      "oracle_return_scaled": 0.32124237968840147
+    },
+    {
+      "step": 42,
+      "pos": [
+        16,
+        20
+      ],
+      "battery": 8.08999999998602,
+      "dirt": 7.0,
+      "oracle": "E",
+      "greedy": "W",
+      "oracle_probability": 0.01780274696648121,
+      "oracle_rank": 5,
+      "value_scaled": -1.1025424003601074,
+      "reward_scaled": -0.00023711574445335474,
+      "td_scaled": 0.23487074362863924,
+      "oracle_return_scaled": 0.3230949702842762
+    },
+    {
+      "step": 43,
+      "pos": [
+        16,
+        21
+      ],
+      "battery": 8.08499999998602,
+      "dirt": 7.0,
+      "oracle": "E",
+      "greedy": "E",
+      "oracle_probability": 0.9602560997009277,
+      "oracle_rank": 1,
+      "value_scaled": -0.8717935085296631,
+      "reward_scaled": -0.00023711574445335474,
+      "td_scaled": 0.39533130886783036,
+      "oracle_return_scaled": 0.3249568703806327
+    },
+    {
+      "step": 44,
+      "pos": [
+        16,
+        22
+      ],
+      "battery": 8.079999999986018,
+      "dirt": 7.0,
+      "oracle": "Clean",
+      "greedy": "Clean",
+      "oracle_probability": 0.9996354579925537,
+      "oracle_rank": 1,
+      "value_scaled": -0.47861817479133606,
+      "reward_scaled": 0.04883961507618285,
+      "td_scaled": -0.11653436920106552,
+      "oracle_return_scaled": 0.32682812675888046
+    },
+    {
+      "step": 45,
+      "pos": [
+        16,
+        22
+      ],
+      "battery": 8.069999999986019,
+      "dirt": 6.0,
+      "oracle": "N",
+      "greedy": "N",
+      "oracle_probability": 0.96856689453125,
+      "oracle_rank": 1,
+      "value_scaled": -0.6472283005714417,
+      "reward_scaled": -0.0002103849238171612,
+      "td_scaled": -0.09101272036492969,
+      "oracle_return_scaled": 0.279385438877083
+    },
+    {
+      "step": 46,
+      "pos": [
+        15,
+        22
+      ],
+      "battery": 8.064999999986018,
+      "dirt": 6.0,
+      "oracle": "Clean",
+      "greedy": "Clean",
+      "oracle_probability": 0.9980499744415283,
+      "oracle_rank": 1,
+      "value_scaled": -0.7417393326759338,
+      "reward_scaled": 0.048866345896819034,
+      "td_scaled": -0.08830415992488583,
+      "oracle_return_scaled": 0.28100082794060316
+    },
+    {
+      "step": 47,
+      "pos": [
+        15,
+        22
+      ],
+      "battery": 8.054999999986018,
+      "dirt": 5.0,
+      "oracle": "E",
+      "greedy": "E",
+      "oracle_probability": 0.9898978471755981,
+      "oracle_rank": 1,
+      "value_scaled": -0.8833264708518982,
+      "reward_scaled": -0.00018365410318096768,
+      "td_scaled": 0.02157310756693165,
+      "oracle_return_scaled": 0.23330098697867754
+    },
+    {
+      "step": 48,
+      "pos": [
+        15,
+        23
+      ],
+      "battery": 8.049999999986017,
+      "dirt": 5.0,
+      "oracle": "Clean",
+      "greedy": "Clean",
+      "oracle_probability": 0.9999860525131226,
+      "oracle_rank": 1,
+      "value_scaled": -0.8658992052078247,
+      "reward_scaled": 0.04889307671745523,
+      "td_scaled": -0.07839886611739888,
+      "oracle_return_scaled": 0.2346579307355362
+    },
+    {
+      "step": 49,
+      "pos": [
+        15,
+        23
+      ],
+      "battery": 8.039999999986017,
+      "dirt": 4.0,
+      "oracle": "Clean",
+      "greedy": "Clean",
+      "oracle_probability": 0.9994452595710754,
+      "oracle_rank": 1,
+      "value_scaled": -0.9981820583343506,
+      "reward_scaled": 0.04891980753809143,
+      "td_scaled": -0.06330526126951042,
+      "oracle_return_scaled": 0.18669834574681504
+    },
+    {
+      "step": 50,
+      "pos": [
+        15,
+        23
+      ],
+      "battery": 8.029999999986018,
+      "dirt": 3.0,
+      "oracle": "N",
+      "greedy": "W",
+      "oracle_probability": 0.06480953097343445,
+      "oracle_rank": 4,
+      "value_scaled": -1.1159870624542236,
+      "reward_scaled": -0.00013019246190858062,
+      "td_scaled": 0.33154287206798716,
+      "oracle_return_scaled": 0.138470892672084
+    },
+    {
+      "step": 51,
+      "pos": [
+        14,
+        23
+      ],
+      "battery": 8.024999999986017,
+      "dirt": 3.0,
+      "oracle": "N",
+      "greedy": "N",
+      "oracle_probability": 0.922353208065033,
+      "oracle_rank": 1,
+      "value_scaled": -0.7882552742958069,
+      "reward_scaled": -0.00013019246190858062,
+      "td_scaled": -0.04273850542634794,
+      "oracle_return_scaled": 0.1392975729989875
+    },
+    {
+      "step": 52,
+      "pos": [
+        13,
+        23
+      ],
+      "battery": 8.019999999986016,
+      "dirt": 3.0,
+      "oracle": "Clean",
+      "greedy": "Clean",
+      "oracle_probability": 0.9987786412239075,
+      "oracle_rank": 1,
+      "value_scaled": -0.8350387811660767,
+      "reward_scaled": 0.04894653835872762,
+      "td_scaled": -0.07636318555494193,
+      "oracle_return_scaled": 0.140128407498388
+    },
+    {
+      "step": 53,
+      "pos": [
+        13,
+        23
+      ],
+      "battery": 8.009999999986016,
+      "dirt": 2.0,
+      "oracle": "W",
+      "greedy": "W",
+      "oracle_probability": 0.9808783531188965,
+      "oracle_rank": 1,
+      "value_scaled": -0.9651743769645691,
+      "reward_scaled": -0.00010346164127238707,
+      "td_scaled": -0.004910704988440373,
+      "oracle_return_scaled": 0.09164006948709585
+    },
+    {
+      "step": 54,
+      "pos": [
+        13,
+        22
+      ],
+      "battery": 8.004999999986016,
+      "dirt": 2.0,
+      "oracle": "Clean",
+      "greedy": "Clean",
+      "oracle_probability": 0.9994643330574036,
+      "oracle_rank": 1,
+      "value_scaled": -0.974855899810791,
+      "reward_scaled": 0.04897326917936381,
+      "td_scaled": -0.0664024385661881,
+      "oracle_return_scaled": 0.09220455389785752
+    },
+    {
+      "step": 55,
+      "pos": [
+        13,
+        22
+      ],
+      "battery": 7.994999999986016,
+      "dirt": 1.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.1081865206360817,
+      "oracle_rank": 3,
+      "value_scaled": -1.0957101583480835,
+      "reward_scaled": -7.673082063619354e-05,
+      "td_scaled": -0.0026515447826189753,
+      "oracle_return_scaled": 0.043448527355270064
+    },
+    {
+      "step": 56,
+      "pos": [
+        14,
+        22
+      ],
+      "battery": 7.989999999986016,
+      "dirt": 1.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.1146666407585144,
+      "oracle_rank": 3,
+      "value_scaled": -1.1038039922714233,
+      "reward_scaled": -7.673082063619354e-05,
+      "td_scaled": -0.0016073703498644676,
+      "oracle_return_scaled": 0.04374397806623745
+    },
+    {
+      "step": 57,
+      "pos": [
+        15,
+        22
+      ],
+      "battery": 7.984999999986016,
+      "dirt": 1.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.12136496603488922,
+      "oracle_rank": 3,
+      "value_scaled": -1.1108890771865845,
+      "reward_scaled": -7.673082063619354e-05,
+      "td_scaled": -0.00050928888032864,
+      "oracle_return_scaled": 0.04404091345414437
+    },
+    {
+      "step": 58,
+      "pos": [
+        16,
+        22
+      ],
+      "battery": 7.979999999986016,
+      "dirt": 1.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.12823151051998138,
+      "oracle_rank": 3,
+      "value_scaled": -1.1169061660766602,
+      "reward_scaled": -7.673082063619354e-05,
+      "td_scaled": 0.0006354052095609575,
+      "oracle_return_scaled": 0.04433934097967896
+    },
+    {
+      "step": 59,
+      "pos": [
+        17,
+        22
+      ],
+      "battery": 7.974999999986016,
+      "dirt": 1.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.13520240783691406,
+      "oracle_rank": 3,
+      "value_scaled": -1.1218030452728271,
+      "reward_scaled": -7.673082063619354e-05,
+      "td_scaled": -0.005042086216906938,
+      "oracle_return_scaled": 0.04463926814102026
+    },
+    {
+      "step": 60,
+      "pos": [
+        18,
+        22
+      ],
+      "battery": 7.969999999986016,
+      "dirt": 1.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.12403363734483719,
+      "oracle_rank": 3,
+      "value_scaled": -1.1324305534362793,
+      "reward_scaled": -7.673082063619354e-05,
+      "td_scaled": -0.0001714718074601329,
+      "oracle_return_scaled": 0.04494070247402659
+    },
+    {
+      "step": 61,
+      "pos": [
+        19,
+        22
+      ],
+      "battery": 7.964999999986016,
+      "dirt": 1.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.13060620427131653,
+      "oracle_rank": 3,
+      "value_scaled": -1.1382163763046265,
+      "reward_scaled": -7.673082063619354e-05,
+      "td_scaled": 0.0007467007904249368,
+      "oracle_return_scaled": 0.04524365155242491
+    },
+    {
+      "step": 62,
+      "pos": [
+        20,
+        22
+      ],
+      "battery": 7.9599999999860165,
+      "dirt": 1.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.13716793060302734,
+      "oracle_rank": 3,
+      "value_scaled": -1.1431084871292114,
+      "reward_scaled": -7.673082063619354e-05,
+      "td_scaled": 0.0017021566896635587,
+      "oracle_return_scaled": 0.04554812298800111
+    },
+    {
+      "step": 63,
+      "pos": [
+        21,
+        22
+      ],
+      "battery": 7.954999999986017,
+      "dirt": 1.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.14362846314907074,
+      "oracle_rank": 3,
+      "value_scaled": -1.1470649242401123,
+      "reward_scaled": -7.673082063619354e-05,
+      "td_scaled": 0.002692906883259294,
+      "oracle_return_scaled": 0.04585412443079126
+    },
+    {
+      "step": 64,
+      "pos": [
+        22,
+        22
+      ],
+      "battery": 7.949999999986017,
+      "dirt": 1.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.1498846709728241,
+      "oracle_rank": 3,
+      "value_scaled": -1.1500455141067505,
+      "reward_scaled": -7.673082063619354e-05,
+      "td_scaled": 0.0037136501341061834,
+      "oracle_return_scaled": 0.04616166356927382
+    },
+    {
+      "step": 65,
+      "pos": [
+        23,
+        22
+      ],
+      "battery": 7.944999999986017,
+      "dirt": 1.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.15582175552845,
+      "oracle_rank": 3,
+      "value_scaled": -1.152015209197998,
+      "reward_scaled": -7.673082063619354e-05,
+      "td_scaled": 0.004759941127796763,
+      "oracle_return_scaled": 0.04647074813056283
+    },
+    {
+      "step": 66,
+      "pos": [
+        24,
+        22
+      ],
+      "battery": 7.939999999986017,
+      "dirt": 1.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.16131506860256195,
+      "oracle_rank": 3,
+      "value_scaled": -1.1529432535171509,
+      "reward_scaled": -7.673082063619354e-05,
+      "td_scaled": 0.0058251023559767745,
+      "oracle_return_scaled": 0.04678138588060204
+    },
+    {
+      "step": 67,
+      "pos": [
+        25,
+        22
+      ],
+      "battery": 7.934999999986017,
+      "dirt": 1.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.1662328988313675,
+      "oracle_rank": 3,
+      "value_scaled": -1.1528054475784302,
+      "reward_scaled": -7.673082063619354e-05,
+      "td_scaled": 0.006901065733929235,
+      "oracle_return_scaled": 0.04709358462436003
+    },
+    {
+      "step": 68,
+      "pos": [
+        26,
+        22
+      ],
+      "battery": 7.929999999986017,
+      "dirt": 1.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.17043986916542053,
+      "oracle_rank": 3,
+      "value_scaled": -1.151585578918457,
+      "reward_scaled": -7.673082063619354e-05,
+      "td_scaled": 0.007978972819348007,
+      "oracle_return_scaled": 0.047407352206026356
+    },
+    {
+      "step": 69,
+      "pos": [
+        27,
+        22
+      ],
+      "battery": 7.924999999986017,
+      "dirt": 1.0,
+      "oracle": "S",
+      "greedy": "W",
+      "oracle_probability": 0.173801988363266,
+      "oracle_rank": 3,
+      "value_scaled": -1.1492762565612793,
+      "reward_scaled": -7.673082063619354e-05,
+      "td_scaled": 0.009049534824391081,
+      "oracle_return_scaled": 0.047722696509208594
+    },
+    {
+      "step": 70,
+      "pos": [
+        28,
+        22
+      ],
+      "battery": 7.919999999986017,
+      "dirt": 1.0,
+      "oracle": "S",
+      "greedy": "Stay",
+      "oracle_probability": 0.17619194090366364,
+      "oracle_rank": 3,
+      "value_scaled": -1.1458793878555298,
+      "reward_scaled": -7.673082063619354e-05,
+      "td_scaled": 0.010100544121761867,
+      "oracle_return_scaled": 0.04803962545713044
+    },
+    {
+      "step": 71,
+      "pos": [
+        29,
+        22
+      ],
+      "battery": 7.914999999986017,
+      "dirt": 1.0,
+      "oracle": "W",
+      "greedy": "Stay",
+      "oracle_probability": 0.27799585461616516,
+      "oracle_rank": 2,
+      "value_scaled": -1.141409158706665,
+      "reward_scaled": -7.673082063619354e-05,
+      "td_scaled": 0.12213698687841479,
+      "oracle_return_scaled": 0.04835814701283079
+    },
+    {
+      "step": 72,
+      "pos": [
+        29,
+        21
+      ],
+      "battery": 7.9099999999860175,
+      "dirt": 1.0,
+      "oracle": "W",
+      "greedy": "W",
+      "oracle_probability": 0.9411952495574951,
+      "oracle_rank": 1,
+      "value_scaled": -1.0243170261383057,
+      "reward_scaled": -7.673082063619354e-05,
+      "td_scaled": -0.0024459278316302235,
+      "oracle_return_scaled": 0.048678269179363805
+    },
+    {
+      "step": 73,
+      "pos": [
+        29,
+        20
+      ],
+      "battery": 7.904999999986018,
+      "dirt": 1.0,
+      "oracle": "Clean",
+      "greedy": "Clean",
+      "oracle_probability": 0.9994452595710754,
+      "oracle_rank": 1,
+      "value_scaled": -1.0318454504013062,
+      "reward_scaled": 0.049,
+      "td_scaled": -0.05709691083431245,
+      "oracle_return_scaled": 0.049
+    }
+  ],
+  "sampled": [
+    {
+      "seed": 0,
+      "return_scaled": -0.03453691507663109,
+      "dirt": 7.0,
+      "depletions": 196,
+      "actions": {
+        "W": 432,
+        "N": 377,
+        "S": 590,
+        "Stay": 162,
+        "E": 433,
+        "Charge": 1,
+        "Clean": 5
+      }
+    },
+    {
+      "seed": 1,
+      "return_scaled": -0.021333122361707035,
+      "dirt": 9.0,
+      "depletions": 165,
+      "actions": {
+        "W": 428,
+        "N": 366,
+        "Clean": 2,
+        "S": 575,
+        "E": 435,
+        "Stay": 193,
+        "Charge": 1
+      }
+    },
+    {
+      "seed": 2,
+      "return_scaled": -0.0707485107842535,
+      "dirt": 10.0,
+      "depletions": 154,
+      "actions": {
+        "S": 575,
+        "W": 425,
+        "Stay": 176,
+        "E": 427,
+        "N": 391,
+        "Clean": 3,
+        "Charge": 3
+      }
+    },
+    {
+      "seed": 3,
+      "return_scaled": -0.07249028194524354,
+      "dirt": 10.0,
+      "depletions": 159,
+      "actions": {
+        "S": 573,
+        "W": 414,
+        "N": 370,
+        "E": 440,
+        "Stay": 201,
+        "Clean": 2
+      }
+    },
+    {
+      "seed": 4,
+      "return_scaled": 0.027759930636188593,
+      "dirt": 8.0,
+      "depletions": 195,
+      "actions": {
+        "Stay": 162,
+        "W": 416,
+        "N": 392,
+        "Clean": 5,
+        "S": 582,
+        "E": 441,
+        "Charge": 2
+      }
+    },
+    {
+      "seed": 5,
+      "return_scaled": 0.030520821510481414,
+      "dirt": 8.0,
+      "depletions": 176,
+      "actions": {
+        "Stay": 181,
+        "W": 421,
+        "N": 391,
+        "Clean": 3,
+        "S": 583,
+        "E": 420,
+        "Charge": 1
+      }
+    },
+    {
+      "seed": 6,
+      "return_scaled": 0.037184092471042735,
+      "dirt": 8.0,
+      "depletions": 165,
+      "actions": {
+        "W": 427,
+        "N": 362,
+        "Stay": 195,
+        "Clean": 4,
+        "S": 570,
+        "E": 441,
+        "Charge": 1
+      }
+    },
+    {
+      "seed": 7,
+      "return_scaled": -0.053843591286653565,
+      "dirt": 8.0,
+      "depletions": 199,
+      "actions": {
+        "W": 424,
+        "S": 610,
+        "N": 379,
+        "Stay": 156,
+        "E": 427,
+        "Clean": 3,
+        "Charge": 1
+      }
+    },
+    {
+      "seed": 8,
+      "return_scaled": -0.05832683975725615,
+      "dirt": 5.0,
+      "depletions": 182,
+      "actions": {
+        "S": 576,
+        "Stay": 178,
+        "W": 406,
+        "E": 451,
+        "N": 378,
+        "Clean": 8,
+        "Charge": 3
+      }
+    },
+    {
+      "seed": 9,
+      "return_scaled": -0.070870559870901,
+      "dirt": 6.0,
+      "depletions": 219,
+      "actions": {
+        "Stay": 136,
+        "S": 621,
+        "W": 431,
+        "E": 431,
+        "N": 376,
+        "Clean": 5
+      }
+    },
+    {
+      "seed": 10,
+      "return_scaled": 0.027566007783416155,
+      "dirt": 3.0,
+      "depletions": 81,
+      "actions": {
+        "Stay": 291,
+        "S": 465,
+        "W": 419,
+        "E": 439,
+        "N": 375,
+        "Clean": 8,
+        "Charge": 3
+      }
+    },
+    {
+      "seed": 11,
+      "return_scaled": -0.0979119292791902,
+      "dirt": 10.0,
+      "depletions": 210,
+      "actions": {
+        "S": 601,
+        "Stay": 140,
+        "W": 431,
+        "E": 432,
+        "N": 392,
+        "Charge": 3,
+        "Clean": 1
+      }
+    },
+    {
+      "seed": 12,
+      "return_scaled": -0.13869292548574888,
+      "dirt": 10.0,
+      "depletions": 182,
+      "actions": {
+        "S": 589,
+        "W": 429,
+        "N": 379,
+        "Stay": 169,
+        "E": 428,
+        "Charge": 4,
+        "Clean": 2
+      }
+    },
+    {
+      "seed": 13,
+      "return_scaled": -0.058858555656642046,
+      "dirt": 3.0,
+      "depletions": 207,
+      "actions": {
+        "Stay": 152,
+        "S": 616,
+        "W": 419,
+        "E": 429,
+        "N": 374,
+        "Clean": 8,
+        "Charge": 2
+      }
+    },
+    {
+      "seed": 14,
+      "return_scaled": -0.037606333482836395,
+      "dirt": 3.0,
+      "depletions": 148,
+      "actions": {
+        "Stay": 215,
+        "S": 546,
+        "W": 413,
+        "E": 458,
+        "N": 354,
+        "Clean": 9,
+        "Charge": 5
+      }
+    },
+    {
+      "seed": 15,
+      "return_scaled": -0.18668623016721023,
+      "dirt": 9.0,
+      "depletions": 199,
+      "actions": {
+        "Charge": 3,
+        "Stay": 154,
+        "S": 597,
+        "W": 428,
+        "E": 434,
+        "N": 381,
+        "Clean": 3
+      }
+    },
+    {
+      "seed": 16,
+      "return_scaled": 0.03744113039927219,
+      "dirt": 6.0,
+      "depletions": 169,
+      "actions": {
+        "W": 441,
+        "N": 368,
+        "Clean": 7,
+        "S": 550,
+        "E": 440,
+        "Stay": 190,
+        "Charge": 4
+      }
+    },
+    {
+      "seed": 17,
+      "return_scaled": -0.06242176451244339,
+      "dirt": 10.0,
+      "depletions": 176,
+      "actions": {
+        "Stay": 180,
+        "S": 592,
+        "W": 417,
+        "E": 433,
+        "N": 375,
+        "Clean": 2,
+        "Charge": 1
+      }
+    },
+    {
+      "seed": 18,
+      "return_scaled": 0.009756178261343328,
+      "dirt": 6.0,
+      "depletions": 150,
+      "actions": {
+        "W": 423,
+        "N": 371,
+        "S": 559,
+        "Stay": 214,
+        "Clean": 7,
+        "E": 424,
+        "Charge": 2
+      }
+    },
+    {
+      "seed": 19,
+      "return_scaled": 0.035356856320982254,
+      "dirt": 8.0,
+      "depletions": 182,
+      "actions": {
+        "W": 427,
+        "N": 365,
+        "S": 588,
+        "Clean": 3,
+        "E": 441,
+        "Stay": 175,
+        "Charge": 1
+      }
+    }
+  ]
+}

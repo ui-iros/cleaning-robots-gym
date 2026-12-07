@@ -1,0 +1,176 @@
+{
+  "baseline": {
+    "checkpoint": "checkpoint_3000320.zip",
+    "checkpoint_trace": [
+      {
+        "step": 10000,
+        "dirt": 21.0
+      },
+      {
+        "step": 20000,
+        "dirt": 13.0
+      },
+      {
+        "step": 30000,
+        "dirt": 13.0
+      }
+    ],
+    "changed_states": 2,
+    "first_changes": [
+      {
+        "step": 2928,
+        "pos": [
+          39,
+          12
+        ],
+        "early": "S",
+        "late": "E",
+        "battery": 76.98499999999711
+      },
+      {
+        "step": 11909,
+        "pos": [
+          48,
+          4
+        ],
+        "early": "S",
+        "late": "E",
+        "battery": 28.44999999998471
+      }
+    ],
+    "interventions": {},
+    "new_weight_norms": {}
+  },
+  "visited": {
+    "checkpoint": "checkpoint_1501184.zip",
+    "checkpoint_trace": [
+      {
+        "step": 10000,
+        "dirt": 27.0
+      },
+      {
+        "step": 20000,
+        "dirt": 12.0
+      },
+      {
+        "step": 30000,
+        "dirt": 12.0
+      }
+    ],
+    "changed_states": 24,
+    "first_changes": [
+      {
+        "step": 3033,
+        "pos": [
+          26,
+          23
+        ],
+        "early": "S",
+        "late": "W",
+        "battery": 76.2549999999972
+      },
+      {
+        "step": 5005,
+        "pos": [
+          13,
+          14
+        ],
+        "early": "S",
+        "late": "W",
+        "battery": 63.34499999999969
+      },
+      {
+        "step": 5030,
+        "pos": [
+          38,
+          14
+        ],
+        "early": "E",
+        "late": "S",
+        "battery": 63.21999999999963
+      },
+      {
+        "step": 5426,
+        "pos": [
+          8,
+          41
+        ],
+        "early": "W",
+        "late": "N",
+        "battery": 61.19499999999866
+      },
+      {
+        "step": 5466,
+        "pos": [
+          6,
+          8
+        ],
+        "early": "S",
+        "late": "W",
+        "battery": 60.96999999999858
+      },
+      {
+        "step": 7495,
+        "pos": [
+          3,
+          45
+        ],
+        "early": "W",
+        "late": "N",
+        "battery": 50.56999999999362
+      },
+      {
+        "step": 7657,
+        "pos": [
+          3,
+          45
+        ],
+        "early": "W",
+        "late": "N",
+        "battery": 49.759999999993205
+      },
+      {
+        "step": 7738,
+        "pos": [
+          45,
+          6
+        ],
+        "early": "E",
+        "late": "S",
+        "battery": 49.354999999993
+      }
+    ],
+    "interventions": {
+      "zero": {
+        "flips": 24,
+        "max_tv": 0.008104339241981506,
+        "mean_tv": 0.0022293077416992413
+      },
+      "unvisited": {
+        "flips": 38,
+        "max_tv": 0.013280916959047318,
+        "mean_tv": 0.0036899090926606707
+      },
+      "visited": {
+        "flips": 14,
+        "max_tv": 0.011271116323769093,
+        "mean_tv": 0.0011761503695388667
+      },
+      "invert": {
+        "flips": 43,
+        "max_tv": 0.016228338703513145,
+        "mean_tv": 0.004450089300902979
+      }
+    },
+    "new_weight_norms": {
+      "early": {
+        "mlp_extractor.policy_net.0.weight": 0.001362473820336163,
+        "mlp_extractor.value_net.0.weight": 0.007092176470905542
+      },
+      "last": {
+        "mlp_extractor.policy_net.0.weight": 0.0026974694337695837,
+        "mlp_extractor.value_net.0.weight": 0.01587822660803795
+      }
+    }
+  }
+}

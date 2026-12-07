@@ -1,0 +1,71 @@
+{
+  "cpu_count": 4,
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "results": [
+    {
+      "implementation": "original",
+      "mode": "dummy",
+      "n_envs": 8,
+      "startup_seconds": 0.36409456299998055,
+      "env_transitions_per_second": 375.94587480732844
+    },
+    {
+      "implementation": "original",
+      "mode": "subproc",
+      "n_envs": 2,
+      "startup_seconds": 0.10128143999986605,
+      "env_transitions_per_second": 565.2954840360266
+    },
+    {
+      "implementation": "original",
+      "mode": "subproc",
+      "n_envs": 4,
+      "startup_seconds": 0.19891203099996346,
+      "env_transitions_per_second": 600.6633917431893
+    },
+    {
+      "implementation": "original",
+      "mode": "subproc",
+      "n_envs": 8,
+      "startup_seconds": 0.29904539799986196,
+      "env_transitions_per_second": 592.0426048844434
+    },
+    {
+      "implementation": "numpy",
+      "mode": "dummy",
+      "n_envs": 8,
+      "startup_seconds": 0.3733674580000752,
+      "env_transitions_per_second": 6121.25007415647,
+      "ppo_transitions_per_second": 900.0516782601941,
+      "model_save_reload": "pass"
+    },
+    {
+      "implementation": "numpy",
+      "mode": "subproc",
+      "n_envs": 2,
+      "startup_seconds": 0.09134095000013076,
+      "env_transitions_per_second": 2466.5333917661546,
+      "ppo_transitions_per_second": 648.3766172145265,
+      "model_save_reload": "pass"
+    },
+    {
+      "implementation": "numpy",
+      "mode": "subproc",
+      "n_envs": 4,
+      "startup_seconds": 0.16063569200014172,
+      "env_transitions_per_second": 3409.8134283954773,
+      "ppo_transitions_per_second": 800.2417585056369,
+      "model_save_reload": "pass"
+    },
+    {
+      "implementation": "numpy",
+      "mode": "subproc",
+      "n_envs": 8,
+      "startup_seconds": 0.325864982999974,
+      "env_transitions_per_second": 4009.164554736975,
+      "ppo_transitions_per_second": 904.0898532755464,
+      "model_save_reload": "pass"
+    }
+  ],
+  "note": "Throughput diagnostic only; no model selected. Dynamic RNG ordering differs."
+}

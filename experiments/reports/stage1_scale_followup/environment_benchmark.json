@@ -1,0 +1,35 @@
+{
+  "scope": "Local environment step only; no PPO or subprocess overhead; not Kaggle ETA",
+  "checks": [
+    "Static: 1500 identical-action transitions match obs/reward/info",
+    "Dynamic: coupled RNG matches action, growth, reward and metrics at p=0,0.5,1",
+    "Dynamic: mean spawn mass within 6 standard errors of analytical expectation"
+  ],
+  "runs": [
+    {
+      "stage": 1,
+      "optimized": false,
+      "seconds_per_1000": 0.42585519999920507
+    },
+    {
+      "stage": 1,
+      "optimized": true,
+      "seconds_per_1000": 0.02940110000054119
+    },
+    {
+      "stage": 2,
+      "optimized": false,
+      "seconds_per_1000": 1.706473800000822
+    },
+    {
+      "stage": 2,
+      "optimized": true,
+      "seconds_per_1000": 0.05371210000157589
+    }
+  ],
+  "dynamic_mass": {
+    "expected": 0.007022844827586207,
+    "observed": 0.006786720054967885,
+    "standard_error": 0.00031235096071493174
+  }
+}

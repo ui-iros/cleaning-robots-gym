@@ -1,0 +1,34 @@
+[
+  {
+    "id": "chevin77/s1-50x50-energy50-g995-s0-5m",
+    "parent_sha256": "c6683bbb62af4c200cbc5699e5487133749c991481cbd8b88e5593be9f0a4c36",
+    "energy_factor": 0.5,
+    "gamma": 0.995,
+    "learning_rate": 1e-05,
+    "additional_timesteps": 5000000
+  },
+  {
+    "id": "chevin77/s1-50x50-energy50-g999-s0-5m",
+    "parent_sha256": "c6683bbb62af4c200cbc5699e5487133749c991481cbd8b88e5593be9f0a4c36",
+    "energy_factor": 0.5,
+    "gamma": 0.999,
+    "learning_rate": 1e-05,
+    "additional_timesteps": 5000000
+  },
+  {
+    "id": "moochy/s1-50x50-energy25-g995-s0-5m",
+    "parent_sha256": "c6683bbb62af4c200cbc5699e5487133749c991481cbd8b88e5593be9f0a4c36",
+    "energy_factor": 0.25,
+    "gamma": 0.995,
+    "learning_rate": 1e-05,
+    "additional_timesteps": 5000000
+  },
+  {
+    "id": "moochy/s1-50x50-energy25-g999-s0-5m",
+    "parent_sha256": "c6683bbb62af4c200cbc5699e5487133749c991481cbd8b88e5593be9f0a4c36",
+    "energy_factor": 0.25,
+    "gamma": 0.999,
+    "learning_rate": 1e-05,
+    "additional_timesteps": 5000000
+  }
+]

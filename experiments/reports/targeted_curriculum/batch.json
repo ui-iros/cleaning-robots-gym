@@ -1,0 +1,23 @@
+[
+  {
+    "id": "chevin77/s1-50x50-target-p0-s0-5m",
+    "parent_sha256": "7186db8975d88bbcc4eec80f158493af7a9fa6cd41ea8cca7e05984dca717f90",
+    "curriculum_probability": 0.0,
+    "learning_rate": 3e-06,
+    "additional_timesteps": 5000000
+  },
+  {
+    "id": "moochy/s1-50x50-target-p5-s0-5m",
+    "parent_sha256": "7186db8975d88bbcc4eec80f158493af7a9fa6cd41ea8cca7e05984dca717f90",
+    "curriculum_probability": 0.05,
+    "learning_rate": 3e-06,
+    "additional_timesteps": 5000000
+  },
+  {
+    "id": "moochy/s1-50x50-target-p15-s0-5m",
+    "parent_sha256": "7186db8975d88bbcc4eec80f158493af7a9fa6cd41ea8cca7e05984dca717f90",
+    "curriculum_probability": 0.15,
+    "learning_rate": 3e-06,
+    "additional_timesteps": 5000000
+  }
+]

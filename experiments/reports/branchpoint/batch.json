@@ -1,0 +1,17 @@
+{
+  "jobs": [
+    {
+      "id": "moochy/s1-50x50-branchpoint-control-s0-5m",
+      "label": "control",
+      "parent_sha256": "4a8a1c44eb3fd49dfef74b2291641df532efe03964b45fd85ad0d1dc5de2b533"
+    },
+    {
+      "id": "moochy/s1-50x50-branchpoint-branch-s0-5m",
+      "label": "branch",
+      "parent_sha256": "4a8a1c44eb3fd49dfef74b2291641df532efe03964b45fd85ad0d1dc5de2b533"
+    }
+  ],
+  "states": 10,
+  "replay_probability": 0.05,
+  "validation": "syntax, exact diagnostic observations, normal reset, 20 replay resets passed"
+}
