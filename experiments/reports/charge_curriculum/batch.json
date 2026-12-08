@@ -1,0 +1,44 @@
+[
+  {
+    "id": "chevin77/s1-50-a40-e005-charge-curry08",
+    "slug": "s1-50-a40-e005-charge-curry08",
+    "owner": "chevin77",
+    "charge_explore_probability": 0.8,
+    "charging_curriculum": true,
+    "charge_gain": 10,
+    "away_charge_penalty": 1,
+    "rollout": 1024,
+    "alpha": 40,
+    "entropy": 0.005,
+    "source_sha256": "cc7e56ee115bbfc58757fe3ad6086d6f6c04ba054ef985a056d0ce41bbb524b0",
+    "parent_sha256": "a1518ee6ddc64b911fe4f9b90656d384284412a6719afaaa48061a8193a4e407"
+  },
+  {
+    "id": "chevin77/s1-50-a40-e005-charge-curry05",
+    "slug": "s1-50-a40-e005-charge-curry05",
+    "owner": "chevin77",
+    "charge_explore_probability": 0.5,
+    "charging_curriculum": true,
+    "charge_gain": 10,
+    "away_charge_penalty": 1,
+    "rollout": 1024,
+    "alpha": 40,
+    "entropy": 0.005,
+    "source_sha256": "cc7e56ee115bbfc58757fe3ad6086d6f6c04ba054ef985a056d0ce41bbb524b0",
+    "parent_sha256": "a1518ee6ddc64b911fe4f9b90656d384284412a6719afaaa48061a8193a4e407"
+  },
+  {
+    "id": "moochy/s1-50-a40-e005-charge-curry02",
+    "slug": "s1-50-a40-e005-charge-curry02",
+    "owner": "moochy",
+    "charge_explore_probability": 0.2,
+    "charging_curriculum": true,
+    "charge_gain": 10,
+    "away_charge_penalty": 1,
+    "rollout": 1024,
+    "alpha": 40,
+    "entropy": 0.005,
+    "source_sha256": "cc7e56ee115bbfc58757fe3ad6086d6f6c04ba054ef985a056d0ce41bbb524b0",
+    "parent_sha256": "a1518ee6ddc64b911fe4f9b90656d384284412a6719afaaa48061a8193a4e407"
+  }
+]

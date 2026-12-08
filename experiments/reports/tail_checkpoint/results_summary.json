@@ -1,0 +1,678 @@
+[
+  {
+    "run": "s1-50-tail4m-p0-lr1-s1-2m",
+    "steps": 2000896,
+    "minutes": 11.246799857966668,
+    "final": {
+      "timesteps": 2000896,
+      "ent_coef": 0.0009999999999999992,
+      "total_reward": -3297.5917909655677,
+      "success_rate": 0.0,
+      "remaining_dirt": 41.0,
+      "depletions": 0.0
+    },
+    "standard_b100": {
+      "initial_battery": 100.0,
+      "horizon": 10000,
+      "initial_dirt": 2423.0,
+      "final_dirt": 41.0,
+      "first_full_clean_step": null,
+      "last_clean_step": 8593,
+      "depletions": 0,
+      "first_depletion_steps": [],
+      "low_battery_steps": 0,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 1945,
+        "S": 1945,
+        "E": 1880,
+        "W": 1848,
+        "Clean": 2382,
+        "Charge": 0,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 0,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 37,
+      "remaining_never_visited": 37,
+      "remaining_never_seen": 2,
+      "visited_cleanable_cells": 2066
+    },
+    "extended_b100": {
+      "initial_battery": 100.0,
+      "horizon": 20000,
+      "initial_dirt": 2423.0,
+      "final_dirt": 41.0,
+      "first_full_clean_step": null,
+      "last_clean_step": 8593,
+      "depletions": 2383,
+      "first_depletion_steps": [
+        17618,
+        17619,
+        17620,
+        17621,
+        17622,
+        17623,
+        17624,
+        17625,
+        17626,
+        17627
+      ],
+      "low_battery_steps": 6382,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 3855,
+        "S": 6238,
+        "E": 3787,
+        "W": 3738,
+        "Clean": 2382,
+        "Charge": 0,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 0,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 37,
+      "remaining_never_visited": 37,
+      "remaining_never_seen": 2,
+      "visited_cleanable_cells": 2066
+    },
+    "extended30k_b100": {
+      "initial_battery": 100.0,
+      "horizon": 30000,
+      "initial_dirt": 2423.0,
+      "final_dirt": 41.0,
+      "first_full_clean_step": null,
+      "last_clean_step": 8593,
+      "depletions": 12383,
+      "first_depletion_steps": [
+        17618,
+        17619,
+        17620,
+        17621,
+        17622,
+        17623,
+        17624,
+        17625,
+        17626,
+        17627
+      ],
+      "low_battery_steps": 16382,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 3855,
+        "S": 16238,
+        "E": 3787,
+        "W": 3738,
+        "Clean": 2382,
+        "Charge": 0,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 0,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 37,
+      "remaining_never_visited": 37,
+      "remaining_never_seen": 2,
+      "visited_cleanable_cells": 2066
+    },
+    "evaluations": [
+      {
+        "timesteps": "0",
+        "remaining_dirt": "5.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "251904",
+        "remaining_dirt": "25.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "501760",
+        "remaining_dirt": "15.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "751616",
+        "remaining_dirt": "37.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "1001472",
+        "remaining_dirt": "57.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "1251328",
+        "remaining_dirt": "44.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "1501184",
+        "remaining_dirt": "24.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "1751040",
+        "remaining_dirt": "66.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "2000896",
+        "remaining_dirt": "41.0",
+        "depletions": "0.0"
+      }
+    ]
+  },
+  {
+    "run": "s1-50-tail4m-p0-lr10-s1-2m",
+    "steps": 2000896,
+    "minutes": 10.813652580483335,
+    "final": {
+      "timesteps": 2000896,
+      "ent_coef": 0.0009999999999999992,
+      "total_reward": -3975.676069232693,
+      "success_rate": 0.0,
+      "remaining_dirt": 58.0,
+      "depletions": 0.0
+    },
+    "standard_b100": {
+      "initial_battery": 100.0,
+      "horizon": 10000,
+      "initial_dirt": 2423.0,
+      "final_dirt": 58.0,
+      "first_full_clean_step": null,
+      "last_clean_step": 9004,
+      "depletions": 0,
+      "first_depletion_steps": [],
+      "low_battery_steps": 0,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 1956,
+        "S": 1956,
+        "E": 1876,
+        "W": 1847,
+        "Clean": 2365,
+        "Charge": 0,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 0,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 47,
+      "remaining_never_visited": 47,
+      "remaining_never_seen": 1,
+      "visited_cleanable_cells": 2081
+    },
+    "extended_b100": {
+      "initial_battery": 100.0,
+      "horizon": 20000,
+      "initial_dirt": 2423.0,
+      "final_dirt": 58.0,
+      "first_full_clean_step": null,
+      "last_clean_step": 9004,
+      "depletions": 2366,
+      "first_depletion_steps": [
+        17635,
+        17636,
+        17637,
+        17638,
+        17639,
+        17640,
+        17641,
+        17642,
+        17643,
+        17644
+      ],
+      "low_battery_steps": 6365,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 3864,
+        "S": 6229,
+        "E": 3781,
+        "W": 3761,
+        "Clean": 2365,
+        "Charge": 0,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 0,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 47,
+      "remaining_never_visited": 47,
+      "remaining_never_seen": 1,
+      "visited_cleanable_cells": 2081
+    },
+    "extended30k_b100": {
+      "initial_battery": 100.0,
+      "horizon": 30000,
+      "initial_dirt": 2423.0,
+      "final_dirt": 58.0,
+      "first_full_clean_step": null,
+      "last_clean_step": 9004,
+      "depletions": 12366,
+      "first_depletion_steps": [
+        17635,
+        17636,
+        17637,
+        17638,
+        17639,
+        17640,
+        17641,
+        17642,
+        17643,
+        17644
+      ],
+      "low_battery_steps": 16365,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 3864,
+        "S": 16229,
+        "E": 3781,
+        "W": 3761,
+        "Clean": 2365,
+        "Charge": 0,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 0,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 47,
+      "remaining_never_visited": 47,
+      "remaining_never_seen": 1,
+      "visited_cleanable_cells": 2081
+    },
+    "evaluations": [
+      {
+        "timesteps": "0",
+        "remaining_dirt": "5.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "251904",
+        "remaining_dirt": "87.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "501760",
+        "remaining_dirt": "90.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "751616",
+        "remaining_dirt": "65.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "1001472",
+        "remaining_dirt": "65.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "1251328",
+        "remaining_dirt": "35.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "1501184",
+        "remaining_dirt": "60.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "1751040",
+        "remaining_dirt": "61.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "2000896",
+        "remaining_dirt": "58.0",
+        "depletions": "0.0"
+      }
+    ]
+  },
+  {
+    "run": "s1-50-tail4m-p10-lr1-s1-2m",
+    "steps": 2000896,
+    "minutes": 11.376164011483333,
+    "final": {
+      "timesteps": 2000896,
+      "ent_coef": 0.0009999999999999992,
+      "total_reward": -15710.519195398652,
+      "success_rate": 0.0,
+      "remaining_dirt": 645.0,
+      "depletions": 0.0
+    },
+    "standard_b100": {
+      "initial_battery": 100.0,
+      "horizon": 10000,
+      "initial_dirt": 2423.0,
+      "final_dirt": 645.0,
+      "first_full_clean_step": null,
+      "last_clean_step": 3266,
+      "depletions": 0,
+      "first_depletion_steps": [],
+      "low_battery_steps": 0,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 363,
+        "S": 392,
+        "E": 3744,
+        "W": 3723,
+        "Clean": 1778,
+        "Charge": 0,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 0,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 411,
+      "remaining_never_visited": 411,
+      "remaining_never_seen": 200,
+      "visited_cleanable_cells": 1283
+    },
+    "extended_b100": {
+      "initial_battery": 100.0,
+      "horizon": 20000,
+      "initial_dirt": 2423.0,
+      "final_dirt": 139.0,
+      "first_full_clean_step": null,
+      "last_clean_step": 12214,
+      "depletions": 2285,
+      "first_depletion_steps": [
+        17716,
+        17717,
+        17718,
+        17719,
+        17720,
+        17721,
+        17722,
+        17723,
+        17724,
+        17725
+      ],
+      "low_battery_steps": 6284,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 2045,
+        "S": 4341,
+        "E": 5665,
+        "W": 5665,
+        "Clean": 2284,
+        "Charge": 0,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 0,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 101,
+      "remaining_never_visited": 101,
+      "remaining_never_seen": 17,
+      "visited_cleanable_cells": 1845
+    },
+    "extended30k_b100": {
+      "initial_battery": 100.0,
+      "horizon": 30000,
+      "initial_dirt": 2423.0,
+      "final_dirt": 139.0,
+      "first_full_clean_step": null,
+      "last_clean_step": 12214,
+      "depletions": 12285,
+      "first_depletion_steps": [
+        17716,
+        17717,
+        17718,
+        17719,
+        17720,
+        17721,
+        17722,
+        17723,
+        17724,
+        17725
+      ],
+      "low_battery_steps": 16284,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 2045,
+        "S": 14341,
+        "E": 5665,
+        "W": 5665,
+        "Clean": 2284,
+        "Charge": 0,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 0,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 101,
+      "remaining_never_visited": 101,
+      "remaining_never_seen": 17,
+      "visited_cleanable_cells": 1845
+    },
+    "evaluations": [
+      {
+        "timesteps": "0",
+        "remaining_dirt": "5.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "251904",
+        "remaining_dirt": "12.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "501760",
+        "remaining_dirt": "16.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "751616",
+        "remaining_dirt": "64.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "1001472",
+        "remaining_dirt": "81.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "1251328",
+        "remaining_dirt": "76.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "1501184",
+        "remaining_dirt": "78.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "1751040",
+        "remaining_dirt": "80.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "2000896",
+        "remaining_dirt": "645.0",
+        "depletions": "0.0"
+      }
+    ]
+  },
+  {
+    "run": "s1-50-tail4m-p10-lr10-s1-2m",
+    "steps": 2000896,
+    "minutes": 9.36221869945,
+    "final": {
+      "timesteps": 2000896,
+      "ent_coef": 0.0009999999999999992,
+      "total_reward": -2946.454325046987,
+      "success_rate": 0.0,
+      "remaining_dirt": 29.0,
+      "depletions": 0.0
+    },
+    "standard_b100": {
+      "initial_battery": 100.0,
+      "horizon": 10000,
+      "initial_dirt": 2423.0,
+      "final_dirt": 29.0,
+      "first_full_clean_step": null,
+      "last_clean_step": 6181,
+      "depletions": 0,
+      "first_depletion_steps": [],
+      "low_battery_steps": 0,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 1934,
+        "S": 1934,
+        "E": 1883,
+        "W": 1855,
+        "Clean": 2394,
+        "Charge": 0,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 0,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 26,
+      "remaining_never_visited": 26,
+      "remaining_never_seen": 1,
+      "visited_cleanable_cells": 2118
+    },
+    "extended_b100": {
+      "initial_battery": 100.0,
+      "horizon": 20000,
+      "initial_dirt": 2423.0,
+      "final_dirt": 29.0,
+      "first_full_clean_step": null,
+      "last_clean_step": 6181,
+      "depletions": 2395,
+      "first_depletion_steps": [
+        17606,
+        17607,
+        17608,
+        17609,
+        17610,
+        17611,
+        17612,
+        17613,
+        17614,
+        17615
+      ],
+      "low_battery_steps": 6394,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 3828,
+        "S": 6239,
+        "E": 3794,
+        "W": 3745,
+        "Clean": 2394,
+        "Charge": 0,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 0,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 26,
+      "remaining_never_visited": 26,
+      "remaining_never_seen": 1,
+      "visited_cleanable_cells": 2118
+    },
+    "extended30k_b100": {
+      "initial_battery": 100.0,
+      "horizon": 30000,
+      "initial_dirt": 2423.0,
+      "final_dirt": 29.0,
+      "first_full_clean_step": null,
+      "last_clean_step": 6181,
+      "depletions": 12395,
+      "first_depletion_steps": [
+        17606,
+        17607,
+        17608,
+        17609,
+        17610,
+        17611,
+        17612,
+        17613,
+        17614,
+        17615
+      ],
+      "low_battery_steps": 16394,
+      "stay_with_dirt": 0,
+      "blocked": 0,
+      "away_charge": 0,
+      "actions": {
+        "N": 3828,
+        "S": 16239,
+        "E": 3794,
+        "W": 3745,
+        "Clean": 2394,
+        "Charge": 0,
+        "Stay": 0
+      },
+      "dock_charge_actions_before_first_depletion": 0,
+      "dock_charge_actions_after_first_depletion": 0,
+      "remaining_cells": 26,
+      "remaining_never_visited": 26,
+      "remaining_never_seen": 1,
+      "visited_cleanable_cells": 2118
+    },
+    "evaluations": [
+      {
+        "timesteps": "0",
+        "remaining_dirt": "5.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "251904",
+        "remaining_dirt": "93.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "501760",
+        "remaining_dirt": "69.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "751616",
+        "remaining_dirt": "56.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "1001472",
+        "remaining_dirt": "210.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "1251328",
+        "remaining_dirt": "35.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "1501184",
+        "remaining_dirt": "52.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "1751040",
+        "remaining_dirt": "35.0",
+        "depletions": "0.0"
+      },
+      {
+        "timesteps": "2000896",
+        "remaining_dirt": "29.0",
+        "depletions": "0.0"
+      }
+    ]
+  }
+]

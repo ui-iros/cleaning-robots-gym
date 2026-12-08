@@ -1,0 +1,82 @@
+[
+  {
+    "file": "checkpoint_253952.zip",
+    "actual_timesteps": 253952,
+    "scheduled_thresholds": [
+      250000
+    ],
+    "optimizer_updates": 31,
+    "phase": "after_completed_PPO_update",
+    "selection": "diagnostic_only"
+  },
+  {
+    "file": "checkpoint_507904.zip",
+    "actual_timesteps": 507904,
+    "scheduled_thresholds": [
+      500000
+    ],
+    "optimizer_updates": 62,
+    "phase": "after_completed_PPO_update",
+    "selection": "diagnostic_only"
+  },
+  {
+    "file": "checkpoint_753664.zip",
+    "actual_timesteps": 753664,
+    "scheduled_thresholds": [
+      750000
+    ],
+    "optimizer_updates": 92,
+    "phase": "after_completed_PPO_update",
+    "selection": "diagnostic_only"
+  },
+  {
+    "file": "checkpoint_1007616.zip",
+    "actual_timesteps": 1007616,
+    "scheduled_thresholds": [
+      1000000
+    ],
+    "optimizer_updates": 123,
+    "phase": "after_completed_PPO_update",
+    "selection": "diagnostic_only"
+  },
+  {
+    "file": "checkpoint_1253376.zip",
+    "actual_timesteps": 1253376,
+    "scheduled_thresholds": [
+      1250000
+    ],
+    "optimizer_updates": 153,
+    "phase": "after_completed_PPO_update",
+    "selection": "diagnostic_only"
+  },
+  {
+    "file": "checkpoint_1507328.zip",
+    "actual_timesteps": 1507328,
+    "scheduled_thresholds": [
+      1500000
+    ],
+    "optimizer_updates": 184,
+    "phase": "after_completed_PPO_update",
+    "selection": "diagnostic_only"
+  },
+  {
+    "file": "checkpoint_1753088.zip",
+    "actual_timesteps": 1753088,
+    "scheduled_thresholds": [
+      1750000
+    ],
+    "optimizer_updates": 214,
+    "phase": "after_completed_PPO_update",
+    "selection": "diagnostic_only"
+  },
+  {
+    "file": "checkpoint_2007040.zip",
+    "actual_timesteps": 2007040,
+    "scheduled_thresholds": [
+      2000000
+    ],
+    "optimizer_updates": 245,
+    "phase": "after_completed_PPO_update",
+    "selection": "diagnostic_only"
+  }
+]

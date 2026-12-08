@@ -1,0 +1,38 @@
+2026-12-07 13:21:00.643524: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-07 13:21:03.380380: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+C:\Users\Joy\AppData\Local\Programs\Python\Python311\Lib\site-packages\google\api_core\_python_version_support.py:255: FutureWarning: You are using a Python version (3.11.5) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+[
+  {
+    "id": "chevin77/s1-50-scale0p01-vf0p5-s1",
+    "actor_max_error": 2.2737367544323206e-12,
+    "critic_max_error": 0.0,
+    "vf_coef": 0.5,
+    "training_smoke_steps": 64,
+    "gradient_logging": true
+  },
+  {
+    "id": "chevin77/s1-50-scale0p01-vf0p05-s1",
+    "actor_max_error": 2.2737367544323206e-12,
+    "critic_max_error": 0.0,
+    "vf_coef": 0.05,
+    "training_smoke_steps": 64,
+    "gradient_logging": true
+  },
+  {
+    "id": "chevin77/s1-50-scale0p001-vf0p5-s1",
+    "actor_max_error": 2.2737367544323206e-12,
+    "critic_max_error": 5.960464477539063e-08,
+    "vf_coef": 0.5,
+    "training_smoke_steps": 64,
+    "gradient_logging": true
+  },
+  {
+    "id": "chevin77/s1-50-scale0p001-vf0p05-s1",
+    "actor_max_error": 2.2737367544323206e-12,
+    "critic_max_error": 5.960464477539063e-08,
+    "vf_coef": 0.05,
+    "training_smoke_steps": 64,
+    "gradient_logging": true
+  }
+]

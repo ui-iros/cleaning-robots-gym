@@ -1,0 +1,26 @@
+{
+  "old_lr": [
+    3e-07,
+    3e-08
+  ],
+  "new_lr": [
+    1e-05,
+    1e-06
+  ],
+  "new_columns": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "format": "SplitInput custom layers; load with source snapshot",
+  "actor_frozen": true,
+  "trainable_parameter_groups": [
+    "critic"
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "normal": {
+    "rollout_steps": 2048,
+    "raw_reward_range": [
+      -6.48187780380249,
+      -1.1491847038269043
+    ],
+    "value_mean": -4.126461029052734,
+    "return_mean": -4.719977855682373,
+    "advantage_mean": -0.5935167074203491,
+    "advantage_std": 0.2503395080566406,
+    "value_explained_variance": 0.6437163949012756,
+    "action_counts": [
+      70,
+      377,
+      239,
+      109,
+      1251,
+      0,
+      2
+    ],
+    "scaling": [
+      {
+        "reward_scale": 0.001,
+        "critic_rescaled_consistently": true,
+        "actor_norm": 0.3324011266231537,
+        "critic_norm": 0.44925929978489876,
+        "policy_gradient_norm": 0.3323228135704994,
+        "entropy_gradient_norm": 0.0028311217320151627,
+        "shared_clip_factor": 0.8839679855263824,
+        "value_loss": 0.004149320884607732,
+        "effective_actor_norm": 0.2836693724887007
+      },
+      {
+        "reward_scale": 0.01,
+        "critic_rescaled_consistently": true,
+        "actor_norm": 0.33240123838186264,
+        "critic_norm": 6.765175640583038,
+        "policy_gradient_norm": 0.33232294395565987,
+        "entropy_gradient_norm": 0.0028311217320151627,
+        "shared_clip_factor": 0.07384452431561768,
+        "value_loss": 0.4149319976568222,
+        "effective_actor_norm": 0.024439992882355262
+      },
+      {
+        "reward_scale": 0.1,
+        "critic_rescaled_consistently": true,
+        "actor_norm": 0.3324012439697981,
+        "critic_norm": 510.3065185546875,
+        "policy_gradient_norm": 0.3323229495435953,
+        "entropy_gradient_norm": 0.0028311217320151627,
+        "shared_clip_factor": 0.0009803226058609051,
+        "value_loss": 41.493221282958984,
+        "effective_actor_norm": 0.00032444714759808274
+      }
+    ]
+  },
+  "tail": {
+    "rollout_steps": 2048,
+    "raw_reward_range": [
+      -2.113365411758423,
+      4.8839616775512695
+    ],
+    "value_mean": 0.04022682085633278,
+    "return_mean": 0.11292586475610733,
+    "advantage_mean": 0.07269905507564545,
+    "advantage_std": 0.20257271826267242,
+    "value_explained_variance": 0.6511420011520386,
+    "action_counts": [
+      499,
+      510,
+      418,
+      461,
+      132,
+      0,
+      28
+    ],
+    "scaling": [
+      {
+        "reward_scale": 0.001,
+        "critic_rescaled_consistently": true,
+        "actor_norm": 0.7319507300853729,
+        "critic_norm": 0.06336829019710422,
+        "policy_gradient_norm": 0.7337635904550552,
+        "entropy_gradient_norm": 0.011215609731152654,
+        "shared_clip_factor": 0.7058940886941449,
+        "value_loss": 0.00046320858382387087,
+        "effective_actor_norm": 0.4980114190931361
+      },
+      {
+        "reward_scale": 0.01,
+        "critic_rescaled_consistently": true,
+        "actor_norm": 0.7319510132074356,
+        "critic_norm": 0.653143621981144,
+        "policy_gradient_norm": 0.7337638661265373,
+        "entropy_gradient_norm": 0.011215609731152654,
+        "shared_clip_factor": 0.518748460561471,
+        "value_loss": 0.046320858877152205,
+        "effective_actor_norm": 0.3699661764126586
+      },
+      {
+        "reward_scale": 0.1,
+        "critic_rescaled_consistently": true,
+        "actor_norm": 0.731951080262661,
+        "critic_norm": 17.11382293701172,
+        "policy_gradient_norm": 0.7337639033794403,
+        "entropy_gradient_norm": 0.011215609731152654,
+        "shared_clip_factor": 0.029577800181101822,
+        "value_loss": 4.632086396217346,
+        "effective_actor_norm": 0.021457669866224032
+      }
+    ]
+  }
+}

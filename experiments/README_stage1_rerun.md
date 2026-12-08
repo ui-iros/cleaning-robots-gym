@@ -1,5 +1,9 @@
 # Stage 1: rerun 4×4, 10 seed, model terakhir
 
+> For the consolidated current record and the final 50×50 diagnosis, use
+> [`README_STAGE1_CONSOLIDATED.md`](README_STAGE1_CONSOLIDATED.md). This file
+> is retained as the historical rerun protocol.
+
 Pilot yang dikirim lewat Kaggle API: **seed 0, horizon 500, 2 juta steps**,
 CPU, map seed 2026. Notebook privat dan metadata berada di
 `kaggle/stage1_4x4_seed0/`; `submission.json` mencatat versi dan status saat submit,

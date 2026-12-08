@@ -1,0 +1,34 @@
+[
+  {
+    "id": "chevin77/s1-50-scale0p01-vf0p5-s1",
+    "actor_max_error": 2.2737367544323206e-12,
+    "critic_max_error": 0.0,
+    "vf_coef": 0.5,
+    "training_smoke_steps": 64,
+    "gradient_logging": true
+  },
+  {
+    "id": "chevin77/s1-50-scale0p01-vf0p05-s1",
+    "actor_max_error": 2.2737367544323206e-12,
+    "critic_max_error": 0.0,
+    "vf_coef": 0.05,
+    "training_smoke_steps": 64,
+    "gradient_logging": true
+  },
+  {
+    "id": "chevin77/s1-50-scale0p001-vf0p5-s1",
+    "actor_max_error": 2.2737367544323206e-12,
+    "critic_max_error": 5.960464477539063e-08,
+    "vf_coef": 0.5,
+    "training_smoke_steps": 64,
+    "gradient_logging": true
+  },
+  {
+    "id": "chevin77/s1-50-scale0p001-vf0p05-s1",
+    "actor_max_error": 2.2737367544323206e-12,
+    "critic_max_error": 5.960464477539063e-08,
+    "vf_coef": 0.05,
+    "training_smoke_steps": 64,
+    "gradient_logging": true
+  }
+]

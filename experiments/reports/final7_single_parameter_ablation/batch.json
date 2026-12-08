@@ -1,0 +1,26 @@
+[
+  {
+    "id": "chevin77/s1-7x7-latest-alpha40-seed0",
+    "slug": "s1-7x7-latest-alpha40-seed0",
+    "seed": 0,
+    "alpha_global": 40,
+    "ent_start": 0.03,
+    "ent_end": 0.003,
+    "horizon": 500,
+    "timesteps": 10000000,
+    "map_seed": 2026,
+    "source": "final_runs/latest/static_7x7/seed_0"
+  },
+  {
+    "id": "moochy/s1-7x7-latest-entend005-seed0",
+    "slug": "s1-7x7-latest-entend005-seed0",
+    "seed": 0,
+    "alpha_global": 20,
+    "ent_start": 0.03,
+    "ent_end": 0.005,
+    "horizon": 500,
+    "timesteps": 10000000,
+    "map_seed": 2026,
+    "source": "final_runs/latest/static_7x7/seed_0"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "parent_sha256": "06bbccd55f39de00896ba003689c1328a7b1ee9f6dec2e059f79257337a0a0c7",
+  "parent_training_steps": 29005440,
+  "optimizer": "fresh Adam",
+  "actor_and_critic": "actor preserved; critic output head rescaled to new reward units",
+  "curriculum": "matched tail-state replay including visited history; disabled in evaluation"
+}

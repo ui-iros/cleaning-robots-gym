@@ -1,5 +1,10 @@
 # Static deterministic discrete dirt, without memory
 
+> Canonical consolidated Stage 1 development record: see
+> [`README_STAGE1_CONSOLIDATED.md`](README_STAGE1_CONSOLIDATED.md). It records
+> the 40×40/50×50 tuning history, diagnosis, and the decision to keep 7×7 as
+> the primary paper benchmark.
+
 > Next-run defaults updated after reviewing 4x4 runs on 15 November 2026:
 > **7x7, horizon 2000, 5M timesteps**, seed 123, 100 test episodes.
 > The 4x4 setup described below is the completed baseline; to reproduce it use

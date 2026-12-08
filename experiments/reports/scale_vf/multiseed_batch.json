@@ -1,0 +1,35 @@
+[
+  {
+    "id": "chevin77/s1-50-scale0p01-vf0p05-s2",
+    "directory": "D:\\InterN\\research\\cleaning-robots-gym\\experiments\\kaggle\\s1-50-scale0p01-vf0p05-s2",
+    "seed": 2,
+    "reward_scale": 0.01,
+    "vf_coef": 0.05,
+    "parent_sha256": "06bbccd55f39de00896ba003689c1328a7b1ee9f6dec2e059f79257337a0a0c7",
+    "timesteps": 2000000,
+    "checkpoint_freq": 250000,
+    "selection": "last model; checkpoints diagnostic only"
+  },
+  {
+    "id": "chevin77/s1-50-scale0p01-vf0p05-s3",
+    "directory": "D:\\InterN\\research\\cleaning-robots-gym\\experiments\\kaggle\\s1-50-scale0p01-vf0p05-s3",
+    "seed": 3,
+    "reward_scale": 0.01,
+    "vf_coef": 0.05,
+    "parent_sha256": "06bbccd55f39de00896ba003689c1328a7b1ee9f6dec2e059f79257337a0a0c7",
+    "timesteps": 2000000,
+    "checkpoint_freq": 250000,
+    "selection": "last model; checkpoints diagnostic only"
+  },
+  {
+    "id": "chevin77/s1-50-scale0p01-vf0p05-s4",
+    "directory": "D:\\InterN\\research\\cleaning-robots-gym\\experiments\\kaggle\\s1-50-scale0p01-vf0p05-s4",
+    "seed": 4,
+    "reward_scale": 0.01,
+    "vf_coef": 0.05,
+    "parent_sha256": "06bbccd55f39de00896ba003689c1328a7b1ee9f6dec2e059f79257337a0a0c7",
+    "timesteps": 2000000,
+    "checkpoint_freq": 250000,
+    "selection": "last model; checkpoints diagnostic only"
+  }
+]
