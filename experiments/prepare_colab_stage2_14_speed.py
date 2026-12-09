@@ -41,17 +41,19 @@ for seed in (3,4):
         folder.mkdir(parents=True,exist_ok=True)
         args=list(base_args)
         for key,value in (('--seed',str(seed)),('--timesteps','20000000'),
-                          ('--run-name',slug),('--output-root','/content/drive/MyDrive/cleaning-robots-gym/stage2_14_speed'),
+                          ('--run-name',slug),('--output-root','/content/stage2_14_speed'),
                           ('--eval-freq','1000000' if variant=='eval1m' else '200000')):
             args[args.index(key)+1]=value
         payload=base64.b64encode(zlib.compress(source.encode(),9)).decode()
-        code='import base64,zlib,subprocess,sys,time\nfrom pathlib import Path\nfrom google.colab import drive\ndrive.mount("/content/drive")\n'
+        code='import base64,zlib,subprocess,sys,time,shutil\nfrom pathlib import Path\n'
         code += "subprocess.run([sys.executable,'-m','pip','install','-q','stable-baselines3==2.9.2','gymnasium==1.2.0','matplotlib'],check=True)\n"
         code += "Path('/content/task.json').write_text("+repr(json.dumps(cfg))+")\n"
         code += "Path('/content/train.py').write_bytes(zlib.decompress(base64.b64decode("+repr(payload)+")))\n"
         code += "assert __import__('hashlib').sha256(Path('/content/train.py').read_bytes()).hexdigest()=="+repr(hashlib.sha256(source.encode()).hexdigest())+"\n"
         args[args.index('--config')+1]='/content/task.json'
         code += "subprocess.run([sys.executable,'-u','/content/train.py']+"+repr(args)+",check=True)\n"
+        code += "archive=shutil.make_archive('/content/"+slug+"','zip','/content/stage2_14_speed/14x14/"+slug+"')\n"
+        code += "from google.colab import files\nfiles.download(archive)\n"
         nb={'cells':[{'cell_type':'markdown','metadata':{},'source':[f'# {slug}\n',
                          'Stage 2 14x14 speed pilot. 20M transitions, seed '+str(seed)+'.\n']},
                      {'cell_type':'code','metadata':{},'execution_count':None,'outputs':[],
