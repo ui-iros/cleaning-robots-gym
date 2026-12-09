@@ -1,0 +1,38 @@
+[
+  {
+    "seed": 3,
+    "variant": "eval1m",
+    "slug": "s2-14x14-s3-eval1m-20m",
+    "source_sha256": "b5bfecbe704e99b702ccc4355f4d10acb9fbefc4625e2f65a82273a00f1b275d",
+    "eval_freq": 1000000,
+    "timesteps": 20000000,
+    "rng_note": "original environment"
+  },
+  {
+    "seed": 3,
+    "variant": "spawn_vector",
+    "slug": "s2-14x14-s3-spawn_vector-20m",
+    "source_sha256": "00a180f02958b8b121eeefbb2245825099e4ba3675ffefd610ae0ac4e2f16da9",
+    "eval_freq": 200000,
+    "timesteps": 20000000,
+    "rng_note": "vectorized spawn draws change seeded trajectories but preserve per-cell spawn law"
+  },
+  {
+    "seed": 4,
+    "variant": "eval1m",
+    "slug": "s2-14x14-s4-eval1m-20m",
+    "source_sha256": "b5bfecbe704e99b702ccc4355f4d10acb9fbefc4625e2f65a82273a00f1b275d",
+    "eval_freq": 1000000,
+    "timesteps": 20000000,
+    "rng_note": "original environment"
+  },
+  {
+    "seed": 4,
+    "variant": "spawn_vector",
+    "slug": "s2-14x14-s4-spawn_vector-20m",
+    "source_sha256": "00a180f02958b8b121eeefbb2245825099e4ba3675ffefd610ae0ac4e2f16da9",
+    "eval_freq": 200000,
+    "timesteps": 20000000,
+    "rng_note": "vectorized spawn draws change seeded trajectories but preserve per-cell spawn law"
+  }
+]
